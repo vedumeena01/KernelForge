@@ -1,2 +1,3 @@
 evidence/** -text
 *.pdf binary
+*.png binary

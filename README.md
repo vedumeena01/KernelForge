@@ -14,6 +14,18 @@ CUDA C++ benchmark lab by Vedprakash Meena. Compare FP32 reduction, matrix trans
 
 The CUDA suite passed **245 checks**. Four Compute Sanitizer tools reported zero findings across **52 small-input runs**. Nsight Compute and Nsight Systems each covered seven cases. The [results note](docs/T4_RESULTS.md) separates measured timings from instrumented traces and explains the limits of these comparisons.
 
+## Screenshots
+
+Captured from the local dashboard and browser shader lab (no synthetic placeholder charts):
+
+- **Benchmark Explorer (`dashboard/`)** showing real archived Tesla T4 `full-cuda` `kernel` speedups (including slower `31×37×17` tiled variants in hatched coral and faster `256×256×256` tiled variants in green):
+
+  ![KernelForge Benchmark Explorer displaying archived Tesla T4 kernel speedup charts](docs/assets/dashboard-t4-speedup.png)
+
+- **WebGPU & WebGL2 Lab (`webgpu/`)** — separate browser-only demo (`intel gen-12lp` WebGPU WGSL `31×37` transpose checked against CPU with `maxAbsDiff=0`; WebGL2 GLSL ES 3.00 heatmap rendering below; not native CUDA):
+
+  ![KernelForge WebGPU and WebGL2 Lab showing 31x37 input and 37x31 transposed output heatmaps](docs/assets/webgpu-webgl2-lab.png)
+
 ## Verify the archived results without a GPU
 
 With Python 3.10 or newer, run the following command from the repository root.

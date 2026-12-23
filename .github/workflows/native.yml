@@ -20,6 +20,7 @@ jobs:
         with:
           node-version: '22'
       - run: python -m unittest discover -s qa/tests
+      - run: python scripts/verify_t4.py
       - run: node --test dashboard/tests/all.test.mjs dashboard/tests/audit.test.mjs tests/acceptance.test.mjs
       - if: runner.os == 'Linux'
         run: |
