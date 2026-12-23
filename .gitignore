@@ -1,0 +1,14 @@
+/build*/
+/run-*/
+__pycache__/
+*.obj
+*.exe
+*.o
+*.nsys-rep
+*.ncu-rep
+
+/kf-lab-*/
+/*.zip
+/check-*.json
+/report-*/
+.ipynb_checkpoints/

@@ -1,0 +1,39 @@
+name: native
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  cpu:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: cmake -S . -B build -DKF_ENABLE_CUDA=OFF -DCMAKE_BUILD_TYPE=Release
+      - run: cmake --build build --config Release
+      - run: ctest --test-dir build -C Release --output-on-failure
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: python -m unittest discover -s qa/tests
+      - run: node --test dashboard/tests/all.test.mjs dashboard/tests/audit.test.mjs tests/acceptance.test.mjs
+      - if: runner.os == 'Linux'
+        run: |
+          build/bin/kf_bench --backend cpu --suite smoke --op all --out run-ci
+          python qa/check.py --exe build/bin/kf_bench --backend cpu
+          python qa/verify_results.py run-ci
+          node tests/check_import.mjs run-ci
+          sudo apt-get update && sudo apt-get install -y clang-19
+          CLANG=clang++-19 sh tests/clang_cuda/compile.sh ptx
+  cuda-compile:
+    runs-on: ubuntu-latest
+    container: nvidia/cuda:12.6.3-devel-ubuntu22.04
+    steps:
+      - run: apt-get update && apt-get install -y cmake g++ make git
+      - uses: actions/checkout@v4
+      - run: cmake -S . -B build-gpu -DKF_ENABLE_CUDA=ON -DCMAKE_CUDA_ARCHITECTURES=80 -DCMAKE_BUILD_TYPE=Release
+      - run: cmake --build build-gpu --config Release

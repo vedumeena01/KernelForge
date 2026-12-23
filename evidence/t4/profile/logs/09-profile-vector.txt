@@ -1,0 +1,5 @@
+[PASSED] 001-ncu-vector-unfused 4194304
+[PASSED] 002-ncu-vector-fused 4194304
+[PASSED] 003-nsys-vector-unfused 4194304
+[PASSED] 004-nsys-vector-fused 4194304
+4 planned: {'passed': 4}; exit 0

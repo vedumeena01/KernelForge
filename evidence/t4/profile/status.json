@@ -1,0 +1,95 @@
+{
+ "status": "All planned tools completed. Review the exported metrics.",
+ "stages": {
+  "source": "passed",
+  "unpack": "passed",
+  "detect": "passed",
+  "build": "passed",
+  "smoke": "passed",
+  "profile": "passed",
+  "package": "passed"
+ },
+ "steps": [
+  {
+   "name": "discover",
+   "command": "python3 <lab>/source/profiling/kf_profile.py discover",
+   "exit": 0,
+   "seconds": 0.8,
+   "log": "01-discover.txt"
+  },
+  {
+   "name": "cmake-version",
+   "command": "cmake --version",
+   "exit": 0,
+   "seconds": 0.4,
+   "log": "02-cmake-version.txt"
+  },
+  {
+   "name": "configure-cuda",
+   "command": "cmake -S <lab>/source -B <lab>/source/build-gpu -DCMAKE_BUILD_TYPE=Release -DKF_ENABLE_CUDA=ON -DCMAKE_CUDA_COMPILER=/usr/local/cuda/bin/nvcc -DCMAKE_CUDA_ARCHITECTURES=75",
+   "exit": 0,
+   "seconds": 8.2,
+   "log": "03-configure-cuda.txt"
+  },
+  {
+   "name": "build-cuda",
+   "command": "cmake --build <lab>/source/build-gpu --config Release --parallel 2",
+   "exit": 0,
+   "seconds": 6.8,
+   "log": "04-build-cuda.txt"
+  },
+  {
+   "name": "ctest-cuda",
+   "command": "ctest --test-dir <lab>/source/build-gpu -C Release --output-on-failure",
+   "exit": 0,
+   "seconds": 28.0,
+   "log": "05-ctest-cuda.txt"
+  },
+  {
+   "name": "smoke",
+   "command": "kf_bench --backend cuda --suite smoke --op all --out <lab>/evidence/smoke",
+   "exit": 0,
+   "seconds": 0.4,
+   "log": "06-smoke.txt"
+  },
+  {
+   "name": "validate",
+   "command": "python3 <lab>/source/qa/verify_results.py <lab>/evidence/smoke",
+   "exit": 0,
+   "seconds": 0.2,
+   "log": "07-validate.txt"
+  },
+  {
+   "name": "profile-reduce",
+   "command": "python3 <lab>/source/profiling/kf_profile.py run --exe <lab>/source/build-gpu/bin/kf_bench --out <lab>/private-traces-3k831jk8/reduce --tools ncu,nsys --timeout 150 --op reduce --shape 4194304",
+   "exit": 0,
+   "seconds": 45.9,
+   "log": "08-profile-reduce.txt"
+  },
+  {
+   "name": "profile-vector",
+   "command": "python3 <lab>/source/profiling/kf_profile.py run --exe <lab>/source/build-gpu/bin/kf_bench --out <lab>/private-traces-3k831jk8/vector --tools ncu,nsys --timeout 150 --op vector --shape 4194304",
+   "exit": 0,
+   "seconds": 29.3,
+   "log": "09-profile-vector.txt"
+  },
+  {
+   "name": "profile-transpose",
+   "command": "python3 <lab>/source/profiling/kf_profile.py run --exe <lab>/source/build-gpu/bin/kf_bench --out <lab>/private-traces-3k831jk8/transpose --tools ncu,nsys --timeout 150 --op transpose --shape 2049x2047",
+   "exit": 0,
+   "seconds": 36.3,
+   "log": "10-profile-transpose.txt"
+  },
+  {
+   "name": "profile-all",
+   "command": "python3 <lab>/source/profiling/kf_profile.py run --exe <lab>/source/build-gpu/bin/kf_bench --out <lab>/private-traces-3k831jk8/all --tools sanitizer --timeout 150 --all-variants",
+   "exit": 0,
+   "seconds": 30.7,
+   "log": "11-profile-all.txt"
+  }
+ ],
+ "notes": [],
+ "source_sha256": "e673af7d480c25bf5c6faba1c6b6cfa05da5b74be88fd9e70e5d8325d4bb5be0",
+ "device": "Tesla T4",
+ "profile_verdict": "All planned tools completed. Review the exported metrics."
+}

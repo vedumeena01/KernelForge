@@ -1,0 +1,262 @@
+[PASSED     ] positive: matmul/naive 1x1x1 | n=1 peak=0.000e+00 tol<=4.098e-08 ratio=0.000
+[PASSED     ] positive: matmul/naive 2x3x4 | n=6 peak=0.000e+00 tol<=5.653e-07 ratio=0.000
+[PASSED     ] positive: matmul/naive 7x11x13 | n=77 peak=0.000e+00 tol<=4.455e-06 ratio=0.000
+[PASSED     ] positive: matmul/naive 1x37x5 | n=37 peak=0.000e+00 tol<=9.616e-07 ratio=0.000
+[PASSED     ] positive: matmul/naive 37x1x5 | n=37 peak=0.000e+00 tol<=8.009e-07 ratio=0.000
+[PASSED     ] positive: matmul/naive 31x37x17 | n=1147 peak=0.000e+00 tol<=8.367e-06 ratio=0.000
+[PASSED     ] positive: matmul/naive 33x17x65 | n=561 peak=0.000e+00 tol<=6.394e-05 ratio=0.000
+[PASSED     ] positive: matmul/naive 15x16x17 | n=240 peak=0.000e+00 tol<=6.725e-06 ratio=0.000
+[PASSED     ] positive: matmul/naive 31x32x33 | n=992 peak=0.000e+00 tol<=2.744e-05 ratio=0.000
+[PASSED     ] positive: matmul/naive 32x32x32 | n=1024 peak=0.000e+00 tol<=2.702e-05 ratio=0.000
+[PASSED     ] positive: matmul/naive 33x31x32 | n=1023 peak=0.000e+00 tol<=2.502e-05 ratio=0.000
+[PASSED     ] positive: matmul/naive 63x64x65 | n=4032 peak=0.000e+00 tol<=7.070e-05 ratio=0.000
+[PASSED     ] positive: matmul/tiled 1x1x1 | n=1 peak=0.000e+00 tol<=4.098e-08 ratio=0.000
+[PASSED     ] positive: matmul/tiled 2x3x4 | n=6 peak=0.000e+00 tol<=5.653e-07 ratio=0.000
+[PASSED     ] positive: matmul/tiled 7x11x13 | n=77 peak=0.000e+00 tol<=4.455e-06 ratio=0.000
+[PASSED     ] positive: matmul/tiled 1x37x5 | n=37 peak=0.000e+00 tol<=9.616e-07 ratio=0.000
+[PASSED     ] positive: matmul/tiled 37x1x5 | n=37 peak=0.000e+00 tol<=8.009e-07 ratio=0.000
+[PASSED     ] positive: matmul/tiled 31x37x17 | n=1147 peak=0.000e+00 tol<=8.367e-06 ratio=0.000
+[PASSED     ] positive: matmul/tiled 33x17x65 | n=561 peak=0.000e+00 tol<=6.394e-05 ratio=0.000
+[PASSED     ] positive: matmul/tiled 15x16x17 | n=240 peak=0.000e+00 tol<=6.725e-06 ratio=0.000
+[PASSED     ] positive: matmul/tiled 31x32x33 | n=992 peak=0.000e+00 tol<=2.744e-05 ratio=0.000
+[PASSED     ] positive: matmul/tiled 32x32x32 | n=1024 peak=0.000e+00 tol<=2.702e-05 ratio=0.000
+[PASSED     ] positive: matmul/tiled 33x31x32 | n=1023 peak=0.000e+00 tol<=2.502e-05 ratio=0.000
+[PASSED     ] positive: matmul/tiled 63x64x65 | n=4032 peak=0.000e+00 tol<=7.070e-05 ratio=0.000
+[PASSED     ] positive: matmul/tiled32 1x1x1 | n=1 peak=0.000e+00 tol<=4.098e-08 ratio=0.000
+[PASSED     ] positive: matmul/tiled32 2x3x4 | n=6 peak=0.000e+00 tol<=5.653e-07 ratio=0.000
+[PASSED     ] positive: matmul/tiled32 7x11x13 | n=77 peak=0.000e+00 tol<=4.455e-06 ratio=0.000
+[PASSED     ] positive: matmul/tiled32 1x37x5 | n=37 peak=0.000e+00 tol<=9.616e-07 ratio=0.000
+[PASSED     ] positive: matmul/tiled32 37x1x5 | n=37 peak=0.000e+00 tol<=8.009e-07 ratio=0.000
+[PASSED     ] positive: matmul/tiled32 31x37x17 | n=1147 peak=0.000e+00 tol<=8.367e-06 ratio=0.000
+[PASSED     ] positive: matmul/tiled32 33x17x65 | n=561 peak=0.000e+00 tol<=6.394e-05 ratio=0.000
+[PASSED     ] positive: matmul/tiled32 15x16x17 | n=240 peak=0.000e+00 tol<=6.725e-06 ratio=0.000
+[PASSED     ] positive: matmul/tiled32 31x32x33 | n=992 peak=0.000e+00 tol<=2.744e-05 ratio=0.000
+[PASSED     ] positive: matmul/tiled32 32x32x32 | n=1024 peak=0.000e+00 tol<=2.702e-05 ratio=0.000
+[PASSED     ] positive: matmul/tiled32 33x31x32 | n=1023 peak=0.000e+00 tol<=2.502e-05 ratio=0.000
+[PASSED     ] positive: matmul/tiled32 63x64x65 | n=4032 peak=0.000e+00 tol<=7.070e-05 ratio=0.000
+[PASSED     ] positive: transpose/naive 1x1 | n=1 peak=0.000e+00 tol<=0.000e+00 ratio=0.000
+[PASSED     ] positive: transpose/naive 1x17 | n=17 peak=0.000e+00 tol<=0.000e+00 ratio=0.000
+[PASSED     ] positive: transpose/naive 17x1 | n=17 peak=0.000e+00 tol<=0.000e+00 ratio=0.000
+[PASSED     ] positive: transpose/naive 7x11 | n=77 peak=0.000e+00 tol<=0.000e+00 ratio=0.000
+[PASSED     ] positive: transpose/naive 31x37 | n=1147 peak=0.000e+00 tol<=0.000e+00 ratio=0.000
+[PASSED     ] positive: transpose/naive 37x31 | n=1147 peak=0.000e+00 tol<=0.000e+00 ratio=0.000
+[PASSED     ] positive: transpose/naive 15x17 | n=255 peak=0.000e+00 tol<=0.000e+00 ratio=0.000
+[PASSED     ] positive: transpose/naive 16x16 | n=256 peak=0.000e+00 tol<=0.000e+00 ratio=0.000
+[PASSED     ] positive: transpose/naive 31x32 | n=992 peak=0.000e+00 tol<=0.000e+00 ratio=0.000
+[PASSED     ] positive: transpose/naive 32x33 | n=1056 peak=0.000e+00 tol<=0.000e+00 ratio=0.000
+[PASSED     ] positive: transpose/naive 33x31 | n=1023 peak=0.000e+00 tol<=0.000e+00 ratio=0.000
+[PASSED     ] positive: transpose/naive 63x65 | n=4095 peak=0.000e+00 tol<=0.000e+00 ratio=0.000
+[PASSED     ] positive: transpose/naive 64x64 | n=4096 peak=0.000e+00 tol<=0.000e+00 ratio=0.000
+[PASSED     ] positive: transpose/naive 127x129 | n=16383 peak=0.000e+00 tol<=0.000e+00 ratio=0.000
+[PASSED     ] positive: transpose/naive 256x256 | n=65536 peak=0.000e+00 tol<=0.000e+00 ratio=0.000
+[PASSED     ] positive: transpose/tiled 1x1 | n=1 peak=0.000e+00 tol<=0.000e+00 ratio=0.000
+[PASSED     ] positive: transpose/tiled 1x17 | n=17 peak=0.000e+00 tol<=0.000e+00 ratio=0.000
+[PASSED     ] positive: transpose/tiled 17x1 | n=17 peak=0.000e+00 tol<=0.000e+00 ratio=0.000
+[PASSED     ] positive: transpose/tiled 7x11 | n=77 peak=0.000e+00 tol<=0.000e+00 ratio=0.000
+[PASSED     ] positive: transpose/tiled 31x37 | n=1147 peak=0.000e+00 tol<=0.000e+00 ratio=0.000
+[PASSED     ] positive: transpose/tiled 37x31 | n=1147 peak=0.000e+00 tol<=0.000e+00 ratio=0.000
+[PASSED     ] positive: transpose/tiled 15x17 | n=255 peak=0.000e+00 tol<=0.000e+00 ratio=0.000
+[PASSED     ] positive: transpose/tiled 16x16 | n=256 peak=0.000e+00 tol<=0.000e+00 ratio=0.000
+[PASSED     ] positive: transpose/tiled 31x32 | n=992 peak=0.000e+00 tol<=0.000e+00 ratio=0.000
+[PASSED     ] positive: transpose/tiled 32x33 | n=1056 peak=0.000e+00 tol<=0.000e+00 ratio=0.000
+[PASSED     ] positive: transpose/tiled 33x31 | n=1023 peak=0.000e+00 tol<=0.000e+00 ratio=0.000
+[PASSED     ] positive: transpose/tiled 63x65 | n=4095 peak=0.000e+00 tol<=0.000e+00 ratio=0.000
+[PASSED     ] positive: transpose/tiled 64x64 | n=4096 peak=0.000e+00 tol<=0.000e+00 ratio=0.000
+[PASSED     ] positive: transpose/tiled 127x129 | n=16383 peak=0.000e+00 tol<=0.000e+00 ratio=0.000
+[PASSED     ] positive: transpose/tiled 256x256 | n=65536 peak=0.000e+00 tol<=0.000e+00 ratio=0.000
+[PASSED     ] positive: transpose/padded 1x1 | n=1 peak=0.000e+00 tol<=0.000e+00 ratio=0.000
+[PASSED     ] positive: transpose/padded 1x17 | n=17 peak=0.000e+00 tol<=0.000e+00 ratio=0.000
+[PASSED     ] positive: transpose/padded 17x1 | n=17 peak=0.000e+00 tol<=0.000e+00 ratio=0.000
+[PASSED     ] positive: transpose/padded 7x11 | n=77 peak=0.000e+00 tol<=0.000e+00 ratio=0.000
+[PASSED     ] positive: transpose/padded 31x37 | n=1147 peak=0.000e+00 tol<=0.000e+00 ratio=0.000
+[PASSED     ] positive: transpose/padded 37x31 | n=1147 peak=0.000e+00 tol<=0.000e+00 ratio=0.000
+[PASSED     ] positive: transpose/padded 15x17 | n=255 peak=0.000e+00 tol<=0.000e+00 ratio=0.000
+[PASSED     ] positive: transpose/padded 16x16 | n=256 peak=0.000e+00 tol<=0.000e+00 ratio=0.000
+[PASSED     ] positive: transpose/padded 31x32 | n=992 peak=0.000e+00 tol<=0.000e+00 ratio=0.000
+[PASSED     ] positive: transpose/padded 32x33 | n=1056 peak=0.000e+00 tol<=0.000e+00 ratio=0.000
+[PASSED     ] positive: transpose/padded 33x31 | n=1023 peak=0.000e+00 tol<=0.000e+00 ratio=0.000
+[PASSED     ] positive: transpose/padded 63x65 | n=4095 peak=0.000e+00 tol<=0.000e+00 ratio=0.000
+[PASSED     ] positive: transpose/padded 64x64 | n=4096 peak=0.000e+00 tol<=0.000e+00 ratio=0.000
+[PASSED     ] positive: transpose/padded 127x129 | n=16383 peak=0.000e+00 tol<=0.000e+00 ratio=0.000
+[PASSED     ] positive: transpose/padded 256x256 | n=65536 peak=0.000e+00 tol<=0.000e+00 ratio=0.000
+[PASSED     ] positive: transpose/tiled16 1x1 | n=1 peak=0.000e+00 tol<=0.000e+00 ratio=0.000
+[PASSED     ] positive: transpose/tiled16 1x17 | n=17 peak=0.000e+00 tol<=0.000e+00 ratio=0.000
+[PASSED     ] positive: transpose/tiled16 17x1 | n=17 peak=0.000e+00 tol<=0.000e+00 ratio=0.000
+[PASSED     ] positive: transpose/tiled16 7x11 | n=77 peak=0.000e+00 tol<=0.000e+00 ratio=0.000
+[PASSED     ] positive: transpose/tiled16 31x37 | n=1147 peak=0.000e+00 tol<=0.000e+00 ratio=0.000
+[PASSED     ] positive: transpose/tiled16 37x31 | n=1147 peak=0.000e+00 tol<=0.000e+00 ratio=0.000
+[PASSED     ] positive: transpose/tiled16 15x17 | n=255 peak=0.000e+00 tol<=0.000e+00 ratio=0.000
+[PASSED     ] positive: transpose/tiled16 16x16 | n=256 peak=0.000e+00 tol<=0.000e+00 ratio=0.000
+[PASSED     ] positive: transpose/tiled16 31x32 | n=992 peak=0.000e+00 tol<=0.000e+00 ratio=0.000
+[PASSED     ] positive: transpose/tiled16 32x33 | n=1056 peak=0.000e+00 tol<=0.000e+00 ratio=0.000
+[PASSED     ] positive: transpose/tiled16 33x31 | n=1023 peak=0.000e+00 tol<=0.000e+00 ratio=0.000
+[PASSED     ] positive: transpose/tiled16 63x65 | n=4095 peak=0.000e+00 tol<=0.000e+00 ratio=0.000
+[PASSED     ] positive: transpose/tiled16 64x64 | n=4096 peak=0.000e+00 tol<=0.000e+00 ratio=0.000
+[PASSED     ] positive: transpose/tiled16 127x129 | n=16383 peak=0.000e+00 tol<=0.000e+00 ratio=0.000
+[PASSED     ] positive: transpose/tiled16 256x256 | n=65536 peak=0.000e+00 tol<=0.000e+00 ratio=0.000
+[PASSED     ] positive: transpose/padded16 1x1 | n=1 peak=0.000e+00 tol<=0.000e+00 ratio=0.000
+[PASSED     ] positive: transpose/padded16 1x17 | n=17 peak=0.000e+00 tol<=0.000e+00 ratio=0.000
+[PASSED     ] positive: transpose/padded16 17x1 | n=17 peak=0.000e+00 tol<=0.000e+00 ratio=0.000
+[PASSED     ] positive: transpose/padded16 7x11 | n=77 peak=0.000e+00 tol<=0.000e+00 ratio=0.000
+[PASSED     ] positive: transpose/padded16 31x37 | n=1147 peak=0.000e+00 tol<=0.000e+00 ratio=0.000
+[PASSED     ] positive: transpose/padded16 37x31 | n=1147 peak=0.000e+00 tol<=0.000e+00 ratio=0.000
+[PASSED     ] positive: transpose/padded16 15x17 | n=255 peak=0.000e+00 tol<=0.000e+00 ratio=0.000
+[PASSED     ] positive: transpose/padded16 16x16 | n=256 peak=0.000e+00 tol<=0.000e+00 ratio=0.000
+[PASSED     ] positive: transpose/padded16 31x32 | n=992 peak=0.000e+00 tol<=0.000e+00 ratio=0.000
+[PASSED     ] positive: transpose/padded16 32x33 | n=1056 peak=0.000e+00 tol<=0.000e+00 ratio=0.000
+[PASSED     ] positive: transpose/padded16 33x31 | n=1023 peak=0.000e+00 tol<=0.000e+00 ratio=0.000
+[PASSED     ] positive: transpose/padded16 63x65 | n=4095 peak=0.000e+00 tol<=0.000e+00 ratio=0.000
+[PASSED     ] positive: transpose/padded16 64x64 | n=4096 peak=0.000e+00 tol<=0.000e+00 ratio=0.000
+[PASSED     ] positive: transpose/padded16 127x129 | n=16383 peak=0.000e+00 tol<=0.000e+00 ratio=0.000
+[PASSED     ] positive: transpose/padded16 256x256 | n=65536 peak=0.000e+00 tol<=0.000e+00 ratio=0.000
+[PASSED     ] positive: transpose/copy 1x1 | n=1 peak=0.000e+00 tol<=0.000e+00 ratio=0.000
+[PASSED     ] positive: transpose/copy 1x17 | n=17 peak=0.000e+00 tol<=0.000e+00 ratio=0.000
+[PASSED     ] positive: transpose/copy 17x1 | n=17 peak=0.000e+00 tol<=0.000e+00 ratio=0.000
+[PASSED     ] positive: transpose/copy 7x11 | n=77 peak=0.000e+00 tol<=0.000e+00 ratio=0.000
+[PASSED     ] positive: transpose/copy 31x37 | n=1147 peak=0.000e+00 tol<=0.000e+00 ratio=0.000
+[PASSED     ] positive: transpose/copy 37x31 | n=1147 peak=0.000e+00 tol<=0.000e+00 ratio=0.000
+[PASSED     ] positive: transpose/copy 15x17 | n=255 peak=0.000e+00 tol<=0.000e+00 ratio=0.000
+[PASSED     ] positive: transpose/copy 16x16 | n=256 peak=0.000e+00 tol<=0.000e+00 ratio=0.000
+[PASSED     ] positive: transpose/copy 31x32 | n=992 peak=0.000e+00 tol<=0.000e+00 ratio=0.000
+[PASSED     ] positive: transpose/copy 32x33 | n=1056 peak=0.000e+00 tol<=0.000e+00 ratio=0.000
+[PASSED     ] positive: transpose/copy 33x31 | n=1023 peak=0.000e+00 tol<=0.000e+00 ratio=0.000
+[PASSED     ] positive: transpose/copy 63x65 | n=4095 peak=0.000e+00 tol<=0.000e+00 ratio=0.000
+[PASSED     ] positive: transpose/copy 64x64 | n=4096 peak=0.000e+00 tol<=0.000e+00 ratio=0.000
+[PASSED     ] positive: transpose/copy 127x129 | n=16383 peak=0.000e+00 tol<=0.000e+00 ratio=0.000
+[PASSED     ] positive: transpose/copy 256x256 | n=65536 peak=0.000e+00 tol<=0.000e+00 ratio=0.000
+[PASSED     ] positive: reduce/basic 1 | n=1 peak=0.000e+00 tol<=0.000e+00 ratio=0.000
+[PASSED     ] positive: reduce/basic 2 | n=1 peak=0.000e+00 tol<=1.006e-07 ratio=0.000
+[PASSED     ] positive: reduce/basic 3 | n=1 peak=0.000e+00 tol<=3.204e-07 ratio=0.000
+[PASSED     ] positive: reduce/basic 7 | n=1 peak=0.000e+00 tol<=1.721e-06 ratio=0.000
+[PASSED     ] positive: reduce/basic 31 | n=1 peak=0.000e+00 tol<=3.465e-05 ratio=0.000
+[PASSED     ] positive: reduce/basic 32 | n=1 peak=0.000e+00 tol<=3.695e-05 ratio=0.000
+[PASSED     ] positive: reduce/basic 33 | n=1 peak=0.000e+00 tol<=3.898e-05 ratio=0.000
+[PASSED     ] positive: reduce/basic 63 | n=1 peak=0.000e+00 tol<=9.328e-05 ratio=0.000
+[PASSED     ] positive: reduce/basic 64 | n=1 peak=0.000e+00 tol<=9.651e-05 ratio=0.000
+[PASSED     ] positive: reduce/basic 65 | n=1 peak=0.000e+00 tol<=9.745e-05 ratio=0.000
+[PASSED     ] positive: reduce/basic 255 | n=1 peak=0.000e+00 tol<=7.331e-04 ratio=0.000
+[PASSED     ] positive: reduce/basic 256 | n=1 peak=0.000e+00 tol<=7.399e-04 ratio=0.000
+[PASSED     ] positive: reduce/basic 257 | n=1 peak=0.000e+00 tol<=7.464e-04 ratio=0.000
+[PASSED     ] positive: reduce/basic 1003 | n=1 peak=0.000e+00 tol<=5.698e-03 ratio=0.000
+[PASSED     ] positive: reduce/basic 1024 | n=1 peak=0.000e+00 tol<=5.865e-03 ratio=0.000
+[PASSED     ] positive: reduce/basic 4099 | n=1 peak=0.000e+00 tol<=4.859e-02 ratio=0.000
+[PASSED     ] positive: reduce/basic 65536 | n=1 peak=0.000e+00 tol<=3.095e+00 ratio=0.000
+[PASSED     ] positive: reduce/warp 1 | n=1 peak=0.000e+00 tol<=0.000e+00 ratio=0.000
+[PASSED     ] positive: reduce/warp 2 | n=1 peak=0.000e+00 tol<=1.006e-07 ratio=0.000
+[PASSED     ] positive: reduce/warp 3 | n=1 peak=0.000e+00 tol<=3.204e-07 ratio=0.000
+[PASSED     ] positive: reduce/warp 7 | n=1 peak=0.000e+00 tol<=1.721e-06 ratio=0.000
+[PASSED     ] positive: reduce/warp 31 | n=1 peak=0.000e+00 tol<=3.465e-05 ratio=0.000
+[PASSED     ] positive: reduce/warp 32 | n=1 peak=0.000e+00 tol<=3.695e-05 ratio=0.000
+[PASSED     ] positive: reduce/warp 33 | n=1 peak=0.000e+00 tol<=3.898e-05 ratio=0.000
+[PASSED     ] positive: reduce/warp 63 | n=1 peak=0.000e+00 tol<=9.328e-05 ratio=0.000
+[PASSED     ] positive: reduce/warp 64 | n=1 peak=0.000e+00 tol<=9.651e-05 ratio=0.000
+[PASSED     ] positive: reduce/warp 65 | n=1 peak=0.000e+00 tol<=9.745e-05 ratio=0.000
+[PASSED     ] positive: reduce/warp 255 | n=1 peak=0.000e+00 tol<=7.331e-04 ratio=0.000
+[PASSED     ] positive: reduce/warp 256 | n=1 peak=0.000e+00 tol<=7.399e-04 ratio=0.000
+[PASSED     ] positive: reduce/warp 257 | n=1 peak=0.000e+00 tol<=7.464e-04 ratio=0.000
+[PASSED     ] positive: reduce/warp 1003 | n=1 peak=0.000e+00 tol<=5.698e-03 ratio=0.000
+[PASSED     ] positive: reduce/warp 1024 | n=1 peak=0.000e+00 tol<=5.865e-03 ratio=0.000
+[PASSED     ] positive: reduce/warp 4099 | n=1 peak=0.000e+00 tol<=4.859e-02 ratio=0.000
+[PASSED     ] positive: reduce/warp 65536 | n=1 peak=0.000e+00 tol<=3.095e+00 ratio=0.000
+[PASSED     ] positive: vector/unfused 1 | n=1 peak=0.000e+00 tol<=2.235e-08 ratio=0.000
+[PASSED     ] positive: vector/unfused 2 | n=2 peak=0.000e+00 tol<=5.960e-08 ratio=0.000
+[PASSED     ] positive: vector/unfused 3 | n=3 peak=0.000e+00 tol<=1.416e-07 ratio=0.000
+[PASSED     ] positive: vector/unfused 31 | n=31 peak=0.000e+00 tol<=1.341e-07 ratio=0.000
+[PASSED     ] positive: vector/unfused 32 | n=32 peak=0.000e+00 tol<=1.490e-07 ratio=0.000
+[PASSED     ] positive: vector/unfused 33 | n=33 peak=0.000e+00 tol<=1.453e-07 ratio=0.000
+[PASSED     ] positive: vector/unfused 63 | n=63 peak=0.000e+00 tol<=1.527e-07 ratio=0.000
+[PASSED     ] positive: vector/unfused 64 | n=64 peak=0.000e+00 tol<=1.565e-07 ratio=0.000
+[PASSED     ] positive: vector/unfused 65 | n=65 peak=0.000e+00 tol<=1.490e-07 ratio=0.000
+[PASSED     ] positive: vector/unfused 257 | n=257 peak=0.000e+00 tol<=1.788e-07 ratio=0.000
+[PASSED     ] positive: vector/unfused 1003 | n=1003 peak=0.000e+00 tol<=1.788e-07 ratio=0.000
+[PASSED     ] positive: vector/unfused 4099 | n=4099 peak=0.000e+00 tol<=1.788e-07 ratio=0.000
+[PASSED     ] positive: vector/unfused 65536 | n=65536 peak=0.000e+00 tol<=1.788e-07 ratio=0.000
+[PASSED     ] positive: vector/fused 1 | n=1 peak=0.000e+00 tol<=2.235e-08 ratio=0.000
+[PASSED     ] positive: vector/fused 2 | n=2 peak=0.000e+00 tol<=5.960e-08 ratio=0.000
+[PASSED     ] positive: vector/fused 3 | n=3 peak=0.000e+00 tol<=1.416e-07 ratio=0.000
+[PASSED     ] positive: vector/fused 31 | n=31 peak=0.000e+00 tol<=1.341e-07 ratio=0.000
+[PASSED     ] positive: vector/fused 32 | n=32 peak=0.000e+00 tol<=1.490e-07 ratio=0.000
+[PASSED     ] positive: vector/fused 33 | n=33 peak=0.000e+00 tol<=1.453e-07 ratio=0.000
+[PASSED     ] positive: vector/fused 63 | n=63 peak=0.000e+00 tol<=1.527e-07 ratio=0.000
+[PASSED     ] positive: vector/fused 64 | n=64 peak=0.000e+00 tol<=1.565e-07 ratio=0.000
+[PASSED     ] positive: vector/fused 65 | n=65 peak=0.000e+00 tol<=1.490e-07 ratio=0.000
+[PASSED     ] positive: vector/fused 257 | n=257 peak=0.000e+00 tol<=1.788e-07 ratio=0.000
+[PASSED     ] positive: vector/fused 1003 | n=1003 peak=0.000e+00 tol<=1.788e-07 ratio=0.000
+[PASSED     ] positive: vector/fused 4099 | n=4099 peak=0.000e+00 tol<=1.788e-07 ratio=0.000
+[PASSED     ] positive: vector/fused 65536 | n=65536 peak=0.000e+00 tol<=1.788e-07 ratio=0.000
+[PASSED     ] behaviour: --help
+[PASSED     ] behaviour: earlier output is preserved
+[PASSED     ] behaviour: seed controls inputs
+[PASSED     ] negative: matmul shape '0x3x4' | exit 2 (bad usage)
+[PASSED     ] negative: matmul shape '3x0x4' | exit 2 (bad usage)
+[PASSED     ] negative: matmul shape '3x4x0' | exit 2 (bad usage)
+[PASSED     ] negative: matmul shape '-1x3x4' | exit 2 (bad usage)
+[PASSED     ] negative: matmul shape '3x4' | exit 2 (bad usage)
+[PASSED     ] negative: matmul shape '3x4x5x6' | exit 2 (bad usage)
+[PASSED     ] negative: matmul shape '4294967297x1x1' | exit 2 (bad usage)
+[PASSED     ] negative: matmul shape '4294967296x4294967296x1' | exit 2 (bad usage)
+[PASSED     ] negative: matmul shape '2x2x40000' | exit 2 (bad usage)
+[PASSED     ] negative: matmul shape '300x300x1' | exit 2 (bad usage)
+[PASSED     ] negative: transpose shape '0x5' | exit 2 (bad usage)
+[PASSED     ] negative: transpose shape '5x0' | exit 2 (bad usage)
+[PASSED     ] negative: transpose shape '0x0' | exit 2 (bad usage)
+[PASSED     ] negative: transpose shape '3x-4' | exit 2 (bad usage)
+[PASSED     ] negative: transpose shape '3' | exit 2 (bad usage)
+[PASSED     ] negative: transpose shape '3X4' | exit 2 (bad usage)
+[PASSED     ] negative: transpose shape '3xx4' | exit 2 (bad usage)
+[PASSED     ] negative: transpose shape '3x4x' | exit 2 (bad usage)
+[PASSED     ] negative: transpose shape 'x3' | exit 2 (bad usage)
+[PASSED     ] negative: transpose shape '3.5x2' | exit 2 (bad usage)
+[PASSED     ] negative: transpose shape '65536x65536' | exit 2 (bad usage)
+[PASSED     ] negative: transpose shape '4294967296x4294967296' | exit 2 (bad usage)
+[PASSED     ] negative: transpose shape '257x256' | exit 2 (bad usage)
+[PASSED     ] negative: reduce shape '0' | exit 2 (bad usage)
+[PASSED     ] negative: reduce shape '-7' | exit 2 (bad usage)
+[PASSED     ] negative: reduce shape '' | exit 2 (bad usage)
+[PASSED     ] negative: reduce shape 'abc' | exit 2 (bad usage)
+[PASSED     ] negative: reduce shape '3x4' | exit 2 (bad usage)
+[PASSED     ] negative: reduce shape '1e3' | exit 2 (bad usage)
+[PASSED     ] negative: reduce shape '65537' | exit 2 (bad usage)
+[PASSED     ] negative: reduce shape '4294967297' | exit 2 (bad usage)
+[PASSED     ] negative: reduce shape '18446744073709551617' | exit 2 (bad usage)
+[PASSED     ] negative: reduce shape '99999999999999999999999999' | exit 2 (bad usage)
+[PASSED     ] negative: vector shape '0' | exit 2 (bad usage)
+[PASSED     ] negative: vector shape '-1' | exit 2 (bad usage)
+[PASSED     ] negative: vector shape '3x4' | exit 2 (bad usage)
+[PASSED     ] negative: vector shape '65537' | exit 2 (bad usage)
+[PASSED     ] negative: vector shape '18446744073709551616' | exit 2 (bad usage)
+[PASSED     ] negative: unknown variant | exit 2 (bad usage)
+[PASSED     ] negative: unknown backend | exit 2 (bad usage)
+[PASSED     ] negative: unknown op | exit 2 (bad usage)
+[PASSED     ] negative: unknown suite | exit 2 (bad usage)
+[PASSED     ] negative: unknown flag | exit 2 (bad usage)
+[PASSED     ] negative: missing --out | exit 2 (bad usage)
+[PASSED     ] negative: flag without value | exit 2 (bad usage)
+[PASSED     ] negative: --shape with op all | exit 2 (bad usage)
+[PASSED     ] negative: --variant with op all | exit 2 (bad usage)
+[PASSED     ] negative: --dump-output with op all | exit 2 (bad usage)
+[PASSED     ] negative: dump without variant | exit 2 (bad usage)
+[PASSED     ] negative: dump without shape | exit 2 (bad usage)
+[PASSED     ] negative: zero iterations | exit 2 (bad usage)
+[PASSED     ] negative: negative iterations | exit 2 (bad usage)
+[PASSED     ] negative: text iterations | exit 2 (bad usage)
+[PASSED     ] negative: negative warmup | exit 2 (bad usage)
+[PASSED     ] negative: overflowing iterations | exit 2 (bad usage)
+[PASSED     ] negative: variant of the other backend | exit 2 (bad usage)
+
+Coverage (positive cases passed / planned)
+  matmul/naive          12 / 12
+  matmul/tiled          12 / 12
+  matmul/tiled32        12 / 12
+  transpose/naive       15 / 15
+  transpose/tiled       15 / 15
+  transpose/padded      15 / 15
+  transpose/tiled16     15 / 15
+  transpose/padded16    15 / 15
+  transpose/copy        15 / 15
+  reduce/basic          17 / 17
+  reduce/warp           17 / 17
+  vector/unfused        13 / 13
+  vector/fused          13 / 13
+
+PASS: 245 passed, 0 failed, 0 unavailable or not run, backend=cuda

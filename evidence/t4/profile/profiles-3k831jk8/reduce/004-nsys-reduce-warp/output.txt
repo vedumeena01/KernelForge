@@ -1,0 +1,17 @@
+1798017090616165422-965436118 4 successful rows
+Collecting data...
+Generating '/tmp/nsys-report-df6b.qdstrm'
+
+[1/1] [0%                          ] report.nsys-rep
+[1/1] [0%                          ] report.nsys-rep
+[1/1] [6%                          ] report.nsys-rep
+[1/1] [13%                         ] report.nsys-rep
+[1/1] [================68%         ] report.nsys-rep
+[1/1] [=================73%        ] report.nsys-rep
+[1/1] [==================77%       ] report.nsys-rep
+[1/1] [==================78%       ] report.nsys-rep
+[1/1] [===================80%      ] report.nsys-rep
+[1/1] [========================100%] report.nsys-rep
+[1/1] [========================100%] report.nsys-rep
+Generated:
+	<lab>/private-traces-3k831jk8/reduce/004-nsys-reduce-warp/report.nsys-rep

@@ -1,0 +1,79 @@
+{
+ "profiled": true,
+ "note": "Not benchmark data. Timings under a profiler are distorted.",
+ "tools": {
+  "nvcc": {
+   "available": true,
+   "path": "/usr/local/cuda/bin/nvcc",
+   "version": "Cuda compilation tools, release 13.0, V13.0.88",
+   "query_exit": 0
+  },
+  "nvidia-smi": {
+   "available": true,
+   "path": "/opt/bin/nvidia-smi",
+   "version": "Tesla T4, 580.82.07, 15360 MiB",
+   "query_exit": 0
+  },
+  "ncu": {
+   "available": true,
+   "path": "/usr/local/cuda/bin/ncu",
+   "version": "Version 2025.3.1.0 (build 36398880) (public-release)",
+   "query_exit": 0
+  },
+  "nsys": {
+   "available": true,
+   "path": "/usr/local/bin/nsys",
+   "version": "NVIDIA Nsight Systems version 2025.3.1.0",
+   "query_exit": 0
+  },
+  "compute-sanitizer": {
+   "available": true,
+   "path": "/usr/local/cuda/bin/compute-sanitizer",
+   "version": "Version 2025.3.1.0 (build 36400806) (public-release)",
+   "query_exit": 0
+  }
+ },
+ "exit_code": 0,
+ "runs": [
+  {
+   "name": "001-ncu-vector-unfused",
+   "tool": "ncu",
+   "op": "vector",
+   "variant": "unfused",
+   "shape": "4194304",
+   "status": "passed",
+   "detail": "",
+   "command": "/usr/local/cuda/bin/ncu --target-processes application-only --page details --export <lab>/private-traces-3k831jk8/vector/001-ncu-vector-unfused/report --section SpeedOfLight --section ComputeWorkloadAnalysis --section InstructionStats --section MemoryWorkloadAnalysis --section MemoryWorkloadAnalysis_Tables --section Occupancy --section LaunchStats --section SchedulerStats --section WarpStateStats --section SourceCounters --metrics l1tex__data_bank_conflicts_pipe_lsu,l1tex__data_bank_conflicts_pipe_lsu_mem_shared,dram__bytes_read,dram__bytes_write,smsp__inst_executed,smsp__thread_inst_executed_per_inst_executed <lab>/source/build-gpu/bin/kf_bench --backend cuda --op vector --suite smoke --variant unfused --shape 4194304 --iterations 1 --warmup 0 --out <lab>/private-traces-3k831jk8/vector/001-ncu-vector-unfused/kf_out"
+  },
+  {
+   "name": "002-ncu-vector-fused",
+   "tool": "ncu",
+   "op": "vector",
+   "variant": "fused",
+   "shape": "4194304",
+   "status": "passed",
+   "detail": "",
+   "command": "/usr/local/cuda/bin/ncu --target-processes application-only --page details --export <lab>/private-traces-3k831jk8/vector/002-ncu-vector-fused/report --section SpeedOfLight --section ComputeWorkloadAnalysis --section InstructionStats --section MemoryWorkloadAnalysis --section MemoryWorkloadAnalysis_Tables --section Occupancy --section LaunchStats --section SchedulerStats --section WarpStateStats --section SourceCounters --metrics l1tex__data_bank_conflicts_pipe_lsu,l1tex__data_bank_conflicts_pipe_lsu_mem_shared,dram__bytes_read,dram__bytes_write,smsp__inst_executed,smsp__thread_inst_executed_per_inst_executed <lab>/source/build-gpu/bin/kf_bench --backend cuda --op vector --suite smoke --variant fused --shape 4194304 --iterations 1 --warmup 0 --out <lab>/private-traces-3k831jk8/vector/002-ncu-vector-fused/kf_out"
+  },
+  {
+   "name": "003-nsys-vector-unfused",
+   "tool": "nsys",
+   "op": "vector",
+   "variant": "unfused",
+   "shape": "4194304",
+   "status": "passed",
+   "detail": "",
+   "command": "/usr/local/bin/nsys profile --trace=cuda --output <lab>/private-traces-3k831jk8/vector/003-nsys-vector-unfused/report <lab>/source/build-gpu/bin/kf_bench --backend cuda --op vector --suite smoke --variant unfused --shape 4194304 --iterations 10 --warmup 0 --out <lab>/private-traces-3k831jk8/vector/003-nsys-vector-unfused/kf_out"
+  },
+  {
+   "name": "004-nsys-vector-fused",
+   "tool": "nsys",
+   "op": "vector",
+   "variant": "fused",
+   "shape": "4194304",
+   "status": "passed",
+   "detail": "",
+   "command": "/usr/local/bin/nsys profile --trace=cuda --output <lab>/private-traces-3k831jk8/vector/004-nsys-vector-fused/report <lab>/source/build-gpu/bin/kf_bench --backend cuda --op vector --suite smoke --variant fused --shape 4194304 --iterations 10 --warmup 0 --out <lab>/private-traces-3k831jk8/vector/004-nsys-vector-fused/kf_out"
+  }
+ ]
+}

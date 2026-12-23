@@ -1,0 +1,7 @@
+[ 40%] Building CXX object CMakeFiles/kf_unit.dir/tests/unit.cpp.o
+[ 40%] Building CXX object CMakeFiles/kf_bench.dir/src/main.cpp.o
+[ 60%] Linking CXX executable kf_unit
+[ 60%] Built target kf_unit
+[ 80%] Building CUDA object CMakeFiles/kf_bench.dir/src/gpu.cu.o
+[100%] Linking CXX executable bin/kf_bench
+[100%] Built target kf_bench

@@ -1,0 +1,18 @@
+NOTE: kernel medians below 0.02 ms include launch cost and timer granularity, so do not quote these speedups as kernel gains: rows 4, 8, 16, 20, 24, 28, 40, 48
+SLOWDOWN: matmul 31x37x17 kernel tiled = 0.8x of naive
+SLOWDOWN: matmul 31x37x17 end_to_end tiled = 0.9918x of naive
+SLOWDOWN: matmul 31x37x17 kernel tiled32 = 0.6266x of naive
+SLOWDOWN: matmul 31x37x17 end_to_end tiled32 = 0.8379x of naive
+SLOWDOWN: transpose 31x37 kernel tiled = 0.9648x of naive
+SPEEDUP: transpose 31x37 end_to_end tiled = 1.024x of naive
+SPEEDUP: transpose 31x37 kernel padded = 1.047x of naive
+SPEEDUP: transpose 31x37 end_to_end padded = 1.041x of naive
+SLOWDOWN: transpose 31x37 kernel tiled16 = 0.996x of naive
+SPEEDUP: transpose 31x37 end_to_end tiled16 = 1.021x of naive
+SPEEDUP: transpose 31x37 kernel padded16 = 1.044x of naive
+SPEEDUP: transpose 31x37 end_to_end padded16 = 1.019x of naive
+SPEEDUP: reduce 1003 kernel warp = 1.026x of basic
+SPEEDUP: reduce 1003 end_to_end warp = 1.028x of basic
+SPEEDUP: vector 1003 kernel fused = 1.518x of unfused
+SPEEDUP: vector 1003 end_to_end fused = 1.111x of unfused
+VALID: 0 errors, 0 warnings; rows ok=52 skipped=0 failed=0

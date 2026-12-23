@@ -1,0 +1,61 @@
+Start (ns),Duration (ns),CorrId,GrdX,GrdY,GrdZ,BlkX,BlkY,BlkZ,Reg/Trd,StcSMem (MB),DymSMem (MB),Bytes (MB),Throughput (MB/s),SrcMemKd,DstMemKd,Device,Ctx,GreenCtx,Strm,Name
+588484318,70176,130,,,,,,,,,,16.777,239058.551,Device,,Tesla T4 (0),1,,7,[CUDA memset]
+588801021,3509908,133,,,,,,,,,,16.777,4764.729,Pageable,Device,Tesla T4 (0),1,,7,[CUDA memcpy Host-to-Device]
+592535344,3434037,134,,,,,,,,,,16.777,4882.170,Pageable,Device,Tesla T4 (0),1,,7,[CUDA memcpy Host-to-Device]
+596327748,161151,139,16384,1,1,256,1,1,16,0.000,0.000,,,,,Tesla T4 (0),1,,7,"void kf::<unnamed>::element<(kf::<unnamed>::Action)0>(const float *, const float *, float *, int)"
+596494691,199264,143,16384,1,1,256,1,1,16,0.000,0.000,,,,,Tesla T4 (0),1,,7,"void kf::<unnamed>::element<(kf::<unnamed>::Action)1>(const float *, const float *, float *, int)"
+596701891,3521556,146,,,,,,,,,,16.777,4747.952,Device,Pageable,Tesla T4 (0),1,,7,[CUDA memcpy Device-to-Host]
+615359045,69856,152,,,,,,,,,,16.777,240165.847,Device,,Tesla T4 (0),1,,7,[CUDA memset]
+615675204,3432181,155,,,,,,,,,,16.777,4882.170,Pageable,Device,Tesla T4 (0),1,,7,[CUDA memcpy Host-to-Device]
+619261433,3305013,156,,,,,,,,,,16.777,5066.719,Pageable,Device,Tesla T4 (0),1,,7,[CUDA memcpy Host-to-Device]
+622574190,160607,159,16384,1,1,256,1,1,16,0.000,0.000,,,,,Tesla T4 (0),1,,7,"void kf::<unnamed>::element<(kf::<unnamed>::Action)0>(const float *, const float *, float *, int)"
+622735917,199264,162,16384,1,1,256,1,1,16,0.000,0.000,,,,,Tesla T4 (0),1,,7,"void kf::<unnamed>::element<(kf::<unnamed>::Action)1>(const float *, const float *, float *, int)"
+622945196,3433813,165,,,,,,,,,,16.777,4882.170,Device,Pageable,Tesla T4 (0),1,,7,[CUDA memcpy Device-to-Host]
+642258541,68832,171,,,,,,,,,,16.777,243739.394,Device,,Tesla T4 (0),1,,7,[CUDA memset]
+642568588,3507796,174,,,,,,,,,,16.777,4781.507,Pageable,Device,Tesla T4 (0),1,,7,[CUDA memcpy Host-to-Device]
+646233376,3491476,175,,,,,,,,,,16.777,4798.284,Pageable,Device,Tesla T4 (0),1,,7,[CUDA memcpy Host-to-Device]
+649732564,160992,178,16384,1,1,256,1,1,16,0.000,0.000,,,,,Tesla T4 (0),1,,7,"void kf::<unnamed>::element<(kf::<unnamed>::Action)0>(const float *, const float *, float *, int)"
+649894740,199551,181,16384,1,1,256,1,1,16,0.000,0.000,,,,,Tesla T4 (0),1,,7,"void kf::<unnamed>::element<(kf::<unnamed>::Action)1>(const float *, const float *, float *, int)"
+650101395,3440917,184,,,,,,,,,,16.777,4865.393,Device,Pageable,Tesla T4 (0),1,,7,[CUDA memcpy Device-to-Host]
+669177109,69183,190,,,,,,,,,,16.777,242497.880,Device,,Tesla T4 (0),1,,7,[CUDA memset]
+669491731,3418197,193,,,,,,,,,,16.777,4898.947,Pageable,Device,Tesla T4 (0),1,,7,[CUDA memcpy Host-to-Device]
+673063016,3503348,194,,,,,,,,,,16.777,4781.507,Pageable,Device,Tesla T4 (0),1,,7,[CUDA memcpy Host-to-Device]
+676575676,160960,197,16384,1,1,256,1,1,16,0.000,0.000,,,,,Tesla T4 (0),1,,7,"void kf::<unnamed>::element<(kf::<unnamed>::Action)0>(const float *, const float *, float *, int)"
+676737980,199423,200,16384,1,1,256,1,1,16,0.000,0.000,,,,,Tesla T4 (0),1,,7,"void kf::<unnamed>::element<(kf::<unnamed>::Action)1>(const float *, const float *, float *, int)"
+676948731,3434389,203,,,,,,,,,,16.777,4882.170,Device,Pageable,Tesla T4 (0),1,,7,[CUDA memcpy Device-to-Host]
+695942845,69663,209,,,,,,,,,,16.777,240820.158,Device,,Tesla T4 (0),1,,7,[CUDA memset]
+696314331,3724020,212,,,,,,,,,,16.777,4496.294,Pageable,Device,Tesla T4 (0),1,,7,[CUDA memcpy Host-to-Device]
+700194095,3507124,213,,,,,,,,,,16.777,4781.507,Pageable,Device,Tesla T4 (0),1,,7,[CUDA memcpy Host-to-Device]
+703712547,160863,216,16384,1,1,256,1,1,16,0.000,0.000,,,,,Tesla T4 (0),1,,7,"void kf::<unnamed>::element<(kf::<unnamed>::Action)0>(const float *, const float *, float *, int)"
+703874594,199200,219,16384,1,1,256,1,1,16,0.000,0.000,,,,,Tesla T4 (0),1,,7,"void kf::<unnamed>::element<(kf::<unnamed>::Action)1>(const float *, const float *, float *, int)"
+704083618,3469812,222,,,,,,,,,,16.777,4831.838,Device,Pageable,Tesla T4 (0),1,,7,[CUDA memcpy Device-to-Host]
+722784004,69184,228,,,,,,,,,,16.777,242497.880,Device,,Tesla T4 (0),1,,7,[CUDA memset]
+723098083,3518933,231,,,,,,,,,,16.777,4764.729,Pageable,Device,Tesla T4 (0),1,,7,[CUDA memcpy Host-to-Device]
+726758199,3335957,232,,,,,,,,,,16.777,5016.388,Pageable,Device,Tesla T4 (0),1,,7,[CUDA memcpy Host-to-Device]
+730102028,161024,235,16384,1,1,256,1,1,16,0.000,0.000,,,,,Tesla T4 (0),1,,7,"void kf::<unnamed>::element<(kf::<unnamed>::Action)0>(const float *, const float *, float *, int)"
+730264268,199487,238,16384,1,1,256,1,1,16,0.000,0.000,,,,,Tesla T4 (0),1,,7,"void kf::<unnamed>::element<(kf::<unnamed>::Action)1>(const float *, const float *, float *, int)"
+730468107,3282741,241,,,,,,,,,,16.777,5100.274,Device,Pageable,Tesla T4 (0),1,,7,[CUDA memcpy Device-to-Host]
+748970702,69408,247,,,,,,,,,,16.777,241709.351,Device,,Tesla T4 (0),1,,7,[CUDA memset]
+749288813,3475445,250,,,,,,,,,,16.777,4815.061,Pageable,Device,Tesla T4 (0),1,,7,[CUDA memcpy Host-to-Device]
+752903105,3399029,251,,,,,,,,,,16.777,4932.502,Pageable,Device,Tesla T4 (0),1,,7,[CUDA memcpy Host-to-Device]
+756319350,161024,254,16384,1,1,256,1,1,16,0.000,0.000,,,,,Tesla T4 (0),1,,7,"void kf::<unnamed>::element<(kf::<unnamed>::Action)0>(const float *, const float *, float *, int)"
+756481526,199423,257,16384,1,1,256,1,1,16,0.000,0.000,,,,,Tesla T4 (0),1,,7,"void kf::<unnamed>::element<(kf::<unnamed>::Action)1>(const float *, const float *, float *, int)"
+756685493,3326997,260,,,,,,,,,,16.777,5033.165,Device,Pageable,Tesla T4 (0),1,,7,[CUDA memcpy Device-to-Host]
+775492119,69056,266,,,,,,,,,,16.777,242950.865,Device,,Tesla T4 (0),1,,7,[CUDA memset]
+775795574,3413365,269,,,,,,,,,,16.777,4898.947,Pageable,Device,Tesla T4 (0),1,,7,[CUDA memcpy Host-to-Device]
+779360554,3410709,270,,,,,,,,,,16.777,4915.724,Pageable,Device,Tesla T4 (0),1,,7,[CUDA memcpy Host-to-Device]
+782778463,160768,273,16384,1,1,256,1,1,16,0.000,0.000,,,,,Tesla T4 (0),1,,7,"void kf::<unnamed>::element<(kf::<unnamed>::Action)0>(const float *, const float *, float *, int)"
+782940319,199615,276,16384,1,1,256,1,1,16,0.000,0.000,,,,,Tesla T4 (0),1,,7,"void kf::<unnamed>::element<(kf::<unnamed>::Action)1>(const float *, const float *, float *, int)"
+783150494,3360629,279,,,,,,,,,,16.777,4982.833,Device,Pageable,Tesla T4 (0),1,,7,[CUDA memcpy Device-to-Host]
+801741089,70560,285,,,,,,,,,,16.777,237766.705,Device,,Tesla T4 (0),1,,7,[CUDA memset]
+802086368,3474196,288,,,,,,,,,,16.777,4815.061,Pageable,Device,Tesla T4 (0),1,,7,[CUDA memcpy Host-to-Device]
+805705492,3499764,289,,,,,,,,,,16.777,4781.507,Pageable,Device,Tesla T4 (0),1,,7,[CUDA memcpy Host-to-Device]
+809213960,163008,292,16384,1,1,256,1,1,16,0.000,0.000,,,,,Tesla T4 (0),1,,7,"void kf::<unnamed>::element<(kf::<unnamed>::Action)0>(const float *, const float *, float *, int)"
+809378312,200319,295,16384,1,1,256,1,1,16,0.000,0.000,,,,,Tesla T4 (0),1,,7,"void kf::<unnamed>::element<(kf::<unnamed>::Action)1>(const float *, const float *, float *, int)"
+809585991,3313653,298,,,,,,,,,,16.777,5049.942,Device,Pageable,Tesla T4 (0),1,,7,[CUDA memcpy Device-to-Host]
+827822219,69152,304,,,,,,,,,,16.777,242598.543,Device,,Tesla T4 (0),1,,7,[CUDA memset]
+828130154,3370101,307,,,,,,,,,,16.777,4966.056,Pageable,Device,Tesla T4 (0),1,,7,[CUDA memcpy Host-to-Device]
+831635998,3360629,308,,,,,,,,,,16.777,4982.833,Pageable,Device,Tesla T4 (0),1,,7,[CUDA memcpy Host-to-Device]
+835006387,162720,311,16384,1,1,256,1,1,16,0.000,0.000,,,,,Tesla T4 (0),1,,7,"void kf::<unnamed>::element<(kf::<unnamed>::Action)0>(const float *, const float *, float *, int)"
+835170483,200063,314,16384,1,1,256,1,1,16,0.000,0.000,,,,,Tesla T4 (0),1,,7,"void kf::<unnamed>::element<(kf::<unnamed>::Action)1>(const float *, const float *, float *, int)"
+835375250,3254453,317,,,,,,,,,,16.777,5150.605,Device,Pageable,Tesla T4 (0),1,,7,[CUDA memcpy Device-to-Host]

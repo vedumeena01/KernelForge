@@ -1,0 +1,7 @@
+Generating SQLite file <lab>/private-traces-3k831jk8/vector/004-nsys-vector-fused/report.sqlite from <lab>/private-traces-3k831jk8/vector/004-nsys-vector-fused/report.nsys-rep
+Processing [<lab>/private-traces-3k831jk8/vector/004-nsys-vector-fused/report.sqlite] with [/opt/nvidia/nsight-compute/2025.3.1/host/target-linux-x64/reports/cuda_gpu_kern_sum.py] to [<lab>/private-traces-3k831jk8/vector/004-nsys-vector-fused/stats_cuda_gpu_kern_sum.csv]... PROCESSED
+
+Processing [<lab>/private-traces-3k831jk8/vector/004-nsys-vector-fused/report.sqlite] with [/opt/nvidia/nsight-compute/2025.3.1/host/target-linux-x64/reports/cuda_gpu_mem_time_sum.py] to [<lab>/private-traces-3k831jk8/vector/004-nsys-vector-fused/stats_cuda_gpu_mem_time_sum.csv]... PROCESSED
+
+Processing [<lab>/private-traces-3k831jk8/vector/004-nsys-vector-fused/report.sqlite] with [/opt/nvidia/nsight-compute/2025.3.1/host/target-linux-x64/reports/cuda_gpu_trace.py] to [<lab>/private-traces-3k831jk8/vector/004-nsys-vector-fused/stats_cuda_gpu_trace.csv]... PROCESSED
+

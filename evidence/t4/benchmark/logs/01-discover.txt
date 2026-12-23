@@ -1,0 +1,32 @@
+{
+ "nvcc": {
+  "available": true,
+  "path": "/usr/local/cuda/bin/nvcc",
+  "version": "Cuda compilation tools, release 13.0, V13.0.88",
+  "query_exit": 0
+ },
+ "nvidia-smi": {
+  "available": true,
+  "path": "/opt/bin/nvidia-smi",
+  "version": "Tesla T4, 580.82.07, 15360 MiB",
+  "query_exit": 0
+ },
+ "ncu": {
+  "available": true,
+  "path": "/usr/local/cuda/bin/ncu",
+  "version": "Version 2025.3.1.0 (build 36398880) (public-release)",
+  "query_exit": 0
+ },
+ "nsys": {
+  "available": true,
+  "path": "/usr/local/bin/nsys",
+  "version": "NVIDIA Nsight Systems version 2025.3.1.0",
+  "query_exit": 0
+ },
+ "compute-sanitizer": {
+  "available": true,
+  "path": "/usr/local/cuda/bin/compute-sanitizer",
+  "version": "Version 2025.3.1.0 (build 36400806) (public-release)",
+  "query_exit": 0
+ }
+}

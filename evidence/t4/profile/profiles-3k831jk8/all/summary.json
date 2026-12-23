@@ -1,0 +1,559 @@
+{
+ "profiled": true,
+ "note": "Not benchmark data. Timings under a profiler are distorted.",
+ "tools": {
+  "nvcc": {
+   "available": true,
+   "path": "/usr/local/cuda/bin/nvcc",
+   "version": "Cuda compilation tools, release 13.0, V13.0.88",
+   "query_exit": 0
+  },
+  "nvidia-smi": {
+   "available": true,
+   "path": "/opt/bin/nvidia-smi",
+   "version": "Tesla T4, 580.82.07, 15360 MiB",
+   "query_exit": 0
+  },
+  "ncu": {
+   "available": true,
+   "path": "/usr/local/cuda/bin/ncu",
+   "version": "Version 2025.3.1.0 (build 36398880) (public-release)",
+   "query_exit": 0
+  },
+  "nsys": {
+   "available": true,
+   "path": "/usr/local/bin/nsys",
+   "version": "NVIDIA Nsight Systems version 2025.3.1.0",
+   "query_exit": 0
+  },
+  "compute-sanitizer": {
+   "available": true,
+   "path": "/usr/local/cuda/bin/compute-sanitizer",
+   "version": "Version 2025.3.1.0 (build 36400806) (public-release)",
+   "query_exit": 0
+  }
+ },
+ "exit_code": 0,
+ "runs": [
+  {
+   "name": "001-memcheck-matmul-naive",
+   "tool": "memcheck",
+   "op": "matmul",
+   "variant": "naive",
+   "shape": "33x17x65",
+   "status": "passed",
+   "detail": "zero findings",
+   "command": "/usr/local/cuda/bin/compute-sanitizer --tool memcheck --error-exitcode 99 --leak-check full <lab>/source/build-gpu/bin/kf_bench --backend cuda --op matmul --suite smoke --variant naive --shape 33x17x65 --iterations 1 --warmup 0 --out <lab>/private-traces-3k831jk8/all/001-memcheck-matmul-naive/kf_out"
+  },
+  {
+   "name": "002-memcheck-matmul-tiled",
+   "tool": "memcheck",
+   "op": "matmul",
+   "variant": "tiled",
+   "shape": "33x17x65",
+   "status": "passed",
+   "detail": "zero findings",
+   "command": "/usr/local/cuda/bin/compute-sanitizer --tool memcheck --error-exitcode 99 --leak-check full <lab>/source/build-gpu/bin/kf_bench --backend cuda --op matmul --suite smoke --variant tiled --shape 33x17x65 --iterations 1 --warmup 0 --out <lab>/private-traces-3k831jk8/all/002-memcheck-matmul-tiled/kf_out"
+  },
+  {
+   "name": "003-memcheck-matmul-tiled32",
+   "tool": "memcheck",
+   "op": "matmul",
+   "variant": "tiled32",
+   "shape": "33x17x65",
+   "status": "passed",
+   "detail": "zero findings",
+   "command": "/usr/local/cuda/bin/compute-sanitizer --tool memcheck --error-exitcode 99 --leak-check full <lab>/source/build-gpu/bin/kf_bench --backend cuda --op matmul --suite smoke --variant tiled32 --shape 33x17x65 --iterations 1 --warmup 0 --out <lab>/private-traces-3k831jk8/all/003-memcheck-matmul-tiled32/kf_out"
+  },
+  {
+   "name": "004-memcheck-transpose-naive",
+   "tool": "memcheck",
+   "op": "transpose",
+   "variant": "naive",
+   "shape": "31x37",
+   "status": "passed",
+   "detail": "zero findings",
+   "command": "/usr/local/cuda/bin/compute-sanitizer --tool memcheck --error-exitcode 99 --leak-check full <lab>/source/build-gpu/bin/kf_bench --backend cuda --op transpose --suite smoke --variant naive --shape 31x37 --iterations 1 --warmup 0 --out <lab>/private-traces-3k831jk8/all/004-memcheck-transpose-naive/kf_out"
+  },
+  {
+   "name": "005-memcheck-transpose-tiled",
+   "tool": "memcheck",
+   "op": "transpose",
+   "variant": "tiled",
+   "shape": "31x37",
+   "status": "passed",
+   "detail": "zero findings",
+   "command": "/usr/local/cuda/bin/compute-sanitizer --tool memcheck --error-exitcode 99 --leak-check full <lab>/source/build-gpu/bin/kf_bench --backend cuda --op transpose --suite smoke --variant tiled --shape 31x37 --iterations 1 --warmup 0 --out <lab>/private-traces-3k831jk8/all/005-memcheck-transpose-tiled/kf_out"
+  },
+  {
+   "name": "006-memcheck-transpose-padded",
+   "tool": "memcheck",
+   "op": "transpose",
+   "variant": "padded",
+   "shape": "31x37",
+   "status": "passed",
+   "detail": "zero findings",
+   "command": "/usr/local/cuda/bin/compute-sanitizer --tool memcheck --error-exitcode 99 --leak-check full <lab>/source/build-gpu/bin/kf_bench --backend cuda --op transpose --suite smoke --variant padded --shape 31x37 --iterations 1 --warmup 0 --out <lab>/private-traces-3k831jk8/all/006-memcheck-transpose-padded/kf_out"
+  },
+  {
+   "name": "007-memcheck-transpose-tiled16",
+   "tool": "memcheck",
+   "op": "transpose",
+   "variant": "tiled16",
+   "shape": "31x37",
+   "status": "passed",
+   "detail": "zero findings",
+   "command": "/usr/local/cuda/bin/compute-sanitizer --tool memcheck --error-exitcode 99 --leak-check full <lab>/source/build-gpu/bin/kf_bench --backend cuda --op transpose --suite smoke --variant tiled16 --shape 31x37 --iterations 1 --warmup 0 --out <lab>/private-traces-3k831jk8/all/007-memcheck-transpose-tiled16/kf_out"
+  },
+  {
+   "name": "008-memcheck-transpose-padded16",
+   "tool": "memcheck",
+   "op": "transpose",
+   "variant": "padded16",
+   "shape": "31x37",
+   "status": "passed",
+   "detail": "zero findings",
+   "command": "/usr/local/cuda/bin/compute-sanitizer --tool memcheck --error-exitcode 99 --leak-check full <lab>/source/build-gpu/bin/kf_bench --backend cuda --op transpose --suite smoke --variant padded16 --shape 31x37 --iterations 1 --warmup 0 --out <lab>/private-traces-3k831jk8/all/008-memcheck-transpose-padded16/kf_out"
+  },
+  {
+   "name": "009-memcheck-transpose-copy",
+   "tool": "memcheck",
+   "op": "transpose",
+   "variant": "copy",
+   "shape": "31x37",
+   "status": "passed",
+   "detail": "zero findings",
+   "command": "/usr/local/cuda/bin/compute-sanitizer --tool memcheck --error-exitcode 99 --leak-check full <lab>/source/build-gpu/bin/kf_bench --backend cuda --op transpose --suite smoke --variant copy --shape 31x37 --iterations 1 --warmup 0 --out <lab>/private-traces-3k831jk8/all/009-memcheck-transpose-copy/kf_out"
+  },
+  {
+   "name": "010-memcheck-reduce-basic",
+   "tool": "memcheck",
+   "op": "reduce",
+   "variant": "basic",
+   "shape": "1003",
+   "status": "passed",
+   "detail": "zero findings",
+   "command": "/usr/local/cuda/bin/compute-sanitizer --tool memcheck --error-exitcode 99 --leak-check full <lab>/source/build-gpu/bin/kf_bench --backend cuda --op reduce --suite smoke --variant basic --shape 1003 --iterations 1 --warmup 0 --out <lab>/private-traces-3k831jk8/all/010-memcheck-reduce-basic/kf_out"
+  },
+  {
+   "name": "011-memcheck-reduce-warp",
+   "tool": "memcheck",
+   "op": "reduce",
+   "variant": "warp",
+   "shape": "1003",
+   "status": "passed",
+   "detail": "zero findings",
+   "command": "/usr/local/cuda/bin/compute-sanitizer --tool memcheck --error-exitcode 99 --leak-check full <lab>/source/build-gpu/bin/kf_bench --backend cuda --op reduce --suite smoke --variant warp --shape 1003 --iterations 1 --warmup 0 --out <lab>/private-traces-3k831jk8/all/011-memcheck-reduce-warp/kf_out"
+  },
+  {
+   "name": "012-memcheck-vector-unfused",
+   "tool": "memcheck",
+   "op": "vector",
+   "variant": "unfused",
+   "shape": "1003",
+   "status": "passed",
+   "detail": "zero findings",
+   "command": "/usr/local/cuda/bin/compute-sanitizer --tool memcheck --error-exitcode 99 --leak-check full <lab>/source/build-gpu/bin/kf_bench --backend cuda --op vector --suite smoke --variant unfused --shape 1003 --iterations 1 --warmup 0 --out <lab>/private-traces-3k831jk8/all/012-memcheck-vector-unfused/kf_out"
+  },
+  {
+   "name": "013-memcheck-vector-fused",
+   "tool": "memcheck",
+   "op": "vector",
+   "variant": "fused",
+   "shape": "1003",
+   "status": "passed",
+   "detail": "zero findings",
+   "command": "/usr/local/cuda/bin/compute-sanitizer --tool memcheck --error-exitcode 99 --leak-check full <lab>/source/build-gpu/bin/kf_bench --backend cuda --op vector --suite smoke --variant fused --shape 1003 --iterations 1 --warmup 0 --out <lab>/private-traces-3k831jk8/all/013-memcheck-vector-fused/kf_out"
+  },
+  {
+   "name": "014-racecheck-matmul-naive",
+   "tool": "racecheck",
+   "op": "matmul",
+   "variant": "naive",
+   "shape": "33x17x65",
+   "status": "passed",
+   "detail": "zero findings",
+   "command": "/usr/local/cuda/bin/compute-sanitizer --tool racecheck --error-exitcode 99 --racecheck-report all <lab>/source/build-gpu/bin/kf_bench --backend cuda --op matmul --suite smoke --variant naive --shape 33x17x65 --iterations 1 --warmup 0 --out <lab>/private-traces-3k831jk8/all/014-racecheck-matmul-naive/kf_out"
+  },
+  {
+   "name": "015-racecheck-matmul-tiled",
+   "tool": "racecheck",
+   "op": "matmul",
+   "variant": "tiled",
+   "shape": "33x17x65",
+   "status": "passed",
+   "detail": "zero findings",
+   "command": "/usr/local/cuda/bin/compute-sanitizer --tool racecheck --error-exitcode 99 --racecheck-report all <lab>/source/build-gpu/bin/kf_bench --backend cuda --op matmul --suite smoke --variant tiled --shape 33x17x65 --iterations 1 --warmup 0 --out <lab>/private-traces-3k831jk8/all/015-racecheck-matmul-tiled/kf_out"
+  },
+  {
+   "name": "016-racecheck-matmul-tiled32",
+   "tool": "racecheck",
+   "op": "matmul",
+   "variant": "tiled32",
+   "shape": "33x17x65",
+   "status": "passed",
+   "detail": "zero findings",
+   "command": "/usr/local/cuda/bin/compute-sanitizer --tool racecheck --error-exitcode 99 --racecheck-report all <lab>/source/build-gpu/bin/kf_bench --backend cuda --op matmul --suite smoke --variant tiled32 --shape 33x17x65 --iterations 1 --warmup 0 --out <lab>/private-traces-3k831jk8/all/016-racecheck-matmul-tiled32/kf_out"
+  },
+  {
+   "name": "017-racecheck-transpose-naive",
+   "tool": "racecheck",
+   "op": "transpose",
+   "variant": "naive",
+   "shape": "31x37",
+   "status": "passed",
+   "detail": "zero findings",
+   "command": "/usr/local/cuda/bin/compute-sanitizer --tool racecheck --error-exitcode 99 --racecheck-report all <lab>/source/build-gpu/bin/kf_bench --backend cuda --op transpose --suite smoke --variant naive --shape 31x37 --iterations 1 --warmup 0 --out <lab>/private-traces-3k831jk8/all/017-racecheck-transpose-naive/kf_out"
+  },
+  {
+   "name": "018-racecheck-transpose-tiled",
+   "tool": "racecheck",
+   "op": "transpose",
+   "variant": "tiled",
+   "shape": "31x37",
+   "status": "passed",
+   "detail": "zero findings",
+   "command": "/usr/local/cuda/bin/compute-sanitizer --tool racecheck --error-exitcode 99 --racecheck-report all <lab>/source/build-gpu/bin/kf_bench --backend cuda --op transpose --suite smoke --variant tiled --shape 31x37 --iterations 1 --warmup 0 --out <lab>/private-traces-3k831jk8/all/018-racecheck-transpose-tiled/kf_out"
+  },
+  {
+   "name": "019-racecheck-transpose-padded",
+   "tool": "racecheck",
+   "op": "transpose",
+   "variant": "padded",
+   "shape": "31x37",
+   "status": "passed",
+   "detail": "zero findings",
+   "command": "/usr/local/cuda/bin/compute-sanitizer --tool racecheck --error-exitcode 99 --racecheck-report all <lab>/source/build-gpu/bin/kf_bench --backend cuda --op transpose --suite smoke --variant padded --shape 31x37 --iterations 1 --warmup 0 --out <lab>/private-traces-3k831jk8/all/019-racecheck-transpose-padded/kf_out"
+  },
+  {
+   "name": "020-racecheck-transpose-tiled16",
+   "tool": "racecheck",
+   "op": "transpose",
+   "variant": "tiled16",
+   "shape": "31x37",
+   "status": "passed",
+   "detail": "zero findings",
+   "command": "/usr/local/cuda/bin/compute-sanitizer --tool racecheck --error-exitcode 99 --racecheck-report all <lab>/source/build-gpu/bin/kf_bench --backend cuda --op transpose --suite smoke --variant tiled16 --shape 31x37 --iterations 1 --warmup 0 --out <lab>/private-traces-3k831jk8/all/020-racecheck-transpose-tiled16/kf_out"
+  },
+  {
+   "name": "021-racecheck-transpose-padded16",
+   "tool": "racecheck",
+   "op": "transpose",
+   "variant": "padded16",
+   "shape": "31x37",
+   "status": "passed",
+   "detail": "zero findings",
+   "command": "/usr/local/cuda/bin/compute-sanitizer --tool racecheck --error-exitcode 99 --racecheck-report all <lab>/source/build-gpu/bin/kf_bench --backend cuda --op transpose --suite smoke --variant padded16 --shape 31x37 --iterations 1 --warmup 0 --out <lab>/private-traces-3k831jk8/all/021-racecheck-transpose-padded16/kf_out"
+  },
+  {
+   "name": "022-racecheck-transpose-copy",
+   "tool": "racecheck",
+   "op": "transpose",
+   "variant": "copy",
+   "shape": "31x37",
+   "status": "passed",
+   "detail": "zero findings",
+   "command": "/usr/local/cuda/bin/compute-sanitizer --tool racecheck --error-exitcode 99 --racecheck-report all <lab>/source/build-gpu/bin/kf_bench --backend cuda --op transpose --suite smoke --variant copy --shape 31x37 --iterations 1 --warmup 0 --out <lab>/private-traces-3k831jk8/all/022-racecheck-transpose-copy/kf_out"
+  },
+  {
+   "name": "023-racecheck-reduce-basic",
+   "tool": "racecheck",
+   "op": "reduce",
+   "variant": "basic",
+   "shape": "1003",
+   "status": "passed",
+   "detail": "zero findings",
+   "command": "/usr/local/cuda/bin/compute-sanitizer --tool racecheck --error-exitcode 99 --racecheck-report all <lab>/source/build-gpu/bin/kf_bench --backend cuda --op reduce --suite smoke --variant basic --shape 1003 --iterations 1 --warmup 0 --out <lab>/private-traces-3k831jk8/all/023-racecheck-reduce-basic/kf_out"
+  },
+  {
+   "name": "024-racecheck-reduce-warp",
+   "tool": "racecheck",
+   "op": "reduce",
+   "variant": "warp",
+   "shape": "1003",
+   "status": "passed",
+   "detail": "zero findings",
+   "command": "/usr/local/cuda/bin/compute-sanitizer --tool racecheck --error-exitcode 99 --racecheck-report all <lab>/source/build-gpu/bin/kf_bench --backend cuda --op reduce --suite smoke --variant warp --shape 1003 --iterations 1 --warmup 0 --out <lab>/private-traces-3k831jk8/all/024-racecheck-reduce-warp/kf_out"
+  },
+  {
+   "name": "025-racecheck-vector-unfused",
+   "tool": "racecheck",
+   "op": "vector",
+   "variant": "unfused",
+   "shape": "1003",
+   "status": "passed",
+   "detail": "zero findings",
+   "command": "/usr/local/cuda/bin/compute-sanitizer --tool racecheck --error-exitcode 99 --racecheck-report all <lab>/source/build-gpu/bin/kf_bench --backend cuda --op vector --suite smoke --variant unfused --shape 1003 --iterations 1 --warmup 0 --out <lab>/private-traces-3k831jk8/all/025-racecheck-vector-unfused/kf_out"
+  },
+  {
+   "name": "026-racecheck-vector-fused",
+   "tool": "racecheck",
+   "op": "vector",
+   "variant": "fused",
+   "shape": "1003",
+   "status": "passed",
+   "detail": "zero findings",
+   "command": "/usr/local/cuda/bin/compute-sanitizer --tool racecheck --error-exitcode 99 --racecheck-report all <lab>/source/build-gpu/bin/kf_bench --backend cuda --op vector --suite smoke --variant fused --shape 1003 --iterations 1 --warmup 0 --out <lab>/private-traces-3k831jk8/all/026-racecheck-vector-fused/kf_out"
+  },
+  {
+   "name": "027-synccheck-matmul-naive",
+   "tool": "synccheck",
+   "op": "matmul",
+   "variant": "naive",
+   "shape": "33x17x65",
+   "status": "passed",
+   "detail": "zero findings",
+   "command": "/usr/local/cuda/bin/compute-sanitizer --tool synccheck --error-exitcode 99 <lab>/source/build-gpu/bin/kf_bench --backend cuda --op matmul --suite smoke --variant naive --shape 33x17x65 --iterations 1 --warmup 0 --out <lab>/private-traces-3k831jk8/all/027-synccheck-matmul-naive/kf_out"
+  },
+  {
+   "name": "028-synccheck-matmul-tiled",
+   "tool": "synccheck",
+   "op": "matmul",
+   "variant": "tiled",
+   "shape": "33x17x65",
+   "status": "passed",
+   "detail": "zero findings",
+   "command": "/usr/local/cuda/bin/compute-sanitizer --tool synccheck --error-exitcode 99 <lab>/source/build-gpu/bin/kf_bench --backend cuda --op matmul --suite smoke --variant tiled --shape 33x17x65 --iterations 1 --warmup 0 --out <lab>/private-traces-3k831jk8/all/028-synccheck-matmul-tiled/kf_out"
+  },
+  {
+   "name": "029-synccheck-matmul-tiled32",
+   "tool": "synccheck",
+   "op": "matmul",
+   "variant": "tiled32",
+   "shape": "33x17x65",
+   "status": "passed",
+   "detail": "zero findings",
+   "command": "/usr/local/cuda/bin/compute-sanitizer --tool synccheck --error-exitcode 99 <lab>/source/build-gpu/bin/kf_bench --backend cuda --op matmul --suite smoke --variant tiled32 --shape 33x17x65 --iterations 1 --warmup 0 --out <lab>/private-traces-3k831jk8/all/029-synccheck-matmul-tiled32/kf_out"
+  },
+  {
+   "name": "030-synccheck-transpose-naive",
+   "tool": "synccheck",
+   "op": "transpose",
+   "variant": "naive",
+   "shape": "31x37",
+   "status": "passed",
+   "detail": "zero findings",
+   "command": "/usr/local/cuda/bin/compute-sanitizer --tool synccheck --error-exitcode 99 <lab>/source/build-gpu/bin/kf_bench --backend cuda --op transpose --suite smoke --variant naive --shape 31x37 --iterations 1 --warmup 0 --out <lab>/private-traces-3k831jk8/all/030-synccheck-transpose-naive/kf_out"
+  },
+  {
+   "name": "031-synccheck-transpose-tiled",
+   "tool": "synccheck",
+   "op": "transpose",
+   "variant": "tiled",
+   "shape": "31x37",
+   "status": "passed",
+   "detail": "zero findings",
+   "command": "/usr/local/cuda/bin/compute-sanitizer --tool synccheck --error-exitcode 99 <lab>/source/build-gpu/bin/kf_bench --backend cuda --op transpose --suite smoke --variant tiled --shape 31x37 --iterations 1 --warmup 0 --out <lab>/private-traces-3k831jk8/all/031-synccheck-transpose-tiled/kf_out"
+  },
+  {
+   "name": "032-synccheck-transpose-padded",
+   "tool": "synccheck",
+   "op": "transpose",
+   "variant": "padded",
+   "shape": "31x37",
+   "status": "passed",
+   "detail": "zero findings",
+   "command": "/usr/local/cuda/bin/compute-sanitizer --tool synccheck --error-exitcode 99 <lab>/source/build-gpu/bin/kf_bench --backend cuda --op transpose --suite smoke --variant padded --shape 31x37 --iterations 1 --warmup 0 --out <lab>/private-traces-3k831jk8/all/032-synccheck-transpose-padded/kf_out"
+  },
+  {
+   "name": "033-synccheck-transpose-tiled16",
+   "tool": "synccheck",
+   "op": "transpose",
+   "variant": "tiled16",
+   "shape": "31x37",
+   "status": "passed",
+   "detail": "zero findings",
+   "command": "/usr/local/cuda/bin/compute-sanitizer --tool synccheck --error-exitcode 99 <lab>/source/build-gpu/bin/kf_bench --backend cuda --op transpose --suite smoke --variant tiled16 --shape 31x37 --iterations 1 --warmup 0 --out <lab>/private-traces-3k831jk8/all/033-synccheck-transpose-tiled16/kf_out"
+  },
+  {
+   "name": "034-synccheck-transpose-padded16",
+   "tool": "synccheck",
+   "op": "transpose",
+   "variant": "padded16",
+   "shape": "31x37",
+   "status": "passed",
+   "detail": "zero findings",
+   "command": "/usr/local/cuda/bin/compute-sanitizer --tool synccheck --error-exitcode 99 <lab>/source/build-gpu/bin/kf_bench --backend cuda --op transpose --suite smoke --variant padded16 --shape 31x37 --iterations 1 --warmup 0 --out <lab>/private-traces-3k831jk8/all/034-synccheck-transpose-padded16/kf_out"
+  },
+  {
+   "name": "035-synccheck-transpose-copy",
+   "tool": "synccheck",
+   "op": "transpose",
+   "variant": "copy",
+   "shape": "31x37",
+   "status": "passed",
+   "detail": "zero findings",
+   "command": "/usr/local/cuda/bin/compute-sanitizer --tool synccheck --error-exitcode 99 <lab>/source/build-gpu/bin/kf_bench --backend cuda --op transpose --suite smoke --variant copy --shape 31x37 --iterations 1 --warmup 0 --out <lab>/private-traces-3k831jk8/all/035-synccheck-transpose-copy/kf_out"
+  },
+  {
+   "name": "036-synccheck-reduce-basic",
+   "tool": "synccheck",
+   "op": "reduce",
+   "variant": "basic",
+   "shape": "1003",
+   "status": "passed",
+   "detail": "zero findings",
+   "command": "/usr/local/cuda/bin/compute-sanitizer --tool synccheck --error-exitcode 99 <lab>/source/build-gpu/bin/kf_bench --backend cuda --op reduce --suite smoke --variant basic --shape 1003 --iterations 1 --warmup 0 --out <lab>/private-traces-3k831jk8/all/036-synccheck-reduce-basic/kf_out"
+  },
+  {
+   "name": "037-synccheck-reduce-warp",
+   "tool": "synccheck",
+   "op": "reduce",
+   "variant": "warp",
+   "shape": "1003",
+   "status": "passed",
+   "detail": "zero findings",
+   "command": "/usr/local/cuda/bin/compute-sanitizer --tool synccheck --error-exitcode 99 <lab>/source/build-gpu/bin/kf_bench --backend cuda --op reduce --suite smoke --variant warp --shape 1003 --iterations 1 --warmup 0 --out <lab>/private-traces-3k831jk8/all/037-synccheck-reduce-warp/kf_out"
+  },
+  {
+   "name": "038-synccheck-vector-unfused",
+   "tool": "synccheck",
+   "op": "vector",
+   "variant": "unfused",
+   "shape": "1003",
+   "status": "passed",
+   "detail": "zero findings",
+   "command": "/usr/local/cuda/bin/compute-sanitizer --tool synccheck --error-exitcode 99 <lab>/source/build-gpu/bin/kf_bench --backend cuda --op vector --suite smoke --variant unfused --shape 1003 --iterations 1 --warmup 0 --out <lab>/private-traces-3k831jk8/all/038-synccheck-vector-unfused/kf_out"
+  },
+  {
+   "name": "039-synccheck-vector-fused",
+   "tool": "synccheck",
+   "op": "vector",
+   "variant": "fused",
+   "shape": "1003",
+   "status": "passed",
+   "detail": "zero findings",
+   "command": "/usr/local/cuda/bin/compute-sanitizer --tool synccheck --error-exitcode 99 <lab>/source/build-gpu/bin/kf_bench --backend cuda --op vector --suite smoke --variant fused --shape 1003 --iterations 1 --warmup 0 --out <lab>/private-traces-3k831jk8/all/039-synccheck-vector-fused/kf_out"
+  },
+  {
+   "name": "040-initcheck-matmul-naive",
+   "tool": "initcheck",
+   "op": "matmul",
+   "variant": "naive",
+   "shape": "33x17x65",
+   "status": "passed",
+   "detail": "zero findings",
+   "command": "/usr/local/cuda/bin/compute-sanitizer --tool initcheck --error-exitcode 99 --track-unused-memory <lab>/source/build-gpu/bin/kf_bench --backend cuda --op matmul --suite smoke --variant naive --shape 33x17x65 --iterations 1 --warmup 0 --out <lab>/private-traces-3k831jk8/all/040-initcheck-matmul-naive/kf_out"
+  },
+  {
+   "name": "041-initcheck-matmul-tiled",
+   "tool": "initcheck",
+   "op": "matmul",
+   "variant": "tiled",
+   "shape": "33x17x65",
+   "status": "passed",
+   "detail": "zero findings",
+   "command": "/usr/local/cuda/bin/compute-sanitizer --tool initcheck --error-exitcode 99 --track-unused-memory <lab>/source/build-gpu/bin/kf_bench --backend cuda --op matmul --suite smoke --variant tiled --shape 33x17x65 --iterations 1 --warmup 0 --out <lab>/private-traces-3k831jk8/all/041-initcheck-matmul-tiled/kf_out"
+  },
+  {
+   "name": "042-initcheck-matmul-tiled32",
+   "tool": "initcheck",
+   "op": "matmul",
+   "variant": "tiled32",
+   "shape": "33x17x65",
+   "status": "passed",
+   "detail": "zero findings",
+   "command": "/usr/local/cuda/bin/compute-sanitizer --tool initcheck --error-exitcode 99 --track-unused-memory <lab>/source/build-gpu/bin/kf_bench --backend cuda --op matmul --suite smoke --variant tiled32 --shape 33x17x65 --iterations 1 --warmup 0 --out <lab>/private-traces-3k831jk8/all/042-initcheck-matmul-tiled32/kf_out"
+  },
+  {
+   "name": "043-initcheck-transpose-naive",
+   "tool": "initcheck",
+   "op": "transpose",
+   "variant": "naive",
+   "shape": "31x37",
+   "status": "passed",
+   "detail": "zero findings",
+   "command": "/usr/local/cuda/bin/compute-sanitizer --tool initcheck --error-exitcode 99 --track-unused-memory <lab>/source/build-gpu/bin/kf_bench --backend cuda --op transpose --suite smoke --variant naive --shape 31x37 --iterations 1 --warmup 0 --out <lab>/private-traces-3k831jk8/all/043-initcheck-transpose-naive/kf_out"
+  },
+  {
+   "name": "044-initcheck-transpose-tiled",
+   "tool": "initcheck",
+   "op": "transpose",
+   "variant": "tiled",
+   "shape": "31x37",
+   "status": "passed",
+   "detail": "zero findings",
+   "command": "/usr/local/cuda/bin/compute-sanitizer --tool initcheck --error-exitcode 99 --track-unused-memory <lab>/source/build-gpu/bin/kf_bench --backend cuda --op transpose --suite smoke --variant tiled --shape 31x37 --iterations 1 --warmup 0 --out <lab>/private-traces-3k831jk8/all/044-initcheck-transpose-tiled/kf_out"
+  },
+  {
+   "name": "045-initcheck-transpose-padded",
+   "tool": "initcheck",
+   "op": "transpose",
+   "variant": "padded",
+   "shape": "31x37",
+   "status": "passed",
+   "detail": "zero findings",
+   "command": "/usr/local/cuda/bin/compute-sanitizer --tool initcheck --error-exitcode 99 --track-unused-memory <lab>/source/build-gpu/bin/kf_bench --backend cuda --op transpose --suite smoke --variant padded --shape 31x37 --iterations 1 --warmup 0 --out <lab>/private-traces-3k831jk8/all/045-initcheck-transpose-padded/kf_out"
+  },
+  {
+   "name": "046-initcheck-transpose-tiled16",
+   "tool": "initcheck",
+   "op": "transpose",
+   "variant": "tiled16",
+   "shape": "31x37",
+   "status": "passed",
+   "detail": "zero findings",
+   "command": "/usr/local/cuda/bin/compute-sanitizer --tool initcheck --error-exitcode 99 --track-unused-memory <lab>/source/build-gpu/bin/kf_bench --backend cuda --op transpose --suite smoke --variant tiled16 --shape 31x37 --iterations 1 --warmup 0 --out <lab>/private-traces-3k831jk8/all/046-initcheck-transpose-tiled16/kf_out"
+  },
+  {
+   "name": "047-initcheck-transpose-padded16",
+   "tool": "initcheck",
+   "op": "transpose",
+   "variant": "padded16",
+   "shape": "31x37",
+   "status": "passed",
+   "detail": "zero findings",
+   "command": "/usr/local/cuda/bin/compute-sanitizer --tool initcheck --error-exitcode 99 --track-unused-memory <lab>/source/build-gpu/bin/kf_bench --backend cuda --op transpose --suite smoke --variant padded16 --shape 31x37 --iterations 1 --warmup 0 --out <lab>/private-traces-3k831jk8/all/047-initcheck-transpose-padded16/kf_out"
+  },
+  {
+   "name": "048-initcheck-transpose-copy",
+   "tool": "initcheck",
+   "op": "transpose",
+   "variant": "copy",
+   "shape": "31x37",
+   "status": "passed",
+   "detail": "zero findings",
+   "command": "/usr/local/cuda/bin/compute-sanitizer --tool initcheck --error-exitcode 99 --track-unused-memory <lab>/source/build-gpu/bin/kf_bench --backend cuda --op transpose --suite smoke --variant copy --shape 31x37 --iterations 1 --warmup 0 --out <lab>/private-traces-3k831jk8/all/048-initcheck-transpose-copy/kf_out"
+  },
+  {
+   "name": "049-initcheck-reduce-basic",
+   "tool": "initcheck",
+   "op": "reduce",
+   "variant": "basic",
+   "shape": "1003",
+   "status": "passed",
+   "detail": "zero findings",
+   "command": "/usr/local/cuda/bin/compute-sanitizer --tool initcheck --error-exitcode 99 --track-unused-memory <lab>/source/build-gpu/bin/kf_bench --backend cuda --op reduce --suite smoke --variant basic --shape 1003 --iterations 1 --warmup 0 --out <lab>/private-traces-3k831jk8/all/049-initcheck-reduce-basic/kf_out"
+  },
+  {
+   "name": "050-initcheck-reduce-warp",
+   "tool": "initcheck",
+   "op": "reduce",
+   "variant": "warp",
+   "shape": "1003",
+   "status": "passed",
+   "detail": "zero findings",
+   "command": "/usr/local/cuda/bin/compute-sanitizer --tool initcheck --error-exitcode 99 --track-unused-memory <lab>/source/build-gpu/bin/kf_bench --backend cuda --op reduce --suite smoke --variant warp --shape 1003 --iterations 1 --warmup 0 --out <lab>/private-traces-3k831jk8/all/050-initcheck-reduce-warp/kf_out"
+  },
+  {
+   "name": "051-initcheck-vector-unfused",
+   "tool": "initcheck",
+   "op": "vector",
+   "variant": "unfused",
+   "shape": "1003",
+   "status": "passed",
+   "detail": "zero findings",
+   "command": "/usr/local/cuda/bin/compute-sanitizer --tool initcheck --error-exitcode 99 --track-unused-memory <lab>/source/build-gpu/bin/kf_bench --backend cuda --op vector --suite smoke --variant unfused --shape 1003 --iterations 1 --warmup 0 --out <lab>/private-traces-3k831jk8/all/051-initcheck-vector-unfused/kf_out"
+  },
+  {
+   "name": "052-initcheck-vector-fused",
+   "tool": "initcheck",
+   "op": "vector",
+   "variant": "fused",
+   "shape": "1003",
+   "status": "passed",
+   "detail": "zero findings",
+   "command": "/usr/local/cuda/bin/compute-sanitizer --tool initcheck --error-exitcode 99 --track-unused-memory <lab>/source/build-gpu/bin/kf_bench --backend cuda --op vector --suite smoke --variant fused --shape 1003 --iterations 1 --warmup 0 --out <lab>/private-traces-3k831jk8/all/052-initcheck-vector-fused/kf_out"
+  }
+ ]
+}

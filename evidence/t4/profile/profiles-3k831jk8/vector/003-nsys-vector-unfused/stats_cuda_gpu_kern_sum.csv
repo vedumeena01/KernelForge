@@ -1,0 +1,3 @@
+Time (%),Total Time (ns),Instances,Avg (ns),Med (ns),Min (ns),Max (ns),StdDev (ns),Name
+55.3,1995609,10,199560.9,199455.0,199200,200319,362.1,"void kf::<unnamed>::element<(kf::<unnamed>::Action)1>(const float *, const float *, float *, int)"
+44.7,1613117,10,161311.7,161008.0,160607,163008,834.8,"void kf::<unnamed>::element<(kf::<unnamed>::Action)0>(const float *, const float *, float *, int)"

@@ -1,0 +1,28 @@
+{
+ "python": "3.13.18",
+ "system": "Linux",
+ "release": "6.6.159+",
+ "machine": "x86_64",
+ "tools": {
+  "nvcc": {
+   "available": true,
+   "version": "Cuda compilation tools, release 13.0, V13.0.88"
+  },
+  "nvidia-smi": {
+   "available": true,
+   "version": "Tesla T4, 580.82.07, 15360 MiB"
+  },
+  "ncu": {
+   "available": true,
+   "version": "Version 2025.3.1.0 (build 36398880) (public-release)"
+  },
+  "nsys": {
+   "available": true,
+   "version": "NVIDIA Nsight Systems version 2025.3.1.0"
+  },
+  "compute-sanitizer": {
+   "available": true,
+   "version": "Version 2025.3.1.0 (build 36400806) (public-release)"
+  }
+ }
+}

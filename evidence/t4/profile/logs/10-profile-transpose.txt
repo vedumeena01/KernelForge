@@ -1,0 +1,7 @@
+[PASSED] 001-ncu-transpose-naive 2049x2047
+[PASSED] 002-ncu-transpose-tiled 2049x2047
+[PASSED] 003-ncu-transpose-padded 2049x2047
+[PASSED] 004-nsys-transpose-naive 2049x2047
+[PASSED] 005-nsys-transpose-tiled 2049x2047
+[PASSED] 006-nsys-transpose-padded 2049x2047
+6 planned: {'passed': 6}; exit 0

@@ -1,0 +1,193 @@
+==PROF== Connected to process 2797 (<lab>/source/build-gpu/bin/kf_bench)
+==PROF== Profiling "element" - 0: 0%....50%....100% - 29 passes
+1798017109152600778-2780300503 4 successful rows
+==PROF== Disconnected from process 2797
+==PROF== Report: <lab>/private-traces-3k831jk8/vector/002-ncu-vector-fused/report.ncu-rep
+[2797] kf_bench@127.0.0.1
+  void unnamed>::element<2>(const float *, const float *, float *, int) (16384, 1, 1)x(256, 1, 1), Context 1, Stream 7, Device 0, CC 7.5
+    Section: Command line profiler metrics
+    ----------------------------------------------------- ----------- ------------
+    Metric Name                                           Metric Unit Metric Value
+    ----------------------------------------------------- ----------- ------------
+    dram__bytes_read.avg                                        Mbyte         4.55
+    dram__bytes_read.max                                        Mbyte         4.55
+    dram__bytes_read.min                                        Mbyte         4.54
+    dram__bytes_read.sum                                        Mbyte        36.40
+    dram__bytes_write.avg                                       Mbyte         2.27
+    dram__bytes_write.max                                       Mbyte         2.27
+    dram__bytes_write.min                                       Mbyte         2.26
+    dram__bytes_write.sum                                       Mbyte        18.12
+    l1tex__data_bank_conflicts_pipe_lsu.avg                               1,336.45
+    l1tex__data_bank_conflicts_pipe_lsu.max                                  1,568
+    l1tex__data_bank_conflicts_pipe_lsu.min                                  1,109
+    l1tex__data_bank_conflicts_pipe_lsu.sum                                 53,458
+    l1tex__data_bank_conflicts_pipe_lsu_mem_shared.avg                           0
+    l1tex__data_bank_conflicts_pipe_lsu_mem_shared.max                           0
+    l1tex__data_bank_conflicts_pipe_lsu_mem_shared.min                           0
+    l1tex__data_bank_conflicts_pipe_lsu_mem_shared.sum                           0
+    smsp__inst_executed.avg                                      inst       12,288
+    smsp__inst_executed.max                                      inst       12,540
+    smsp__inst_executed.min                                      inst       12,000
+    smsp__inst_executed.sum                                      inst    1,966,080
+    smsp__thread_inst_executed_per_inst_executed.max_rate                       32
+    smsp__thread_inst_executed_per_inst_executed.pct                %          100
+    smsp__thread_inst_executed_per_inst_executed.ratio                          32
+    ----------------------------------------------------- ----------- ------------
+
+    Section: GPU Speed Of Light Throughput
+    ----------------------- ----------- ------------
+    Metric Name             Metric Unit Metric Value
+    ----------------------- ----------- ------------
+    DRAM Frequency                  Ghz         4.87
+    SM Frequency                    Mhz       584.82
+    Elapsed Cycles                cycle      112,855
+    Memory Throughput                 %        90.62
+    DRAM Throughput                   %        90.62
+    Duration                         us       192.96
+    L1/TEX Cache Throughput           %        31.08
+    L2 Cache Throughput               %        29.85
+    SM Active Cycles              cycle   108,240.38
+    Compute (SM) Throughput           %        23.85
+    ----------------------- ----------- ------------
+
+    INF   This workload is utilizing greater than 80.0% of the available compute or memory performance of the device.   
+          To further improve performance, work will likely need to be shifted from the most utilized to another unit.   
+          Start by analyzing DRAM in the Memory Workload Analysis section.                                              
+
+    Section: Compute Workload Analysis
+    -------------------- ----------- ------------
+    Metric Name          Metric Unit Metric Value
+    -------------------- ----------- ------------
+    Executed Ipc Active   inst/cycle         0.45
+    Executed Ipc Elapsed  inst/cycle         0.45
+    Issue Slots Busy               %        11.20
+    Issued Ipc Active     inst/cycle         0.45
+    SM Busy                        %        11.20
+    -------------------- ----------- ------------
+
+    OPT   Est. Local Speedup: 94.04%                                                                                    
+          All compute pipelines are under-utilized. Either this workload is very small or it doesn't issue enough warps 
+          per scheduler. Check the Launch Statistics and Scheduler Statistics sections for further details.             
+
+    Section: Memory Workload Analysis
+    -------------------------------------- ----------- ------------
+    Metric Name                            Metric Unit Metric Value
+    -------------------------------------- ----------- ------------
+    Local Memory Spilling Requests                                0
+    Local Memory Spilling Request Overhead           %            0
+    Memory Throughput                          Gbyte/s       282.55
+    Mem Busy                                         %        29.85
+    Max Bandwidth                                    %        90.62
+    L1/TEX Hit Rate                                  %            0
+    L2 Hit Rate                                      %        33.42
+    Mem Pipes Busy                                   %        23.85
+    -------------------------------------- ----------- ------------
+
+    Section: Scheduler Statistics
+    ---------------------------- ----------- ------------
+    Metric Name                  Metric Unit Metric Value
+    ---------------------------- ----------- ------------
+    One or More Eligible                   %        11.39
+    Issued Warp Per Scheduler                        0.11
+    No Eligible                            %        88.61
+    Active Warps Per Scheduler          warp         6.40
+    Eligible Warps Per Scheduler        warp         0.13
+    ---------------------------- ----------- ------------
+
+    OPT   Est. Local Speedup: 9.376%                                                                                    
+          Every scheduler is capable of issuing one instruction per cycle, but for this workload each scheduler only    
+          issues an instruction every 8.8 cycles. This might leave hardware resources underutilized and may lead to     
+          less optimal performance. Out of the maximum of 8 warps per scheduler, this workload allocates an average of  
+          6.40 active warps per scheduler, but only an average of 0.13 warps were eligible per cycle. Eligible warps    
+          are the subset of active warps that are ready to issue their next instruction. Every cycle with no eligible   
+          warp results in no instruction being issued and the issue slot remains unused. To increase the number of      
+          eligible warps, reduce the time the active warps are stalled by inspecting the top stall reasons on the Warp  
+          State Statistics and Source Counters sections.                                                                
+
+    Section: Warp State Statistics
+    ---------------------------------------- ----------- ------------
+    Metric Name                              Metric Unit Metric Value
+    ---------------------------------------- ----------- ------------
+    Warp Cycles Per Issued Instruction             cycle        56.17
+    Warp Cycles Per Executed Instruction           cycle        56.28
+    Avg. Active Threads Per Warp                                   32
+    Avg. Not Predicated Off Threads Per Warp                    29.87
+    ---------------------------------------- ----------- ------------
+
+    OPT   Est. Speedup: 9.376%                                                                                          
+          On average, each warp of this workload spends 46.1 cycles being stalled waiting for a scoreboard dependency   
+          on a L1TEX (local, global, surface, texture) operation. Find the instruction producing the data being waited  
+          upon to identify the culprit. To reduce the number of cycles waiting on L1TEX data accesses verify the        
+          memory access patterns are optimal for the target architecture, attempt to increase cache hit rates by        
+          increasing data locality (coalescing), or by changing the cache configuration. Consider moving frequently     
+          used data to shared memory. This stall type represents about 82.0% of the total average of 56.2 cycles        
+          between issuing two instructions.                                                                             
+    ----- --------------------------------------------------------------------------------------------------------------
+    INF   Check the Warp Stall Sampling (All Samples) table for the top stall locations in your source based on         
+          sampling data. The Profiling Guide                                                                            
+          (https://docs.nvidia.com/nsight-compute/ProfilingGuide/index.html#metrics-reference) provides more details    
+          on each stall reason.                                                                                         
+
+    Section: Instruction Statistics
+    ---------------------------------------- ----------- ------------
+    Metric Name                              Metric Unit Metric Value
+    ---------------------------------------- ----------- ------------
+    Avg. Executed Instructions Per Scheduler        inst       12,288
+    Executed Instructions                           inst    1,966,080
+    Avg. Issued Instructions Per Scheduler          inst       12,312
+    Issued Instructions                             inst    1,969,920
+    ---------------------------------------- ----------- ------------
+
+    Section: Launch Statistics
+    -------------------------------- --------------- ---------------
+    Metric Name                          Metric Unit    Metric Value
+    -------------------------------- --------------- ---------------
+    Block Size                                                   256
+    Function Cache Configuration                     CachePreferNone
+    Grid Size                                                 16,384
+    Registers Per Thread             register/thread              16
+    Shared Memory Configuration Size           Kbyte           32.77
+    Driver Shared Memory Per Block        byte/block               0
+    Dynamic Shared Memory Per Block       byte/block               0
+    Static Shared Memory Per Block        byte/block               0
+    # SMs                                         SM              40
+    Stack Size                                                 1,024
+    Threads                                   thread       4,194,304
+    # TPCs                                                        20
+    Enabled TPC IDs                                              all
+    Uses Green Context                                             0
+    Waves Per SM                                              102.40
+    -------------------------------- --------------- ---------------
+
+    Section: Occupancy
+    ------------------------------- ----------- ------------
+    Metric Name                     Metric Unit Metric Value
+    ------------------------------- ----------- ------------
+    Block Limit SM                        block           16
+    Block Limit Registers                 block           16
+    Block Limit Shared Mem                block           16
+    Block Limit Warps                     block            4
+    Theoretical Active Warps per SM        warp           32
+    Theoretical Occupancy                     %          100
+    Achieved Occupancy                        %        81.58
+    Achieved Active Warps Per SM           warp        26.11
+    ------------------------------- ----------- ------------
+
+    OPT   Est. Speedup: 9.376%                                                                                          
+          The difference between calculated theoretical (100.0%) and measured achieved occupancy (81.6%) can be the     
+          result of warp scheduling overheads or workload imbalances during the kernel execution. Load imbalances can   
+          occur between warps within a block as well as across blocks of the same kernel. See the CUDA Best Practices   
+          Guide (https://docs.nvidia.com/cuda/cuda-c-best-practices-guide/index.html#occupancy) for more details on     
+          optimizing occupancy.                                                                                         
+
+    Section: Source Counters
+    ------------------------- ----------- ------------
+    Metric Name               Metric Unit Metric Value
+    ------------------------- ----------- ------------
+    Branch Instructions Ratio           %         0.13
+    Branch Instructions              inst      262,144
+    Branch Efficiency                   %            0
+    Avg. Divergent Branches      branches            0
+    ------------------------- ----------- ------------
+
+==WARNING== No metrics to show for section(s): MemoryWorkloadAnalysis_Tables. Use --print-details option to change the part of the section that should be shown.

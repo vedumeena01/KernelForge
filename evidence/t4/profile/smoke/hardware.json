@@ -1,0 +1,1 @@
+{"run_id":"1798017045973919893-1313507793","backend":"cuda","device":"Tesla T4","os":"Linux","compiler":"GNU 13.3.0 + NVCC 13.0","flags":"Release C++17 -O3 -DNDEBUG CUDA_ARCH 75","driver":"13000","toolkit":"13000","compute_capability":"7.5","seed":1234,"case_order":"forward"}

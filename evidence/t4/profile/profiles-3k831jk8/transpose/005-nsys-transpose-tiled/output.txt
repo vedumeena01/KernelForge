@@ -1,0 +1,15 @@
+1798017155264960871-3563984725 4 successful rows
+Collecting data...
+Generating '/tmp/nsys-report-f997.qdstrm'
+
+[1/1] [0%                          ] report.nsys-rep
+[1/1] [0%                          ] report.nsys-rep
+[1/1] [===========50%              ] report.nsys-rep
+[1/1] [==============63%           ] report.nsys-rep
+[1/1] [==================76%       ] report.nsys-rep
+[1/1] [==================78%       ] report.nsys-rep
+[1/1] [===================79%      ] report.nsys-rep
+[1/1] [========================100%] report.nsys-rep
+[1/1] [========================100%] report.nsys-rep
+Generated:
+	<lab>/private-traces-3k831jk8/transpose/005-nsys-transpose-tiled/report.nsys-rep

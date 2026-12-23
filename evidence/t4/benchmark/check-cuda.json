@@ -1,0 +1,2512 @@
+{
+ "fixture": false,
+ "backend": "cuda",
+ "seed": 1234,
+ "exit_code": 0,
+ "verdict": "PASS",
+ "passed": 245,
+ "failed": 0,
+ "not_run": 0,
+ "coverage": {
+  "matmul/naive": {
+   "passed": 12
+  },
+  "matmul/tiled": {
+   "passed": 12
+  },
+  "matmul/tiled32": {
+   "passed": 12
+  },
+  "transpose/naive": {
+   "passed": 15
+  },
+  "transpose/tiled": {
+   "passed": 15
+  },
+  "transpose/padded": {
+   "passed": 15
+  },
+  "transpose/tiled16": {
+   "passed": 15
+  },
+  "transpose/padded16": {
+   "passed": 15
+  },
+  "transpose/copy": {
+   "passed": 15
+  },
+  "reduce/basic": {
+   "passed": 17
+  },
+  "reduce/warp": {
+   "passed": 17
+  },
+  "vector/unfused": {
+   "passed": 13
+  },
+  "vector/fused": {
+   "passed": 13
+  }
+ },
+ "results": [
+  {
+   "kind": "positive",
+   "name": "matmul/naive 1x1x1",
+   "status": "passed",
+   "detail": "n=1 peak=0.000e+00 tol<=4.098e-08 ratio=0.000",
+   "command": "kf_bench --backend cuda --op matmul --suite smoke --out FRESH_DIR --variant naive --shape 1x1x1 --dump-output --iterations 1 --warmup 0 --seed 1234",
+   "elements": 1,
+   "peak_abs_error": 0.0,
+   "max_tolerance": 4.0978195725571854e-08,
+   "peak_error_over_tolerance": 0.0
+  },
+  {
+   "kind": "positive",
+   "name": "matmul/naive 2x3x4",
+   "status": "passed",
+   "detail": "n=6 peak=0.000e+00 tol<=5.653e-07 ratio=0.000",
+   "command": "kf_bench --backend cuda --op matmul --suite smoke --out FRESH_DIR --variant naive --shape 2x3x4 --dump-output --iterations 1 --warmup 0 --seed 1234",
+   "elements": 6,
+   "peak_abs_error": 0.0,
+   "max_tolerance": 5.653129375727028e-07,
+   "peak_error_over_tolerance": 0.0
+  },
+  {
+   "kind": "positive",
+   "name": "matmul/naive 7x11x13",
+   "status": "passed",
+   "detail": "n=77 peak=0.000e+00 tol<=4.455e-06 ratio=0.000",
+   "command": "kf_bench --backend cuda --op matmul --suite smoke --out FRESH_DIR --variant naive --shape 7x11x13 --dump-output --iterations 1 --warmup 0 --seed 1234",
+   "elements": 77,
+   "peak_abs_error": 0.0,
+   "max_tolerance": 4.4554506493126415e-06,
+   "peak_error_over_tolerance": 0.0
+  },
+  {
+   "kind": "positive",
+   "name": "matmul/naive 1x37x5",
+   "status": "passed",
+   "detail": "n=37 peak=0.000e+00 tol<=9.616e-07 ratio=0.000",
+   "command": "kf_bench --backend cuda --op matmul --suite smoke --out FRESH_DIR --variant naive --shape 1x37x5 --dump-output --iterations 1 --warmup 0 --seed 1234",
+   "elements": 37,
+   "peak_abs_error": 0.0,
+   "max_tolerance": 9.615908448668851e-07,
+   "peak_error_over_tolerance": 0.0
+  },
+  {
+   "kind": "positive",
+   "name": "matmul/naive 37x1x5",
+   "status": "passed",
+   "detail": "n=37 peak=0.000e+00 tol<=8.009e-07 ratio=0.000",
+   "command": "kf_bench --backend cuda --op matmul --suite smoke --out FRESH_DIR --variant naive --shape 37x1x5 --dump-output --iterations 1 --warmup 0 --seed 1234",
+   "elements": 37,
+   "peak_abs_error": 0.0,
+   "max_tolerance": 8.00937652867333e-07,
+   "peak_error_over_tolerance": 0.0
+  },
+  {
+   "kind": "positive",
+   "name": "matmul/naive 31x37x17",
+   "status": "passed",
+   "detail": "n=1147 peak=0.000e+00 tol<=8.367e-06 ratio=0.000",
+   "command": "kf_bench --backend cuda --op matmul --suite smoke --out FRESH_DIR --variant naive --shape 31x37x17 --dump-output --iterations 1 --warmup 0 --seed 1234",
+   "elements": 1147,
+   "peak_abs_error": 0.0,
+   "max_tolerance": 8.367476150220307e-06,
+   "peak_error_over_tolerance": 0.0
+  },
+  {
+   "kind": "positive",
+   "name": "matmul/naive 33x17x65",
+   "status": "passed",
+   "detail": "n=561 peak=0.000e+00 tol<=6.394e-05 ratio=0.000",
+   "command": "kf_bench --backend cuda --op matmul --suite smoke --out FRESH_DIR --variant naive --shape 33x17x65 --dump-output --iterations 1 --warmup 0 --seed 1234",
+   "elements": 561,
+   "peak_abs_error": 0.0,
+   "max_tolerance": 6.393916518952353e-05,
+   "peak_error_over_tolerance": 0.0
+  },
+  {
+   "kind": "positive",
+   "name": "matmul/naive 15x16x17",
+   "status": "passed",
+   "detail": "n=240 peak=0.000e+00 tol<=6.725e-06 ratio=0.000",
+   "command": "kf_bench --backend cuda --op matmul --suite smoke --out FRESH_DIR --variant naive --shape 15x16x17 --dump-output --iterations 1 --warmup 0 --seed 1234",
+   "elements": 240,
+   "peak_abs_error": 0.0,
+   "max_tolerance": 6.724854294808091e-06,
+   "peak_error_over_tolerance": 0.0
+  },
+  {
+   "kind": "positive",
+   "name": "matmul/naive 31x32x33",
+   "status": "passed",
+   "detail": "n=992 peak=0.000e+00 tol<=2.744e-05 ratio=0.000",
+   "command": "kf_bench --backend cuda --op matmul --suite smoke --out FRESH_DIR --variant naive --shape 31x32x33 --dump-output --iterations 1 --warmup 0 --seed 1234",
+   "elements": 992,
+   "peak_abs_error": 0.0,
+   "max_tolerance": 2.743751550841402e-05,
+   "peak_error_over_tolerance": 0.0
+  },
+  {
+   "kind": "positive",
+   "name": "matmul/naive 32x32x32",
+   "status": "passed",
+   "detail": "n=1024 peak=0.000e+00 tol<=2.702e-05 ratio=0.000",
+   "command": "kf_bench --backend cuda --op matmul --suite smoke --out FRESH_DIR --variant naive --shape 32x32x32 --dump-output --iterations 1 --warmup 0 --seed 1234",
+   "elements": 1024,
+   "peak_abs_error": 0.0,
+   "max_tolerance": 2.701585677310328e-05,
+   "peak_error_over_tolerance": 0.0
+  },
+  {
+   "kind": "positive",
+   "name": "matmul/naive 33x31x32",
+   "status": "passed",
+   "detail": "n=1023 peak=0.000e+00 tol<=2.502e-05 ratio=0.000",
+   "command": "kf_bench --backend cuda --op matmul --suite smoke --out FRESH_DIR --variant naive --shape 33x31x32 --dump-output --iterations 1 --warmup 0 --seed 1234",
+   "elements": 1023,
+   "peak_abs_error": 0.0,
+   "max_tolerance": 2.5019097364611367e-05,
+   "peak_error_over_tolerance": 0.0
+  },
+  {
+   "kind": "positive",
+   "name": "matmul/naive 63x64x65",
+   "status": "passed",
+   "detail": "n=4032 peak=0.000e+00 tol<=7.070e-05 ratio=0.000",
+   "command": "kf_bench --backend cuda --op matmul --suite smoke --out FRESH_DIR --variant naive --shape 63x64x65 --dump-output --iterations 1 --warmup 0 --seed 1234",
+   "elements": 4032,
+   "peak_abs_error": 0.0,
+   "max_tolerance": 7.069687156854663e-05,
+   "peak_error_over_tolerance": 0.0
+  },
+  {
+   "kind": "positive",
+   "name": "matmul/tiled 1x1x1",
+   "status": "passed",
+   "detail": "n=1 peak=0.000e+00 tol<=4.098e-08 ratio=0.000",
+   "command": "kf_bench --backend cuda --op matmul --suite smoke --out FRESH_DIR --variant tiled --shape 1x1x1 --dump-output --iterations 1 --warmup 0 --seed 1234",
+   "elements": 1,
+   "peak_abs_error": 0.0,
+   "max_tolerance": 4.0978195725571854e-08,
+   "peak_error_over_tolerance": 0.0
+  },
+  {
+   "kind": "positive",
+   "name": "matmul/tiled 2x3x4",
+   "status": "passed",
+   "detail": "n=6 peak=0.000e+00 tol<=5.653e-07 ratio=0.000",
+   "command": "kf_bench --backend cuda --op matmul --suite smoke --out FRESH_DIR --variant tiled --shape 2x3x4 --dump-output --iterations 1 --warmup 0 --seed 1234",
+   "elements": 6,
+   "peak_abs_error": 0.0,
+   "max_tolerance": 5.653129375727028e-07,
+   "peak_error_over_tolerance": 0.0
+  },
+  {
+   "kind": "positive",
+   "name": "matmul/tiled 7x11x13",
+   "status": "passed",
+   "detail": "n=77 peak=0.000e+00 tol<=4.455e-06 ratio=0.000",
+   "command": "kf_bench --backend cuda --op matmul --suite smoke --out FRESH_DIR --variant tiled --shape 7x11x13 --dump-output --iterations 1 --warmup 0 --seed 1234",
+   "elements": 77,
+   "peak_abs_error": 0.0,
+   "max_tolerance": 4.4554506493126415e-06,
+   "peak_error_over_tolerance": 0.0
+  },
+  {
+   "kind": "positive",
+   "name": "matmul/tiled 1x37x5",
+   "status": "passed",
+   "detail": "n=37 peak=0.000e+00 tol<=9.616e-07 ratio=0.000",
+   "command": "kf_bench --backend cuda --op matmul --suite smoke --out FRESH_DIR --variant tiled --shape 1x37x5 --dump-output --iterations 1 --warmup 0 --seed 1234",
+   "elements": 37,
+   "peak_abs_error": 0.0,
+   "max_tolerance": 9.615908448668851e-07,
+   "peak_error_over_tolerance": 0.0
+  },
+  {
+   "kind": "positive",
+   "name": "matmul/tiled 37x1x5",
+   "status": "passed",
+   "detail": "n=37 peak=0.000e+00 tol<=8.009e-07 ratio=0.000",
+   "command": "kf_bench --backend cuda --op matmul --suite smoke --out FRESH_DIR --variant tiled --shape 37x1x5 --dump-output --iterations 1 --warmup 0 --seed 1234",
+   "elements": 37,
+   "peak_abs_error": 0.0,
+   "max_tolerance": 8.00937652867333e-07,
+   "peak_error_over_tolerance": 0.0
+  },
+  {
+   "kind": "positive",
+   "name": "matmul/tiled 31x37x17",
+   "status": "passed",
+   "detail": "n=1147 peak=0.000e+00 tol<=8.367e-06 ratio=0.000",
+   "command": "kf_bench --backend cuda --op matmul --suite smoke --out FRESH_DIR --variant tiled --shape 31x37x17 --dump-output --iterations 1 --warmup 0 --seed 1234",
+   "elements": 1147,
+   "peak_abs_error": 0.0,
+   "max_tolerance": 8.367476150220307e-06,
+   "peak_error_over_tolerance": 0.0
+  },
+  {
+   "kind": "positive",
+   "name": "matmul/tiled 33x17x65",
+   "status": "passed",
+   "detail": "n=561 peak=0.000e+00 tol<=6.394e-05 ratio=0.000",
+   "command": "kf_bench --backend cuda --op matmul --suite smoke --out FRESH_DIR --variant tiled --shape 33x17x65 --dump-output --iterations 1 --warmup 0 --seed 1234",
+   "elements": 561,
+   "peak_abs_error": 0.0,
+   "max_tolerance": 6.393916518952353e-05,
+   "peak_error_over_tolerance": 0.0
+  },
+  {
+   "kind": "positive",
+   "name": "matmul/tiled 15x16x17",
+   "status": "passed",
+   "detail": "n=240 peak=0.000e+00 tol<=6.725e-06 ratio=0.000",
+   "command": "kf_bench --backend cuda --op matmul --suite smoke --out FRESH_DIR --variant tiled --shape 15x16x17 --dump-output --iterations 1 --warmup 0 --seed 1234",
+   "elements": 240,
+   "peak_abs_error": 0.0,
+   "max_tolerance": 6.724854294808091e-06,
+   "peak_error_over_tolerance": 0.0
+  },
+  {
+   "kind": "positive",
+   "name": "matmul/tiled 31x32x33",
+   "status": "passed",
+   "detail": "n=992 peak=0.000e+00 tol<=2.744e-05 ratio=0.000",
+   "command": "kf_bench --backend cuda --op matmul --suite smoke --out FRESH_DIR --variant tiled --shape 31x32x33 --dump-output --iterations 1 --warmup 0 --seed 1234",
+   "elements": 992,
+   "peak_abs_error": 0.0,
+   "max_tolerance": 2.743751550841402e-05,
+   "peak_error_over_tolerance": 0.0
+  },
+  {
+   "kind": "positive",
+   "name": "matmul/tiled 32x32x32",
+   "status": "passed",
+   "detail": "n=1024 peak=0.000e+00 tol<=2.702e-05 ratio=0.000",
+   "command": "kf_bench --backend cuda --op matmul --suite smoke --out FRESH_DIR --variant tiled --shape 32x32x32 --dump-output --iterations 1 --warmup 0 --seed 1234",
+   "elements": 1024,
+   "peak_abs_error": 0.0,
+   "max_tolerance": 2.701585677310328e-05,
+   "peak_error_over_tolerance": 0.0
+  },
+  {
+   "kind": "positive",
+   "name": "matmul/tiled 33x31x32",
+   "status": "passed",
+   "detail": "n=1023 peak=0.000e+00 tol<=2.502e-05 ratio=0.000",
+   "command": "kf_bench --backend cuda --op matmul --suite smoke --out FRESH_DIR --variant tiled --shape 33x31x32 --dump-output --iterations 1 --warmup 0 --seed 1234",
+   "elements": 1023,
+   "peak_abs_error": 0.0,
+   "max_tolerance": 2.5019097364611367e-05,
+   "peak_error_over_tolerance": 0.0
+  },
+  {
+   "kind": "positive",
+   "name": "matmul/tiled 63x64x65",
+   "status": "passed",
+   "detail": "n=4032 peak=0.000e+00 tol<=7.070e-05 ratio=0.000",
+   "command": "kf_bench --backend cuda --op matmul --suite smoke --out FRESH_DIR --variant tiled --shape 63x64x65 --dump-output --iterations 1 --warmup 0 --seed 1234",
+   "elements": 4032,
+   "peak_abs_error": 0.0,
+   "max_tolerance": 7.069687156854663e-05,
+   "peak_error_over_tolerance": 0.0
+  },
+  {
+   "kind": "positive",
+   "name": "matmul/tiled32 1x1x1",
+   "status": "passed",
+   "detail": "n=1 peak=0.000e+00 tol<=4.098e-08 ratio=0.000",
+   "command": "kf_bench --backend cuda --op matmul --suite smoke --out FRESH_DIR --variant tiled32 --shape 1x1x1 --dump-output --iterations 1 --warmup 0 --seed 1234",
+   "elements": 1,
+   "peak_abs_error": 0.0,
+   "max_tolerance": 4.0978195725571854e-08,
+   "peak_error_over_tolerance": 0.0
+  },
+  {
+   "kind": "positive",
+   "name": "matmul/tiled32 2x3x4",
+   "status": "passed",
+   "detail": "n=6 peak=0.000e+00 tol<=5.653e-07 ratio=0.000",
+   "command": "kf_bench --backend cuda --op matmul --suite smoke --out FRESH_DIR --variant tiled32 --shape 2x3x4 --dump-output --iterations 1 --warmup 0 --seed 1234",
+   "elements": 6,
+   "peak_abs_error": 0.0,
+   "max_tolerance": 5.653129375727028e-07,
+   "peak_error_over_tolerance": 0.0
+  },
+  {
+   "kind": "positive",
+   "name": "matmul/tiled32 7x11x13",
+   "status": "passed",
+   "detail": "n=77 peak=0.000e+00 tol<=4.455e-06 ratio=0.000",
+   "command": "kf_bench --backend cuda --op matmul --suite smoke --out FRESH_DIR --variant tiled32 --shape 7x11x13 --dump-output --iterations 1 --warmup 0 --seed 1234",
+   "elements": 77,
+   "peak_abs_error": 0.0,
+   "max_tolerance": 4.4554506493126415e-06,
+   "peak_error_over_tolerance": 0.0
+  },
+  {
+   "kind": "positive",
+   "name": "matmul/tiled32 1x37x5",
+   "status": "passed",
+   "detail": "n=37 peak=0.000e+00 tol<=9.616e-07 ratio=0.000",
+   "command": "kf_bench --backend cuda --op matmul --suite smoke --out FRESH_DIR --variant tiled32 --shape 1x37x5 --dump-output --iterations 1 --warmup 0 --seed 1234",
+   "elements": 37,
+   "peak_abs_error": 0.0,
+   "max_tolerance": 9.615908448668851e-07,
+   "peak_error_over_tolerance": 0.0
+  },
+  {
+   "kind": "positive",
+   "name": "matmul/tiled32 37x1x5",
+   "status": "passed",
+   "detail": "n=37 peak=0.000e+00 tol<=8.009e-07 ratio=0.000",
+   "command": "kf_bench --backend cuda --op matmul --suite smoke --out FRESH_DIR --variant tiled32 --shape 37x1x5 --dump-output --iterations 1 --warmup 0 --seed 1234",
+   "elements": 37,
+   "peak_abs_error": 0.0,
+   "max_tolerance": 8.00937652867333e-07,
+   "peak_error_over_tolerance": 0.0
+  },
+  {
+   "kind": "positive",
+   "name": "matmul/tiled32 31x37x17",
+   "status": "passed",
+   "detail": "n=1147 peak=0.000e+00 tol<=8.367e-06 ratio=0.000",
+   "command": "kf_bench --backend cuda --op matmul --suite smoke --out FRESH_DIR --variant tiled32 --shape 31x37x17 --dump-output --iterations 1 --warmup 0 --seed 1234",
+   "elements": 1147,
+   "peak_abs_error": 0.0,
+   "max_tolerance": 8.367476150220307e-06,
+   "peak_error_over_tolerance": 0.0
+  },
+  {
+   "kind": "positive",
+   "name": "matmul/tiled32 33x17x65",
+   "status": "passed",
+   "detail": "n=561 peak=0.000e+00 tol<=6.394e-05 ratio=0.000",
+   "command": "kf_bench --backend cuda --op matmul --suite smoke --out FRESH_DIR --variant tiled32 --shape 33x17x65 --dump-output --iterations 1 --warmup 0 --seed 1234",
+   "elements": 561,
+   "peak_abs_error": 0.0,
+   "max_tolerance": 6.393916518952353e-05,
+   "peak_error_over_tolerance": 0.0
+  },
+  {
+   "kind": "positive",
+   "name": "matmul/tiled32 15x16x17",
+   "status": "passed",
+   "detail": "n=240 peak=0.000e+00 tol<=6.725e-06 ratio=0.000",
+   "command": "kf_bench --backend cuda --op matmul --suite smoke --out FRESH_DIR --variant tiled32 --shape 15x16x17 --dump-output --iterations 1 --warmup 0 --seed 1234",
+   "elements": 240,
+   "peak_abs_error": 0.0,
+   "max_tolerance": 6.724854294808091e-06,
+   "peak_error_over_tolerance": 0.0
+  },
+  {
+   "kind": "positive",
+   "name": "matmul/tiled32 31x32x33",
+   "status": "passed",
+   "detail": "n=992 peak=0.000e+00 tol<=2.744e-05 ratio=0.000",
+   "command": "kf_bench --backend cuda --op matmul --suite smoke --out FRESH_DIR --variant tiled32 --shape 31x32x33 --dump-output --iterations 1 --warmup 0 --seed 1234",
+   "elements": 992,
+   "peak_abs_error": 0.0,
+   "max_tolerance": 2.743751550841402e-05,
+   "peak_error_over_tolerance": 0.0
+  },
+  {
+   "kind": "positive",
+   "name": "matmul/tiled32 32x32x32",
+   "status": "passed",
+   "detail": "n=1024 peak=0.000e+00 tol<=2.702e-05 ratio=0.000",
+   "command": "kf_bench --backend cuda --op matmul --suite smoke --out FRESH_DIR --variant tiled32 --shape 32x32x32 --dump-output --iterations 1 --warmup 0 --seed 1234",
+   "elements": 1024,
+   "peak_abs_error": 0.0,
+   "max_tolerance": 2.701585677310328e-05,
+   "peak_error_over_tolerance": 0.0
+  },
+  {
+   "kind": "positive",
+   "name": "matmul/tiled32 33x31x32",
+   "status": "passed",
+   "detail": "n=1023 peak=0.000e+00 tol<=2.502e-05 ratio=0.000",
+   "command": "kf_bench --backend cuda --op matmul --suite smoke --out FRESH_DIR --variant tiled32 --shape 33x31x32 --dump-output --iterations 1 --warmup 0 --seed 1234",
+   "elements": 1023,
+   "peak_abs_error": 0.0,
+   "max_tolerance": 2.5019097364611367e-05,
+   "peak_error_over_tolerance": 0.0
+  },
+  {
+   "kind": "positive",
+   "name": "matmul/tiled32 63x64x65",
+   "status": "passed",
+   "detail": "n=4032 peak=0.000e+00 tol<=7.070e-05 ratio=0.000",
+   "command": "kf_bench --backend cuda --op matmul --suite smoke --out FRESH_DIR --variant tiled32 --shape 63x64x65 --dump-output --iterations 1 --warmup 0 --seed 1234",
+   "elements": 4032,
+   "peak_abs_error": 0.0,
+   "max_tolerance": 7.069687156854663e-05,
+   "peak_error_over_tolerance": 0.0
+  },
+  {
+   "kind": "positive",
+   "name": "transpose/naive 1x1",
+   "status": "passed",
+   "detail": "n=1 peak=0.000e+00 tol<=0.000e+00 ratio=0.000",
+   "command": "kf_bench --backend cuda --op transpose --suite smoke --out FRESH_DIR --variant naive --shape 1x1 --dump-output --iterations 1 --warmup 0 --seed 1234",
+   "elements": 1,
+   "peak_abs_error": 0.0,
+   "max_tolerance": 0.0,
+   "peak_error_over_tolerance": 0.0
+  },
+  {
+   "kind": "positive",
+   "name": "transpose/naive 1x17",
+   "status": "passed",
+   "detail": "n=17 peak=0.000e+00 tol<=0.000e+00 ratio=0.000",
+   "command": "kf_bench --backend cuda --op transpose --suite smoke --out FRESH_DIR --variant naive --shape 1x17 --dump-output --iterations 1 --warmup 0 --seed 1234",
+   "elements": 17,
+   "peak_abs_error": 0.0,
+   "max_tolerance": 0.0,
+   "peak_error_over_tolerance": 0.0
+  },
+  {
+   "kind": "positive",
+   "name": "transpose/naive 17x1",
+   "status": "passed",
+   "detail": "n=17 peak=0.000e+00 tol<=0.000e+00 ratio=0.000",
+   "command": "kf_bench --backend cuda --op transpose --suite smoke --out FRESH_DIR --variant naive --shape 17x1 --dump-output --iterations 1 --warmup 0 --seed 1234",
+   "elements": 17,
+   "peak_abs_error": 0.0,
+   "max_tolerance": 0.0,
+   "peak_error_over_tolerance": 0.0
+  },
+  {
+   "kind": "positive",
+   "name": "transpose/naive 7x11",
+   "status": "passed",
+   "detail": "n=77 peak=0.000e+00 tol<=0.000e+00 ratio=0.000",
+   "command": "kf_bench --backend cuda --op transpose --suite smoke --out FRESH_DIR --variant naive --shape 7x11 --dump-output --iterations 1 --warmup 0 --seed 1234",
+   "elements": 77,
+   "peak_abs_error": 0.0,
+   "max_tolerance": 0.0,
+   "peak_error_over_tolerance": 0.0
+  },
+  {
+   "kind": "positive",
+   "name": "transpose/naive 31x37",
+   "status": "passed",
+   "detail": "n=1147 peak=0.000e+00 tol<=0.000e+00 ratio=0.000",
+   "command": "kf_bench --backend cuda --op transpose --suite smoke --out FRESH_DIR --variant naive --shape 31x37 --dump-output --iterations 1 --warmup 0 --seed 1234",
+   "elements": 1147,
+   "peak_abs_error": 0.0,
+   "max_tolerance": 0.0,
+   "peak_error_over_tolerance": 0.0
+  },
+  {
+   "kind": "positive",
+   "name": "transpose/naive 37x31",
+   "status": "passed",
+   "detail": "n=1147 peak=0.000e+00 tol<=0.000e+00 ratio=0.000",
+   "command": "kf_bench --backend cuda --op transpose --suite smoke --out FRESH_DIR --variant naive --shape 37x31 --dump-output --iterations 1 --warmup 0 --seed 1234",
+   "elements": 1147,
+   "peak_abs_error": 0.0,
+   "max_tolerance": 0.0,
+   "peak_error_over_tolerance": 0.0
+  },
+  {
+   "kind": "positive",
+   "name": "transpose/naive 15x17",
+   "status": "passed",
+   "detail": "n=255 peak=0.000e+00 tol<=0.000e+00 ratio=0.000",
+   "command": "kf_bench --backend cuda --op transpose --suite smoke --out FRESH_DIR --variant naive --shape 15x17 --dump-output --iterations 1 --warmup 0 --seed 1234",
+   "elements": 255,
+   "peak_abs_error": 0.0,
+   "max_tolerance": 0.0,
+   "peak_error_over_tolerance": 0.0
+  },
+  {
+   "kind": "positive",
+   "name": "transpose/naive 16x16",
+   "status": "passed",
+   "detail": "n=256 peak=0.000e+00 tol<=0.000e+00 ratio=0.000",
+   "command": "kf_bench --backend cuda --op transpose --suite smoke --out FRESH_DIR --variant naive --shape 16x16 --dump-output --iterations 1 --warmup 0 --seed 1234",
+   "elements": 256,
+   "peak_abs_error": 0.0,
+   "max_tolerance": 0.0,
+   "peak_error_over_tolerance": 0.0
+  },
+  {
+   "kind": "positive",
+   "name": "transpose/naive 31x32",
+   "status": "passed",
+   "detail": "n=992 peak=0.000e+00 tol<=0.000e+00 ratio=0.000",
+   "command": "kf_bench --backend cuda --op transpose --suite smoke --out FRESH_DIR --variant naive --shape 31x32 --dump-output --iterations 1 --warmup 0 --seed 1234",
+   "elements": 992,
+   "peak_abs_error": 0.0,
+   "max_tolerance": 0.0,
+   "peak_error_over_tolerance": 0.0
+  },
+  {
+   "kind": "positive",
+   "name": "transpose/naive 32x33",
+   "status": "passed",
+   "detail": "n=1056 peak=0.000e+00 tol<=0.000e+00 ratio=0.000",
+   "command": "kf_bench --backend cuda --op transpose --suite smoke --out FRESH_DIR --variant naive --shape 32x33 --dump-output --iterations 1 --warmup 0 --seed 1234",
+   "elements": 1056,
+   "peak_abs_error": 0.0,
+   "max_tolerance": 0.0,
+   "peak_error_over_tolerance": 0.0
+  },
+  {
+   "kind": "positive",
+   "name": "transpose/naive 33x31",
+   "status": "passed",
+   "detail": "n=1023 peak=0.000e+00 tol<=0.000e+00 ratio=0.000",
+   "command": "kf_bench --backend cuda --op transpose --suite smoke --out FRESH_DIR --variant naive --shape 33x31 --dump-output --iterations 1 --warmup 0 --seed 1234",
+   "elements": 1023,
+   "peak_abs_error": 0.0,
+   "max_tolerance": 0.0,
+   "peak_error_over_tolerance": 0.0
+  },
+  {
+   "kind": "positive",
+   "name": "transpose/naive 63x65",
+   "status": "passed",
+   "detail": "n=4095 peak=0.000e+00 tol<=0.000e+00 ratio=0.000",
+   "command": "kf_bench --backend cuda --op transpose --suite smoke --out FRESH_DIR --variant naive --shape 63x65 --dump-output --iterations 1 --warmup 0 --seed 1234",
+   "elements": 4095,
+   "peak_abs_error": 0.0,
+   "max_tolerance": 0.0,
+   "peak_error_over_tolerance": 0.0
+  },
+  {
+   "kind": "positive",
+   "name": "transpose/naive 64x64",
+   "status": "passed",
+   "detail": "n=4096 peak=0.000e+00 tol<=0.000e+00 ratio=0.000",
+   "command": "kf_bench --backend cuda --op transpose --suite smoke --out FRESH_DIR --variant naive --shape 64x64 --dump-output --iterations 1 --warmup 0 --seed 1234",
+   "elements": 4096,
+   "peak_abs_error": 0.0,
+   "max_tolerance": 0.0,
+   "peak_error_over_tolerance": 0.0
+  },
+  {
+   "kind": "positive",
+   "name": "transpose/naive 127x129",
+   "status": "passed",
+   "detail": "n=16383 peak=0.000e+00 tol<=0.000e+00 ratio=0.000",
+   "command": "kf_bench --backend cuda --op transpose --suite smoke --out FRESH_DIR --variant naive --shape 127x129 --dump-output --iterations 1 --warmup 0 --seed 1234",
+   "elements": 16383,
+   "peak_abs_error": 0.0,
+   "max_tolerance": 0.0,
+   "peak_error_over_tolerance": 0.0
+  },
+  {
+   "kind": "positive",
+   "name": "transpose/naive 256x256",
+   "status": "passed",
+   "detail": "n=65536 peak=0.000e+00 tol<=0.000e+00 ratio=0.000",
+   "command": "kf_bench --backend cuda --op transpose --suite smoke --out FRESH_DIR --variant naive --shape 256x256 --dump-output --iterations 1 --warmup 0 --seed 1234",
+   "elements": 65536,
+   "peak_abs_error": 0.0,
+   "max_tolerance": 0.0,
+   "peak_error_over_tolerance": 0.0
+  },
+  {
+   "kind": "positive",
+   "name": "transpose/tiled 1x1",
+   "status": "passed",
+   "detail": "n=1 peak=0.000e+00 tol<=0.000e+00 ratio=0.000",
+   "command": "kf_bench --backend cuda --op transpose --suite smoke --out FRESH_DIR --variant tiled --shape 1x1 --dump-output --iterations 1 --warmup 0 --seed 1234",
+   "elements": 1,
+   "peak_abs_error": 0.0,
+   "max_tolerance": 0.0,
+   "peak_error_over_tolerance": 0.0
+  },
+  {
+   "kind": "positive",
+   "name": "transpose/tiled 1x17",
+   "status": "passed",
+   "detail": "n=17 peak=0.000e+00 tol<=0.000e+00 ratio=0.000",
+   "command": "kf_bench --backend cuda --op transpose --suite smoke --out FRESH_DIR --variant tiled --shape 1x17 --dump-output --iterations 1 --warmup 0 --seed 1234",
+   "elements": 17,
+   "peak_abs_error": 0.0,
+   "max_tolerance": 0.0,
+   "peak_error_over_tolerance": 0.0
+  },
+  {
+   "kind": "positive",
+   "name": "transpose/tiled 17x1",
+   "status": "passed",
+   "detail": "n=17 peak=0.000e+00 tol<=0.000e+00 ratio=0.000",
+   "command": "kf_bench --backend cuda --op transpose --suite smoke --out FRESH_DIR --variant tiled --shape 17x1 --dump-output --iterations 1 --warmup 0 --seed 1234",
+   "elements": 17,
+   "peak_abs_error": 0.0,
+   "max_tolerance": 0.0,
+   "peak_error_over_tolerance": 0.0
+  },
+  {
+   "kind": "positive",
+   "name": "transpose/tiled 7x11",
+   "status": "passed",
+   "detail": "n=77 peak=0.000e+00 tol<=0.000e+00 ratio=0.000",
+   "command": "kf_bench --backend cuda --op transpose --suite smoke --out FRESH_DIR --variant tiled --shape 7x11 --dump-output --iterations 1 --warmup 0 --seed 1234",
+   "elements": 77,
+   "peak_abs_error": 0.0,
+   "max_tolerance": 0.0,
+   "peak_error_over_tolerance": 0.0
+  },
+  {
+   "kind": "positive",
+   "name": "transpose/tiled 31x37",
+   "status": "passed",
+   "detail": "n=1147 peak=0.000e+00 tol<=0.000e+00 ratio=0.000",
+   "command": "kf_bench --backend cuda --op transpose --suite smoke --out FRESH_DIR --variant tiled --shape 31x37 --dump-output --iterations 1 --warmup 0 --seed 1234",
+   "elements": 1147,
+   "peak_abs_error": 0.0,
+   "max_tolerance": 0.0,
+   "peak_error_over_tolerance": 0.0
+  },
+  {
+   "kind": "positive",
+   "name": "transpose/tiled 37x31",
+   "status": "passed",
+   "detail": "n=1147 peak=0.000e+00 tol<=0.000e+00 ratio=0.000",
+   "command": "kf_bench --backend cuda --op transpose --suite smoke --out FRESH_DIR --variant tiled --shape 37x31 --dump-output --iterations 1 --warmup 0 --seed 1234",
+   "elements": 1147,
+   "peak_abs_error": 0.0,
+   "max_tolerance": 0.0,
+   "peak_error_over_tolerance": 0.0
+  },
+  {
+   "kind": "positive",
+   "name": "transpose/tiled 15x17",
+   "status": "passed",
+   "detail": "n=255 peak=0.000e+00 tol<=0.000e+00 ratio=0.000",
+   "command": "kf_bench --backend cuda --op transpose --suite smoke --out FRESH_DIR --variant tiled --shape 15x17 --dump-output --iterations 1 --warmup 0 --seed 1234",
+   "elements": 255,
+   "peak_abs_error": 0.0,
+   "max_tolerance": 0.0,
+   "peak_error_over_tolerance": 0.0
+  },
+  {
+   "kind": "positive",
+   "name": "transpose/tiled 16x16",
+   "status": "passed",
+   "detail": "n=256 peak=0.000e+00 tol<=0.000e+00 ratio=0.000",
+   "command": "kf_bench --backend cuda --op transpose --suite smoke --out FRESH_DIR --variant tiled --shape 16x16 --dump-output --iterations 1 --warmup 0 --seed 1234",
+   "elements": 256,
+   "peak_abs_error": 0.0,
+   "max_tolerance": 0.0,
+   "peak_error_over_tolerance": 0.0
+  },
+  {
+   "kind": "positive",
+   "name": "transpose/tiled 31x32",
+   "status": "passed",
+   "detail": "n=992 peak=0.000e+00 tol<=0.000e+00 ratio=0.000",
+   "command": "kf_bench --backend cuda --op transpose --suite smoke --out FRESH_DIR --variant tiled --shape 31x32 --dump-output --iterations 1 --warmup 0 --seed 1234",
+   "elements": 992,
+   "peak_abs_error": 0.0,
+   "max_tolerance": 0.0,
+   "peak_error_over_tolerance": 0.0
+  },
+  {
+   "kind": "positive",
+   "name": "transpose/tiled 32x33",
+   "status": "passed",
+   "detail": "n=1056 peak=0.000e+00 tol<=0.000e+00 ratio=0.000",
+   "command": "kf_bench --backend cuda --op transpose --suite smoke --out FRESH_DIR --variant tiled --shape 32x33 --dump-output --iterations 1 --warmup 0 --seed 1234",
+   "elements": 1056,
+   "peak_abs_error": 0.0,
+   "max_tolerance": 0.0,
+   "peak_error_over_tolerance": 0.0
+  },
+  {
+   "kind": "positive",
+   "name": "transpose/tiled 33x31",
+   "status": "passed",
+   "detail": "n=1023 peak=0.000e+00 tol<=0.000e+00 ratio=0.000",
+   "command": "kf_bench --backend cuda --op transpose --suite smoke --out FRESH_DIR --variant tiled --shape 33x31 --dump-output --iterations 1 --warmup 0 --seed 1234",
+   "elements": 1023,
+   "peak_abs_error": 0.0,
+   "max_tolerance": 0.0,
+   "peak_error_over_tolerance": 0.0
+  },
+  {
+   "kind": "positive",
+   "name": "transpose/tiled 63x65",
+   "status": "passed",
+   "detail": "n=4095 peak=0.000e+00 tol<=0.000e+00 ratio=0.000",
+   "command": "kf_bench --backend cuda --op transpose --suite smoke --out FRESH_DIR --variant tiled --shape 63x65 --dump-output --iterations 1 --warmup 0 --seed 1234",
+   "elements": 4095,
+   "peak_abs_error": 0.0,
+   "max_tolerance": 0.0,
+   "peak_error_over_tolerance": 0.0
+  },
+  {
+   "kind": "positive",
+   "name": "transpose/tiled 64x64",
+   "status": "passed",
+   "detail": "n=4096 peak=0.000e+00 tol<=0.000e+00 ratio=0.000",
+   "command": "kf_bench --backend cuda --op transpose --suite smoke --out FRESH_DIR --variant tiled --shape 64x64 --dump-output --iterations 1 --warmup 0 --seed 1234",
+   "elements": 4096,
+   "peak_abs_error": 0.0,
+   "max_tolerance": 0.0,
+   "peak_error_over_tolerance": 0.0
+  },
+  {
+   "kind": "positive",
+   "name": "transpose/tiled 127x129",
+   "status": "passed",
+   "detail": "n=16383 peak=0.000e+00 tol<=0.000e+00 ratio=0.000",
+   "command": "kf_bench --backend cuda --op transpose --suite smoke --out FRESH_DIR --variant tiled --shape 127x129 --dump-output --iterations 1 --warmup 0 --seed 1234",
+   "elements": 16383,
+   "peak_abs_error": 0.0,
+   "max_tolerance": 0.0,
+   "peak_error_over_tolerance": 0.0
+  },
+  {
+   "kind": "positive",
+   "name": "transpose/tiled 256x256",
+   "status": "passed",
+   "detail": "n=65536 peak=0.000e+00 tol<=0.000e+00 ratio=0.000",
+   "command": "kf_bench --backend cuda --op transpose --suite smoke --out FRESH_DIR --variant tiled --shape 256x256 --dump-output --iterations 1 --warmup 0 --seed 1234",
+   "elements": 65536,
+   "peak_abs_error": 0.0,
+   "max_tolerance": 0.0,
+   "peak_error_over_tolerance": 0.0
+  },
+  {
+   "kind": "positive",
+   "name": "transpose/padded 1x1",
+   "status": "passed",
+   "detail": "n=1 peak=0.000e+00 tol<=0.000e+00 ratio=0.000",
+   "command": "kf_bench --backend cuda --op transpose --suite smoke --out FRESH_DIR --variant padded --shape 1x1 --dump-output --iterations 1 --warmup 0 --seed 1234",
+   "elements": 1,
+   "peak_abs_error": 0.0,
+   "max_tolerance": 0.0,
+   "peak_error_over_tolerance": 0.0
+  },
+  {
+   "kind": "positive",
+   "name": "transpose/padded 1x17",
+   "status": "passed",
+   "detail": "n=17 peak=0.000e+00 tol<=0.000e+00 ratio=0.000",
+   "command": "kf_bench --backend cuda --op transpose --suite smoke --out FRESH_DIR --variant padded --shape 1x17 --dump-output --iterations 1 --warmup 0 --seed 1234",
+   "elements": 17,
+   "peak_abs_error": 0.0,
+   "max_tolerance": 0.0,
+   "peak_error_over_tolerance": 0.0
+  },
+  {
+   "kind": "positive",
+   "name": "transpose/padded 17x1",
+   "status": "passed",
+   "detail": "n=17 peak=0.000e+00 tol<=0.000e+00 ratio=0.000",
+   "command": "kf_bench --backend cuda --op transpose --suite smoke --out FRESH_DIR --variant padded --shape 17x1 --dump-output --iterations 1 --warmup 0 --seed 1234",
+   "elements": 17,
+   "peak_abs_error": 0.0,
+   "max_tolerance": 0.0,
+   "peak_error_over_tolerance": 0.0
+  },
+  {
+   "kind": "positive",
+   "name": "transpose/padded 7x11",
+   "status": "passed",
+   "detail": "n=77 peak=0.000e+00 tol<=0.000e+00 ratio=0.000",
+   "command": "kf_bench --backend cuda --op transpose --suite smoke --out FRESH_DIR --variant padded --shape 7x11 --dump-output --iterations 1 --warmup 0 --seed 1234",
+   "elements": 77,
+   "peak_abs_error": 0.0,
+   "max_tolerance": 0.0,
+   "peak_error_over_tolerance": 0.0
+  },
+  {
+   "kind": "positive",
+   "name": "transpose/padded 31x37",
+   "status": "passed",
+   "detail": "n=1147 peak=0.000e+00 tol<=0.000e+00 ratio=0.000",
+   "command": "kf_bench --backend cuda --op transpose --suite smoke --out FRESH_DIR --variant padded --shape 31x37 --dump-output --iterations 1 --warmup 0 --seed 1234",
+   "elements": 1147,
+   "peak_abs_error": 0.0,
+   "max_tolerance": 0.0,
+   "peak_error_over_tolerance": 0.0
+  },
+  {
+   "kind": "positive",
+   "name": "transpose/padded 37x31",
+   "status": "passed",
+   "detail": "n=1147 peak=0.000e+00 tol<=0.000e+00 ratio=0.000",
+   "command": "kf_bench --backend cuda --op transpose --suite smoke --out FRESH_DIR --variant padded --shape 37x31 --dump-output --iterations 1 --warmup 0 --seed 1234",
+   "elements": 1147,
+   "peak_abs_error": 0.0,
+   "max_tolerance": 0.0,
+   "peak_error_over_tolerance": 0.0
+  },
+  {
+   "kind": "positive",
+   "name": "transpose/padded 15x17",
+   "status": "passed",
+   "detail": "n=255 peak=0.000e+00 tol<=0.000e+00 ratio=0.000",
+   "command": "kf_bench --backend cuda --op transpose --suite smoke --out FRESH_DIR --variant padded --shape 15x17 --dump-output --iterations 1 --warmup 0 --seed 1234",
+   "elements": 255,
+   "peak_abs_error": 0.0,
+   "max_tolerance": 0.0,
+   "peak_error_over_tolerance": 0.0
+  },
+  {
+   "kind": "positive",
+   "name": "transpose/padded 16x16",
+   "status": "passed",
+   "detail": "n=256 peak=0.000e+00 tol<=0.000e+00 ratio=0.000",
+   "command": "kf_bench --backend cuda --op transpose --suite smoke --out FRESH_DIR --variant padded --shape 16x16 --dump-output --iterations 1 --warmup 0 --seed 1234",
+   "elements": 256,
+   "peak_abs_error": 0.0,
+   "max_tolerance": 0.0,
+   "peak_error_over_tolerance": 0.0
+  },
+  {
+   "kind": "positive",
+   "name": "transpose/padded 31x32",
+   "status": "passed",
+   "detail": "n=992 peak=0.000e+00 tol<=0.000e+00 ratio=0.000",
+   "command": "kf_bench --backend cuda --op transpose --suite smoke --out FRESH_DIR --variant padded --shape 31x32 --dump-output --iterations 1 --warmup 0 --seed 1234",
+   "elements": 992,
+   "peak_abs_error": 0.0,
+   "max_tolerance": 0.0,
+   "peak_error_over_tolerance": 0.0
+  },
+  {
+   "kind": "positive",
+   "name": "transpose/padded 32x33",
+   "status": "passed",
+   "detail": "n=1056 peak=0.000e+00 tol<=0.000e+00 ratio=0.000",
+   "command": "kf_bench --backend cuda --op transpose --suite smoke --out FRESH_DIR --variant padded --shape 32x33 --dump-output --iterations 1 --warmup 0 --seed 1234",
+   "elements": 1056,
+   "peak_abs_error": 0.0,
+   "max_tolerance": 0.0,
+   "peak_error_over_tolerance": 0.0
+  },
+  {
+   "kind": "positive",
+   "name": "transpose/padded 33x31",
+   "status": "passed",
+   "detail": "n=1023 peak=0.000e+00 tol<=0.000e+00 ratio=0.000",
+   "command": "kf_bench --backend cuda --op transpose --suite smoke --out FRESH_DIR --variant padded --shape 33x31 --dump-output --iterations 1 --warmup 0 --seed 1234",
+   "elements": 1023,
+   "peak_abs_error": 0.0,
+   "max_tolerance": 0.0,
+   "peak_error_over_tolerance": 0.0
+  },
+  {
+   "kind": "positive",
+   "name": "transpose/padded 63x65",
+   "status": "passed",
+   "detail": "n=4095 peak=0.000e+00 tol<=0.000e+00 ratio=0.000",
+   "command": "kf_bench --backend cuda --op transpose --suite smoke --out FRESH_DIR --variant padded --shape 63x65 --dump-output --iterations 1 --warmup 0 --seed 1234",
+   "elements": 4095,
+   "peak_abs_error": 0.0,
+   "max_tolerance": 0.0,
+   "peak_error_over_tolerance": 0.0
+  },
+  {
+   "kind": "positive",
+   "name": "transpose/padded 64x64",
+   "status": "passed",
+   "detail": "n=4096 peak=0.000e+00 tol<=0.000e+00 ratio=0.000",
+   "command": "kf_bench --backend cuda --op transpose --suite smoke --out FRESH_DIR --variant padded --shape 64x64 --dump-output --iterations 1 --warmup 0 --seed 1234",
+   "elements": 4096,
+   "peak_abs_error": 0.0,
+   "max_tolerance": 0.0,
+   "peak_error_over_tolerance": 0.0
+  },
+  {
+   "kind": "positive",
+   "name": "transpose/padded 127x129",
+   "status": "passed",
+   "detail": "n=16383 peak=0.000e+00 tol<=0.000e+00 ratio=0.000",
+   "command": "kf_bench --backend cuda --op transpose --suite smoke --out FRESH_DIR --variant padded --shape 127x129 --dump-output --iterations 1 --warmup 0 --seed 1234",
+   "elements": 16383,
+   "peak_abs_error": 0.0,
+   "max_tolerance": 0.0,
+   "peak_error_over_tolerance": 0.0
+  },
+  {
+   "kind": "positive",
+   "name": "transpose/padded 256x256",
+   "status": "passed",
+   "detail": "n=65536 peak=0.000e+00 tol<=0.000e+00 ratio=0.000",
+   "command": "kf_bench --backend cuda --op transpose --suite smoke --out FRESH_DIR --variant padded --shape 256x256 --dump-output --iterations 1 --warmup 0 --seed 1234",
+   "elements": 65536,
+   "peak_abs_error": 0.0,
+   "max_tolerance": 0.0,
+   "peak_error_over_tolerance": 0.0
+  },
+  {
+   "kind": "positive",
+   "name": "transpose/tiled16 1x1",
+   "status": "passed",
+   "detail": "n=1 peak=0.000e+00 tol<=0.000e+00 ratio=0.000",
+   "command": "kf_bench --backend cuda --op transpose --suite smoke --out FRESH_DIR --variant tiled16 --shape 1x1 --dump-output --iterations 1 --warmup 0 --seed 1234",
+   "elements": 1,
+   "peak_abs_error": 0.0,
+   "max_tolerance": 0.0,
+   "peak_error_over_tolerance": 0.0
+  },
+  {
+   "kind": "positive",
+   "name": "transpose/tiled16 1x17",
+   "status": "passed",
+   "detail": "n=17 peak=0.000e+00 tol<=0.000e+00 ratio=0.000",
+   "command": "kf_bench --backend cuda --op transpose --suite smoke --out FRESH_DIR --variant tiled16 --shape 1x17 --dump-output --iterations 1 --warmup 0 --seed 1234",
+   "elements": 17,
+   "peak_abs_error": 0.0,
+   "max_tolerance": 0.0,
+   "peak_error_over_tolerance": 0.0
+  },
+  {
+   "kind": "positive",
+   "name": "transpose/tiled16 17x1",
+   "status": "passed",
+   "detail": "n=17 peak=0.000e+00 tol<=0.000e+00 ratio=0.000",
+   "command": "kf_bench --backend cuda --op transpose --suite smoke --out FRESH_DIR --variant tiled16 --shape 17x1 --dump-output --iterations 1 --warmup 0 --seed 1234",
+   "elements": 17,
+   "peak_abs_error": 0.0,
+   "max_tolerance": 0.0,
+   "peak_error_over_tolerance": 0.0
+  },
+  {
+   "kind": "positive",
+   "name": "transpose/tiled16 7x11",
+   "status": "passed",
+   "detail": "n=77 peak=0.000e+00 tol<=0.000e+00 ratio=0.000",
+   "command": "kf_bench --backend cuda --op transpose --suite smoke --out FRESH_DIR --variant tiled16 --shape 7x11 --dump-output --iterations 1 --warmup 0 --seed 1234",
+   "elements": 77,
+   "peak_abs_error": 0.0,
+   "max_tolerance": 0.0,
+   "peak_error_over_tolerance": 0.0
+  },
+  {
+   "kind": "positive",
+   "name": "transpose/tiled16 31x37",
+   "status": "passed",
+   "detail": "n=1147 peak=0.000e+00 tol<=0.000e+00 ratio=0.000",
+   "command": "kf_bench --backend cuda --op transpose --suite smoke --out FRESH_DIR --variant tiled16 --shape 31x37 --dump-output --iterations 1 --warmup 0 --seed 1234",
+   "elements": 1147,
+   "peak_abs_error": 0.0,
+   "max_tolerance": 0.0,
+   "peak_error_over_tolerance": 0.0
+  },
+  {
+   "kind": "positive",
+   "name": "transpose/tiled16 37x31",
+   "status": "passed",
+   "detail": "n=1147 peak=0.000e+00 tol<=0.000e+00 ratio=0.000",
+   "command": "kf_bench --backend cuda --op transpose --suite smoke --out FRESH_DIR --variant tiled16 --shape 37x31 --dump-output --iterations 1 --warmup 0 --seed 1234",
+   "elements": 1147,
+   "peak_abs_error": 0.0,
+   "max_tolerance": 0.0,
+   "peak_error_over_tolerance": 0.0
+  },
+  {
+   "kind": "positive",
+   "name": "transpose/tiled16 15x17",
+   "status": "passed",
+   "detail": "n=255 peak=0.000e+00 tol<=0.000e+00 ratio=0.000",
+   "command": "kf_bench --backend cuda --op transpose --suite smoke --out FRESH_DIR --variant tiled16 --shape 15x17 --dump-output --iterations 1 --warmup 0 --seed 1234",
+   "elements": 255,
+   "peak_abs_error": 0.0,
+   "max_tolerance": 0.0,
+   "peak_error_over_tolerance": 0.0
+  },
+  {
+   "kind": "positive",
+   "name": "transpose/tiled16 16x16",
+   "status": "passed",
+   "detail": "n=256 peak=0.000e+00 tol<=0.000e+00 ratio=0.000",
+   "command": "kf_bench --backend cuda --op transpose --suite smoke --out FRESH_DIR --variant tiled16 --shape 16x16 --dump-output --iterations 1 --warmup 0 --seed 1234",
+   "elements": 256,
+   "peak_abs_error": 0.0,
+   "max_tolerance": 0.0,
+   "peak_error_over_tolerance": 0.0
+  },
+  {
+   "kind": "positive",
+   "name": "transpose/tiled16 31x32",
+   "status": "passed",
+   "detail": "n=992 peak=0.000e+00 tol<=0.000e+00 ratio=0.000",
+   "command": "kf_bench --backend cuda --op transpose --suite smoke --out FRESH_DIR --variant tiled16 --shape 31x32 --dump-output --iterations 1 --warmup 0 --seed 1234",
+   "elements": 992,
+   "peak_abs_error": 0.0,
+   "max_tolerance": 0.0,
+   "peak_error_over_tolerance": 0.0
+  },
+  {
+   "kind": "positive",
+   "name": "transpose/tiled16 32x33",
+   "status": "passed",
+   "detail": "n=1056 peak=0.000e+00 tol<=0.000e+00 ratio=0.000",
+   "command": "kf_bench --backend cuda --op transpose --suite smoke --out FRESH_DIR --variant tiled16 --shape 32x33 --dump-output --iterations 1 --warmup 0 --seed 1234",
+   "elements": 1056,
+   "peak_abs_error": 0.0,
+   "max_tolerance": 0.0,
+   "peak_error_over_tolerance": 0.0
+  },
+  {
+   "kind": "positive",
+   "name": "transpose/tiled16 33x31",
+   "status": "passed",
+   "detail": "n=1023 peak=0.000e+00 tol<=0.000e+00 ratio=0.000",
+   "command": "kf_bench --backend cuda --op transpose --suite smoke --out FRESH_DIR --variant tiled16 --shape 33x31 --dump-output --iterations 1 --warmup 0 --seed 1234",
+   "elements": 1023,
+   "peak_abs_error": 0.0,
+   "max_tolerance": 0.0,
+   "peak_error_over_tolerance": 0.0
+  },
+  {
+   "kind": "positive",
+   "name": "transpose/tiled16 63x65",
+   "status": "passed",
+   "detail": "n=4095 peak=0.000e+00 tol<=0.000e+00 ratio=0.000",
+   "command": "kf_bench --backend cuda --op transpose --suite smoke --out FRESH_DIR --variant tiled16 --shape 63x65 --dump-output --iterations 1 --warmup 0 --seed 1234",
+   "elements": 4095,
+   "peak_abs_error": 0.0,
+   "max_tolerance": 0.0,
+   "peak_error_over_tolerance": 0.0
+  },
+  {
+   "kind": "positive",
+   "name": "transpose/tiled16 64x64",
+   "status": "passed",
+   "detail": "n=4096 peak=0.000e+00 tol<=0.000e+00 ratio=0.000",
+   "command": "kf_bench --backend cuda --op transpose --suite smoke --out FRESH_DIR --variant tiled16 --shape 64x64 --dump-output --iterations 1 --warmup 0 --seed 1234",
+   "elements": 4096,
+   "peak_abs_error": 0.0,
+   "max_tolerance": 0.0,
+   "peak_error_over_tolerance": 0.0
+  },
+  {
+   "kind": "positive",
+   "name": "transpose/tiled16 127x129",
+   "status": "passed",
+   "detail": "n=16383 peak=0.000e+00 tol<=0.000e+00 ratio=0.000",
+   "command": "kf_bench --backend cuda --op transpose --suite smoke --out FRESH_DIR --variant tiled16 --shape 127x129 --dump-output --iterations 1 --warmup 0 --seed 1234",
+   "elements": 16383,
+   "peak_abs_error": 0.0,
+   "max_tolerance": 0.0,
+   "peak_error_over_tolerance": 0.0
+  },
+  {
+   "kind": "positive",
+   "name": "transpose/tiled16 256x256",
+   "status": "passed",
+   "detail": "n=65536 peak=0.000e+00 tol<=0.000e+00 ratio=0.000",
+   "command": "kf_bench --backend cuda --op transpose --suite smoke --out FRESH_DIR --variant tiled16 --shape 256x256 --dump-output --iterations 1 --warmup 0 --seed 1234",
+   "elements": 65536,
+   "peak_abs_error": 0.0,
+   "max_tolerance": 0.0,
+   "peak_error_over_tolerance": 0.0
+  },
+  {
+   "kind": "positive",
+   "name": "transpose/padded16 1x1",
+   "status": "passed",
+   "detail": "n=1 peak=0.000e+00 tol<=0.000e+00 ratio=0.000",
+   "command": "kf_bench --backend cuda --op transpose --suite smoke --out FRESH_DIR --variant padded16 --shape 1x1 --dump-output --iterations 1 --warmup 0 --seed 1234",
+   "elements": 1,
+   "peak_abs_error": 0.0,
+   "max_tolerance": 0.0,
+   "peak_error_over_tolerance": 0.0
+  },
+  {
+   "kind": "positive",
+   "name": "transpose/padded16 1x17",
+   "status": "passed",
+   "detail": "n=17 peak=0.000e+00 tol<=0.000e+00 ratio=0.000",
+   "command": "kf_bench --backend cuda --op transpose --suite smoke --out FRESH_DIR --variant padded16 --shape 1x17 --dump-output --iterations 1 --warmup 0 --seed 1234",
+   "elements": 17,
+   "peak_abs_error": 0.0,
+   "max_tolerance": 0.0,
+   "peak_error_over_tolerance": 0.0
+  },
+  {
+   "kind": "positive",
+   "name": "transpose/padded16 17x1",
+   "status": "passed",
+   "detail": "n=17 peak=0.000e+00 tol<=0.000e+00 ratio=0.000",
+   "command": "kf_bench --backend cuda --op transpose --suite smoke --out FRESH_DIR --variant padded16 --shape 17x1 --dump-output --iterations 1 --warmup 0 --seed 1234",
+   "elements": 17,
+   "peak_abs_error": 0.0,
+   "max_tolerance": 0.0,
+   "peak_error_over_tolerance": 0.0
+  },
+  {
+   "kind": "positive",
+   "name": "transpose/padded16 7x11",
+   "status": "passed",
+   "detail": "n=77 peak=0.000e+00 tol<=0.000e+00 ratio=0.000",
+   "command": "kf_bench --backend cuda --op transpose --suite smoke --out FRESH_DIR --variant padded16 --shape 7x11 --dump-output --iterations 1 --warmup 0 --seed 1234",
+   "elements": 77,
+   "peak_abs_error": 0.0,
+   "max_tolerance": 0.0,
+   "peak_error_over_tolerance": 0.0
+  },
+  {
+   "kind": "positive",
+   "name": "transpose/padded16 31x37",
+   "status": "passed",
+   "detail": "n=1147 peak=0.000e+00 tol<=0.000e+00 ratio=0.000",
+   "command": "kf_bench --backend cuda --op transpose --suite smoke --out FRESH_DIR --variant padded16 --shape 31x37 --dump-output --iterations 1 --warmup 0 --seed 1234",
+   "elements": 1147,
+   "peak_abs_error": 0.0,
+   "max_tolerance": 0.0,
+   "peak_error_over_tolerance": 0.0
+  },
+  {
+   "kind": "positive",
+   "name": "transpose/padded16 37x31",
+   "status": "passed",
+   "detail": "n=1147 peak=0.000e+00 tol<=0.000e+00 ratio=0.000",
+   "command": "kf_bench --backend cuda --op transpose --suite smoke --out FRESH_DIR --variant padded16 --shape 37x31 --dump-output --iterations 1 --warmup 0 --seed 1234",
+   "elements": 1147,
+   "peak_abs_error": 0.0,
+   "max_tolerance": 0.0,
+   "peak_error_over_tolerance": 0.0
+  },
+  {
+   "kind": "positive",
+   "name": "transpose/padded16 15x17",
+   "status": "passed",
+   "detail": "n=255 peak=0.000e+00 tol<=0.000e+00 ratio=0.000",
+   "command": "kf_bench --backend cuda --op transpose --suite smoke --out FRESH_DIR --variant padded16 --shape 15x17 --dump-output --iterations 1 --warmup 0 --seed 1234",
+   "elements": 255,
+   "peak_abs_error": 0.0,
+   "max_tolerance": 0.0,
+   "peak_error_over_tolerance": 0.0
+  },
+  {
+   "kind": "positive",
+   "name": "transpose/padded16 16x16",
+   "status": "passed",
+   "detail": "n=256 peak=0.000e+00 tol<=0.000e+00 ratio=0.000",
+   "command": "kf_bench --backend cuda --op transpose --suite smoke --out FRESH_DIR --variant padded16 --shape 16x16 --dump-output --iterations 1 --warmup 0 --seed 1234",
+   "elements": 256,
+   "peak_abs_error": 0.0,
+   "max_tolerance": 0.0,
+   "peak_error_over_tolerance": 0.0
+  },
+  {
+   "kind": "positive",
+   "name": "transpose/padded16 31x32",
+   "status": "passed",
+   "detail": "n=992 peak=0.000e+00 tol<=0.000e+00 ratio=0.000",
+   "command": "kf_bench --backend cuda --op transpose --suite smoke --out FRESH_DIR --variant padded16 --shape 31x32 --dump-output --iterations 1 --warmup 0 --seed 1234",
+   "elements": 992,
+   "peak_abs_error": 0.0,
+   "max_tolerance": 0.0,
+   "peak_error_over_tolerance": 0.0
+  },
+  {
+   "kind": "positive",
+   "name": "transpose/padded16 32x33",
+   "status": "passed",
+   "detail": "n=1056 peak=0.000e+00 tol<=0.000e+00 ratio=0.000",
+   "command": "kf_bench --backend cuda --op transpose --suite smoke --out FRESH_DIR --variant padded16 --shape 32x33 --dump-output --iterations 1 --warmup 0 --seed 1234",
+   "elements": 1056,
+   "peak_abs_error": 0.0,
+   "max_tolerance": 0.0,
+   "peak_error_over_tolerance": 0.0
+  },
+  {
+   "kind": "positive",
+   "name": "transpose/padded16 33x31",
+   "status": "passed",
+   "detail": "n=1023 peak=0.000e+00 tol<=0.000e+00 ratio=0.000",
+   "command": "kf_bench --backend cuda --op transpose --suite smoke --out FRESH_DIR --variant padded16 --shape 33x31 --dump-output --iterations 1 --warmup 0 --seed 1234",
+   "elements": 1023,
+   "peak_abs_error": 0.0,
+   "max_tolerance": 0.0,
+   "peak_error_over_tolerance": 0.0
+  },
+  {
+   "kind": "positive",
+   "name": "transpose/padded16 63x65",
+   "status": "passed",
+   "detail": "n=4095 peak=0.000e+00 tol<=0.000e+00 ratio=0.000",
+   "command": "kf_bench --backend cuda --op transpose --suite smoke --out FRESH_DIR --variant padded16 --shape 63x65 --dump-output --iterations 1 --warmup 0 --seed 1234",
+   "elements": 4095,
+   "peak_abs_error": 0.0,
+   "max_tolerance": 0.0,
+   "peak_error_over_tolerance": 0.0
+  },
+  {
+   "kind": "positive",
+   "name": "transpose/padded16 64x64",
+   "status": "passed",
+   "detail": "n=4096 peak=0.000e+00 tol<=0.000e+00 ratio=0.000",
+   "command": "kf_bench --backend cuda --op transpose --suite smoke --out FRESH_DIR --variant padded16 --shape 64x64 --dump-output --iterations 1 --warmup 0 --seed 1234",
+   "elements": 4096,
+   "peak_abs_error": 0.0,
+   "max_tolerance": 0.0,
+   "peak_error_over_tolerance": 0.0
+  },
+  {
+   "kind": "positive",
+   "name": "transpose/padded16 127x129",
+   "status": "passed",
+   "detail": "n=16383 peak=0.000e+00 tol<=0.000e+00 ratio=0.000",
+   "command": "kf_bench --backend cuda --op transpose --suite smoke --out FRESH_DIR --variant padded16 --shape 127x129 --dump-output --iterations 1 --warmup 0 --seed 1234",
+   "elements": 16383,
+   "peak_abs_error": 0.0,
+   "max_tolerance": 0.0,
+   "peak_error_over_tolerance": 0.0
+  },
+  {
+   "kind": "positive",
+   "name": "transpose/padded16 256x256",
+   "status": "passed",
+   "detail": "n=65536 peak=0.000e+00 tol<=0.000e+00 ratio=0.000",
+   "command": "kf_bench --backend cuda --op transpose --suite smoke --out FRESH_DIR --variant padded16 --shape 256x256 --dump-output --iterations 1 --warmup 0 --seed 1234",
+   "elements": 65536,
+   "peak_abs_error": 0.0,
+   "max_tolerance": 0.0,
+   "peak_error_over_tolerance": 0.0
+  },
+  {
+   "kind": "positive",
+   "name": "transpose/copy 1x1",
+   "status": "passed",
+   "detail": "n=1 peak=0.000e+00 tol<=0.000e+00 ratio=0.000",
+   "command": "kf_bench --backend cuda --op transpose --suite smoke --out FRESH_DIR --variant copy --shape 1x1 --dump-output --iterations 1 --warmup 0 --seed 1234",
+   "elements": 1,
+   "peak_abs_error": 0.0,
+   "max_tolerance": 0.0,
+   "peak_error_over_tolerance": 0.0
+  },
+  {
+   "kind": "positive",
+   "name": "transpose/copy 1x17",
+   "status": "passed",
+   "detail": "n=17 peak=0.000e+00 tol<=0.000e+00 ratio=0.000",
+   "command": "kf_bench --backend cuda --op transpose --suite smoke --out FRESH_DIR --variant copy --shape 1x17 --dump-output --iterations 1 --warmup 0 --seed 1234",
+   "elements": 17,
+   "peak_abs_error": 0.0,
+   "max_tolerance": 0.0,
+   "peak_error_over_tolerance": 0.0
+  },
+  {
+   "kind": "positive",
+   "name": "transpose/copy 17x1",
+   "status": "passed",
+   "detail": "n=17 peak=0.000e+00 tol<=0.000e+00 ratio=0.000",
+   "command": "kf_bench --backend cuda --op transpose --suite smoke --out FRESH_DIR --variant copy --shape 17x1 --dump-output --iterations 1 --warmup 0 --seed 1234",
+   "elements": 17,
+   "peak_abs_error": 0.0,
+   "max_tolerance": 0.0,
+   "peak_error_over_tolerance": 0.0
+  },
+  {
+   "kind": "positive",
+   "name": "transpose/copy 7x11",
+   "status": "passed",
+   "detail": "n=77 peak=0.000e+00 tol<=0.000e+00 ratio=0.000",
+   "command": "kf_bench --backend cuda --op transpose --suite smoke --out FRESH_DIR --variant copy --shape 7x11 --dump-output --iterations 1 --warmup 0 --seed 1234",
+   "elements": 77,
+   "peak_abs_error": 0.0,
+   "max_tolerance": 0.0,
+   "peak_error_over_tolerance": 0.0
+  },
+  {
+   "kind": "positive",
+   "name": "transpose/copy 31x37",
+   "status": "passed",
+   "detail": "n=1147 peak=0.000e+00 tol<=0.000e+00 ratio=0.000",
+   "command": "kf_bench --backend cuda --op transpose --suite smoke --out FRESH_DIR --variant copy --shape 31x37 --dump-output --iterations 1 --warmup 0 --seed 1234",
+   "elements": 1147,
+   "peak_abs_error": 0.0,
+   "max_tolerance": 0.0,
+   "peak_error_over_tolerance": 0.0
+  },
+  {
+   "kind": "positive",
+   "name": "transpose/copy 37x31",
+   "status": "passed",
+   "detail": "n=1147 peak=0.000e+00 tol<=0.000e+00 ratio=0.000",
+   "command": "kf_bench --backend cuda --op transpose --suite smoke --out FRESH_DIR --variant copy --shape 37x31 --dump-output --iterations 1 --warmup 0 --seed 1234",
+   "elements": 1147,
+   "peak_abs_error": 0.0,
+   "max_tolerance": 0.0,
+   "peak_error_over_tolerance": 0.0
+  },
+  {
+   "kind": "positive",
+   "name": "transpose/copy 15x17",
+   "status": "passed",
+   "detail": "n=255 peak=0.000e+00 tol<=0.000e+00 ratio=0.000",
+   "command": "kf_bench --backend cuda --op transpose --suite smoke --out FRESH_DIR --variant copy --shape 15x17 --dump-output --iterations 1 --warmup 0 --seed 1234",
+   "elements": 255,
+   "peak_abs_error": 0.0,
+   "max_tolerance": 0.0,
+   "peak_error_over_tolerance": 0.0
+  },
+  {
+   "kind": "positive",
+   "name": "transpose/copy 16x16",
+   "status": "passed",
+   "detail": "n=256 peak=0.000e+00 tol<=0.000e+00 ratio=0.000",
+   "command": "kf_bench --backend cuda --op transpose --suite smoke --out FRESH_DIR --variant copy --shape 16x16 --dump-output --iterations 1 --warmup 0 --seed 1234",
+   "elements": 256,
+   "peak_abs_error": 0.0,
+   "max_tolerance": 0.0,
+   "peak_error_over_tolerance": 0.0
+  },
+  {
+   "kind": "positive",
+   "name": "transpose/copy 31x32",
+   "status": "passed",
+   "detail": "n=992 peak=0.000e+00 tol<=0.000e+00 ratio=0.000",
+   "command": "kf_bench --backend cuda --op transpose --suite smoke --out FRESH_DIR --variant copy --shape 31x32 --dump-output --iterations 1 --warmup 0 --seed 1234",
+   "elements": 992,
+   "peak_abs_error": 0.0,
+   "max_tolerance": 0.0,
+   "peak_error_over_tolerance": 0.0
+  },
+  {
+   "kind": "positive",
+   "name": "transpose/copy 32x33",
+   "status": "passed",
+   "detail": "n=1056 peak=0.000e+00 tol<=0.000e+00 ratio=0.000",
+   "command": "kf_bench --backend cuda --op transpose --suite smoke --out FRESH_DIR --variant copy --shape 32x33 --dump-output --iterations 1 --warmup 0 --seed 1234",
+   "elements": 1056,
+   "peak_abs_error": 0.0,
+   "max_tolerance": 0.0,
+   "peak_error_over_tolerance": 0.0
+  },
+  {
+   "kind": "positive",
+   "name": "transpose/copy 33x31",
+   "status": "passed",
+   "detail": "n=1023 peak=0.000e+00 tol<=0.000e+00 ratio=0.000",
+   "command": "kf_bench --backend cuda --op transpose --suite smoke --out FRESH_DIR --variant copy --shape 33x31 --dump-output --iterations 1 --warmup 0 --seed 1234",
+   "elements": 1023,
+   "peak_abs_error": 0.0,
+   "max_tolerance": 0.0,
+   "peak_error_over_tolerance": 0.0
+  },
+  {
+   "kind": "positive",
+   "name": "transpose/copy 63x65",
+   "status": "passed",
+   "detail": "n=4095 peak=0.000e+00 tol<=0.000e+00 ratio=0.000",
+   "command": "kf_bench --backend cuda --op transpose --suite smoke --out FRESH_DIR --variant copy --shape 63x65 --dump-output --iterations 1 --warmup 0 --seed 1234",
+   "elements": 4095,
+   "peak_abs_error": 0.0,
+   "max_tolerance": 0.0,
+   "peak_error_over_tolerance": 0.0
+  },
+  {
+   "kind": "positive",
+   "name": "transpose/copy 64x64",
+   "status": "passed",
+   "detail": "n=4096 peak=0.000e+00 tol<=0.000e+00 ratio=0.000",
+   "command": "kf_bench --backend cuda --op transpose --suite smoke --out FRESH_DIR --variant copy --shape 64x64 --dump-output --iterations 1 --warmup 0 --seed 1234",
+   "elements": 4096,
+   "peak_abs_error": 0.0,
+   "max_tolerance": 0.0,
+   "peak_error_over_tolerance": 0.0
+  },
+  {
+   "kind": "positive",
+   "name": "transpose/copy 127x129",
+   "status": "passed",
+   "detail": "n=16383 peak=0.000e+00 tol<=0.000e+00 ratio=0.000",
+   "command": "kf_bench --backend cuda --op transpose --suite smoke --out FRESH_DIR --variant copy --shape 127x129 --dump-output --iterations 1 --warmup 0 --seed 1234",
+   "elements": 16383,
+   "peak_abs_error": 0.0,
+   "max_tolerance": 0.0,
+   "peak_error_over_tolerance": 0.0
+  },
+  {
+   "kind": "positive",
+   "name": "transpose/copy 256x256",
+   "status": "passed",
+   "detail": "n=65536 peak=0.000e+00 tol<=0.000e+00 ratio=0.000",
+   "command": "kf_bench --backend cuda --op transpose --suite smoke --out FRESH_DIR --variant copy --shape 256x256 --dump-output --iterations 1 --warmup 0 --seed 1234",
+   "elements": 65536,
+   "peak_abs_error": 0.0,
+   "max_tolerance": 0.0,
+   "peak_error_over_tolerance": 0.0
+  },
+  {
+   "kind": "positive",
+   "name": "reduce/basic 1",
+   "status": "passed",
+   "detail": "n=1 peak=0.000e+00 tol<=0.000e+00 ratio=0.000",
+   "command": "kf_bench --backend cuda --op reduce --suite smoke --out FRESH_DIR --variant basic --shape 1 --dump-output --iterations 1 --warmup 0 --seed 1234",
+   "elements": 1,
+   "peak_abs_error": 0.0,
+   "max_tolerance": 0.0,
+   "peak_error_over_tolerance": 0.0
+  },
+  {
+   "kind": "positive",
+   "name": "reduce/basic 2",
+   "status": "passed",
+   "detail": "n=1 peak=0.000e+00 tol<=1.006e-07 ratio=0.000",
+   "command": "kf_bench --backend cuda --op reduce --suite smoke --out FRESH_DIR --variant basic --shape 2 --dump-output --iterations 1 --warmup 0 --seed 1234",
+   "elements": 1,
+   "peak_abs_error": 0.0,
+   "max_tolerance": 1.0058284405367637e-07,
+   "peak_error_over_tolerance": 0.0
+  },
+  {
+   "kind": "positive",
+   "name": "reduce/basic 3",
+   "status": "passed",
+   "detail": "n=1 peak=0.000e+00 tol<=3.204e-07 ratio=0.000",
+   "command": "kf_bench --backend cuda --op reduce --suite smoke --out FRESH_DIR --variant basic --shape 3 --dump-output --iterations 1 --warmup 0 --seed 1234",
+   "elements": 1,
+   "peak_abs_error": 0.0,
+   "max_tolerance": 3.203750038594012e-07,
+   "peak_error_over_tolerance": 0.0
+  },
+  {
+   "kind": "positive",
+   "name": "reduce/basic 7",
+   "status": "passed",
+   "detail": "n=1 peak=0.000e+00 tol<=1.721e-06 ratio=0.000",
+   "command": "kf_bench --backend cuda --op reduce --suite smoke --out FRESH_DIR --variant basic --shape 7 --dump-output --iterations 1 --warmup 0 --seed 1234",
+   "elements": 1,
+   "peak_abs_error": 0.0,
+   "max_tolerance": 1.7210847333972694e-06,
+   "peak_error_over_tolerance": 0.0
+  },
+  {
+   "kind": "positive",
+   "name": "reduce/basic 31",
+   "status": "passed",
+   "detail": "n=1 peak=0.000e+00 tol<=3.465e-05 ratio=0.000",
+   "command": "kf_bench --backend cuda --op reduce --suite smoke --out FRESH_DIR --variant basic --shape 31 --dump-output --iterations 1 --warmup 0 --seed 1234",
+   "elements": 1,
+   "peak_abs_error": 0.0,
+   "max_tolerance": 3.464526172625135e-05,
+   "peak_error_over_tolerance": 0.0
+  },
+  {
+   "kind": "positive",
+   "name": "reduce/basic 32",
+   "status": "passed",
+   "detail": "n=1 peak=0.000e+00 tol<=3.695e-05 ratio=0.000",
+   "command": "kf_bench --backend cuda --op reduce --suite smoke --out FRESH_DIR --variant basic --shape 32 --dump-output --iterations 1 --warmup 0 --seed 1234",
+   "elements": 1,
+   "peak_abs_error": 0.0,
+   "max_tolerance": 3.695494804402526e-05,
+   "peak_error_over_tolerance": 0.0
+  },
+  {
+   "kind": "positive",
+   "name": "reduce/basic 33",
+   "status": "passed",
+   "detail": "n=1 peak=0.000e+00 tol<=3.898e-05 ratio=0.000",
+   "command": "kf_bench --backend cuda --op reduce --suite smoke --out FRESH_DIR --variant basic --shape 33 --dump-output --iterations 1 --warmup 0 --seed 1234",
+   "elements": 1,
+   "peak_abs_error": 0.0,
+   "max_tolerance": 3.898151203443915e-05,
+   "peak_error_over_tolerance": 0.0
+  },
+  {
+   "kind": "positive",
+   "name": "reduce/basic 63",
+   "status": "passed",
+   "detail": "n=1 peak=0.000e+00 tol<=9.328e-05 ratio=0.000",
+   "command": "kf_bench --backend cuda --op reduce --suite smoke --out FRESH_DIR --variant basic --shape 63 --dump-output --iterations 1 --warmup 0 --seed 1234",
+   "elements": 1,
+   "peak_abs_error": 0.0,
+   "max_tolerance": 9.327882915495918e-05,
+   "peak_error_over_tolerance": 0.0
+  },
+  {
+   "kind": "positive",
+   "name": "reduce/basic 64",
+   "status": "passed",
+   "detail": "n=1 peak=0.000e+00 tol<=9.651e-05 ratio=0.000",
+   "command": "kf_bench --backend cuda --op reduce --suite smoke --out FRESH_DIR --variant basic --shape 64 --dump-output --iterations 1 --warmup 0 --seed 1234",
+   "elements": 1,
+   "peak_abs_error": 0.0,
+   "max_tolerance": 9.651182904073771e-05,
+   "peak_error_over_tolerance": 0.0
+  },
+  {
+   "kind": "positive",
+   "name": "reduce/basic 65",
+   "status": "passed",
+   "detail": "n=1 peak=0.000e+00 tol<=9.745e-05 ratio=0.000",
+   "command": "kf_bench --backend cuda --op reduce --suite smoke --out FRESH_DIR --variant basic --shape 65 --dump-output --iterations 1 --warmup 0 --seed 1234",
+   "elements": 1,
+   "peak_abs_error": 0.0,
+   "max_tolerance": 9.745359420776367e-05,
+   "peak_error_over_tolerance": 0.0
+  },
+  {
+   "kind": "positive",
+   "name": "reduce/basic 255",
+   "status": "passed",
+   "detail": "n=1 peak=0.000e+00 tol<=7.331e-04 ratio=0.000",
+   "command": "kf_bench --backend cuda --op reduce --suite smoke --out FRESH_DIR --variant basic --shape 255 --dump-output --iterations 1 --warmup 0 --seed 1234",
+   "elements": 1,
+   "peak_abs_error": 0.0,
+   "max_tolerance": 0.0007331175236362515,
+   "peak_error_over_tolerance": 0.0
+  },
+  {
+   "kind": "positive",
+   "name": "reduce/basic 256",
+   "status": "passed",
+   "detail": "n=1 peak=0.000e+00 tol<=7.399e-04 ratio=0.000",
+   "command": "kf_bench --backend cuda --op reduce --suite smoke --out FRESH_DIR --variant basic --shape 256 --dump-output --iterations 1 --warmup 0 --seed 1234",
+   "elements": 1,
+   "peak_abs_error": 0.0,
+   "max_tolerance": 0.0007399131811379856,
+   "peak_error_over_tolerance": 0.0
+  },
+  {
+   "kind": "positive",
+   "name": "reduce/basic 257",
+   "status": "passed",
+   "detail": "n=1 peak=0.000e+00 tol<=7.464e-04 ratio=0.000",
+   "command": "kf_bench --backend cuda --op reduce --suite smoke --out FRESH_DIR --variant basic --shape 257 --dump-output --iterations 1 --warmup 0 --seed 1234",
+   "elements": 1,
+   "peak_abs_error": 0.0,
+   "max_tolerance": 0.0007463693618774414,
+   "peak_error_over_tolerance": 0.0
+  },
+  {
+   "kind": "positive",
+   "name": "reduce/basic 1003",
+   "status": "passed",
+   "detail": "n=1 peak=0.000e+00 tol<=5.698e-03 ratio=0.000",
+   "command": "kf_bench --backend cuda --op reduce --suite smoke --out FRESH_DIR --variant basic --shape 1003 --dump-output --iterations 1 --warmup 0 --seed 1234",
+   "elements": 1,
+   "peak_abs_error": 0.0,
+   "max_tolerance": 0.005697743989334847,
+   "peak_error_over_tolerance": 0.0
+  },
+  {
+   "kind": "positive",
+   "name": "reduce/basic 1024",
+   "status": "passed",
+   "detail": "n=1 peak=0.000e+00 tol<=5.865e-03 ratio=0.000",
+   "command": "kf_bench --backend cuda --op reduce --suite smoke --out FRESH_DIR --variant basic --shape 1024 --dump-output --iterations 1 --warmup 0 --seed 1234",
+   "elements": 1,
+   "peak_abs_error": 0.0,
+   "max_tolerance": 0.005865092155089971,
+   "peak_error_over_tolerance": 0.0
+  },
+  {
+   "kind": "positive",
+   "name": "reduce/basic 4099",
+   "status": "passed",
+   "detail": "n=1 peak=0.000e+00 tol<=4.859e-02 ratio=0.000",
+   "command": "kf_bench --backend cuda --op reduce --suite smoke --out FRESH_DIR --variant basic --shape 4099 --dump-output --iterations 1 --warmup 0 --seed 1234",
+   "elements": 1,
+   "peak_abs_error": 0.0,
+   "max_tolerance": 0.04858630518056177,
+   "peak_error_over_tolerance": 0.0
+  },
+  {
+   "kind": "positive",
+   "name": "reduce/basic 65536",
+   "status": "passed",
+   "detail": "n=1 peak=0.000e+00 tol<=3.095e+00 ratio=0.000",
+   "command": "kf_bench --backend cuda --op reduce --suite smoke --out FRESH_DIR --variant basic --shape 65536 --dump-output --iterations 1 --warmup 0 --seed 1234",
+   "elements": 1,
+   "peak_abs_error": 0.0,
+   "max_tolerance": 3.0948307429034356,
+   "peak_error_over_tolerance": 0.0
+  },
+  {
+   "kind": "positive",
+   "name": "reduce/warp 1",
+   "status": "passed",
+   "detail": "n=1 peak=0.000e+00 tol<=0.000e+00 ratio=0.000",
+   "command": "kf_bench --backend cuda --op reduce --suite smoke --out FRESH_DIR --variant warp --shape 1 --dump-output --iterations 1 --warmup 0 --seed 1234",
+   "elements": 1,
+   "peak_abs_error": 0.0,
+   "max_tolerance": 0.0,
+   "peak_error_over_tolerance": 0.0
+  },
+  {
+   "kind": "positive",
+   "name": "reduce/warp 2",
+   "status": "passed",
+   "detail": "n=1 peak=0.000e+00 tol<=1.006e-07 ratio=0.000",
+   "command": "kf_bench --backend cuda --op reduce --suite smoke --out FRESH_DIR --variant warp --shape 2 --dump-output --iterations 1 --warmup 0 --seed 1234",
+   "elements": 1,
+   "peak_abs_error": 0.0,
+   "max_tolerance": 1.0058284405367637e-07,
+   "peak_error_over_tolerance": 0.0
+  },
+  {
+   "kind": "positive",
+   "name": "reduce/warp 3",
+   "status": "passed",
+   "detail": "n=1 peak=0.000e+00 tol<=3.204e-07 ratio=0.000",
+   "command": "kf_bench --backend cuda --op reduce --suite smoke --out FRESH_DIR --variant warp --shape 3 --dump-output --iterations 1 --warmup 0 --seed 1234",
+   "elements": 1,
+   "peak_abs_error": 0.0,
+   "max_tolerance": 3.203750038594012e-07,
+   "peak_error_over_tolerance": 0.0
+  },
+  {
+   "kind": "positive",
+   "name": "reduce/warp 7",
+   "status": "passed",
+   "detail": "n=1 peak=0.000e+00 tol<=1.721e-06 ratio=0.000",
+   "command": "kf_bench --backend cuda --op reduce --suite smoke --out FRESH_DIR --variant warp --shape 7 --dump-output --iterations 1 --warmup 0 --seed 1234",
+   "elements": 1,
+   "peak_abs_error": 0.0,
+   "max_tolerance": 1.7210847333972694e-06,
+   "peak_error_over_tolerance": 0.0
+  },
+  {
+   "kind": "positive",
+   "name": "reduce/warp 31",
+   "status": "passed",
+   "detail": "n=1 peak=0.000e+00 tol<=3.465e-05 ratio=0.000",
+   "command": "kf_bench --backend cuda --op reduce --suite smoke --out FRESH_DIR --variant warp --shape 31 --dump-output --iterations 1 --warmup 0 --seed 1234",
+   "elements": 1,
+   "peak_abs_error": 0.0,
+   "max_tolerance": 3.464526172625135e-05,
+   "peak_error_over_tolerance": 0.0
+  },
+  {
+   "kind": "positive",
+   "name": "reduce/warp 32",
+   "status": "passed",
+   "detail": "n=1 peak=0.000e+00 tol<=3.695e-05 ratio=0.000",
+   "command": "kf_bench --backend cuda --op reduce --suite smoke --out FRESH_DIR --variant warp --shape 32 --dump-output --iterations 1 --warmup 0 --seed 1234",
+   "elements": 1,
+   "peak_abs_error": 0.0,
+   "max_tolerance": 3.695494804402526e-05,
+   "peak_error_over_tolerance": 0.0
+  },
+  {
+   "kind": "positive",
+   "name": "reduce/warp 33",
+   "status": "passed",
+   "detail": "n=1 peak=0.000e+00 tol<=3.898e-05 ratio=0.000",
+   "command": "kf_bench --backend cuda --op reduce --suite smoke --out FRESH_DIR --variant warp --shape 33 --dump-output --iterations 1 --warmup 0 --seed 1234",
+   "elements": 1,
+   "peak_abs_error": 0.0,
+   "max_tolerance": 3.898151203443915e-05,
+   "peak_error_over_tolerance": 0.0
+  },
+  {
+   "kind": "positive",
+   "name": "reduce/warp 63",
+   "status": "passed",
+   "detail": "n=1 peak=0.000e+00 tol<=9.328e-05 ratio=0.000",
+   "command": "kf_bench --backend cuda --op reduce --suite smoke --out FRESH_DIR --variant warp --shape 63 --dump-output --iterations 1 --warmup 0 --seed 1234",
+   "elements": 1,
+   "peak_abs_error": 0.0,
+   "max_tolerance": 9.327882915495918e-05,
+   "peak_error_over_tolerance": 0.0
+  },
+  {
+   "kind": "positive",
+   "name": "reduce/warp 64",
+   "status": "passed",
+   "detail": "n=1 peak=0.000e+00 tol<=9.651e-05 ratio=0.000",
+   "command": "kf_bench --backend cuda --op reduce --suite smoke --out FRESH_DIR --variant warp --shape 64 --dump-output --iterations 1 --warmup 0 --seed 1234",
+   "elements": 1,
+   "peak_abs_error": 0.0,
+   "max_tolerance": 9.651182904073771e-05,
+   "peak_error_over_tolerance": 0.0
+  },
+  {
+   "kind": "positive",
+   "name": "reduce/warp 65",
+   "status": "passed",
+   "detail": "n=1 peak=0.000e+00 tol<=9.745e-05 ratio=0.000",
+   "command": "kf_bench --backend cuda --op reduce --suite smoke --out FRESH_DIR --variant warp --shape 65 --dump-output --iterations 1 --warmup 0 --seed 1234",
+   "elements": 1,
+   "peak_abs_error": 0.0,
+   "max_tolerance": 9.745359420776367e-05,
+   "peak_error_over_tolerance": 0.0
+  },
+  {
+   "kind": "positive",
+   "name": "reduce/warp 255",
+   "status": "passed",
+   "detail": "n=1 peak=0.000e+00 tol<=7.331e-04 ratio=0.000",
+   "command": "kf_bench --backend cuda --op reduce --suite smoke --out FRESH_DIR --variant warp --shape 255 --dump-output --iterations 1 --warmup 0 --seed 1234",
+   "elements": 1,
+   "peak_abs_error": 0.0,
+   "max_tolerance": 0.0007331175236362515,
+   "peak_error_over_tolerance": 0.0
+  },
+  {
+   "kind": "positive",
+   "name": "reduce/warp 256",
+   "status": "passed",
+   "detail": "n=1 peak=0.000e+00 tol<=7.399e-04 ratio=0.000",
+   "command": "kf_bench --backend cuda --op reduce --suite smoke --out FRESH_DIR --variant warp --shape 256 --dump-output --iterations 1 --warmup 0 --seed 1234",
+   "elements": 1,
+   "peak_abs_error": 0.0,
+   "max_tolerance": 0.0007399131811379856,
+   "peak_error_over_tolerance": 0.0
+  },
+  {
+   "kind": "positive",
+   "name": "reduce/warp 257",
+   "status": "passed",
+   "detail": "n=1 peak=0.000e+00 tol<=7.464e-04 ratio=0.000",
+   "command": "kf_bench --backend cuda --op reduce --suite smoke --out FRESH_DIR --variant warp --shape 257 --dump-output --iterations 1 --warmup 0 --seed 1234",
+   "elements": 1,
+   "peak_abs_error": 0.0,
+   "max_tolerance": 0.0007463693618774414,
+   "peak_error_over_tolerance": 0.0
+  },
+  {
+   "kind": "positive",
+   "name": "reduce/warp 1003",
+   "status": "passed",
+   "detail": "n=1 peak=0.000e+00 tol<=5.698e-03 ratio=0.000",
+   "command": "kf_bench --backend cuda --op reduce --suite smoke --out FRESH_DIR --variant warp --shape 1003 --dump-output --iterations 1 --warmup 0 --seed 1234",
+   "elements": 1,
+   "peak_abs_error": 0.0,
+   "max_tolerance": 0.005697743989334847,
+   "peak_error_over_tolerance": 0.0
+  },
+  {
+   "kind": "positive",
+   "name": "reduce/warp 1024",
+   "status": "passed",
+   "detail": "n=1 peak=0.000e+00 tol<=5.865e-03 ratio=0.000",
+   "command": "kf_bench --backend cuda --op reduce --suite smoke --out FRESH_DIR --variant warp --shape 1024 --dump-output --iterations 1 --warmup 0 --seed 1234",
+   "elements": 1,
+   "peak_abs_error": 0.0,
+   "max_tolerance": 0.005865092155089971,
+   "peak_error_over_tolerance": 0.0
+  },
+  {
+   "kind": "positive",
+   "name": "reduce/warp 4099",
+   "status": "passed",
+   "detail": "n=1 peak=0.000e+00 tol<=4.859e-02 ratio=0.000",
+   "command": "kf_bench --backend cuda --op reduce --suite smoke --out FRESH_DIR --variant warp --shape 4099 --dump-output --iterations 1 --warmup 0 --seed 1234",
+   "elements": 1,
+   "peak_abs_error": 0.0,
+   "max_tolerance": 0.04858630518056177,
+   "peak_error_over_tolerance": 0.0
+  },
+  {
+   "kind": "positive",
+   "name": "reduce/warp 65536",
+   "status": "passed",
+   "detail": "n=1 peak=0.000e+00 tol<=3.095e+00 ratio=0.000",
+   "command": "kf_bench --backend cuda --op reduce --suite smoke --out FRESH_DIR --variant warp --shape 65536 --dump-output --iterations 1 --warmup 0 --seed 1234",
+   "elements": 1,
+   "peak_abs_error": 0.0,
+   "max_tolerance": 3.0948307429034356,
+   "peak_error_over_tolerance": 0.0
+  },
+  {
+   "kind": "positive",
+   "name": "vector/unfused 1",
+   "status": "passed",
+   "detail": "n=1 peak=0.000e+00 tol<=2.235e-08 ratio=0.000",
+   "command": "kf_bench --backend cuda --op vector --suite smoke --out FRESH_DIR --variant unfused --shape 1 --dump-output --iterations 1 --warmup 0 --seed 1234",
+   "elements": 1,
+   "peak_abs_error": 0.0,
+   "max_tolerance": 2.2351741790771484e-08,
+   "peak_error_over_tolerance": 0.0
+  },
+  {
+   "kind": "positive",
+   "name": "vector/unfused 2",
+   "status": "passed",
+   "detail": "n=2 peak=0.000e+00 tol<=5.960e-08 ratio=0.000",
+   "command": "kf_bench --backend cuda --op vector --suite smoke --out FRESH_DIR --variant unfused --shape 2 --dump-output --iterations 1 --warmup 0 --seed 1234",
+   "elements": 2,
+   "peak_abs_error": 0.0,
+   "max_tolerance": 5.960464477539063e-08,
+   "peak_error_over_tolerance": 0.0
+  },
+  {
+   "kind": "positive",
+   "name": "vector/unfused 3",
+   "status": "passed",
+   "detail": "n=3 peak=0.000e+00 tol<=1.416e-07 ratio=0.000",
+   "command": "kf_bench --backend cuda --op vector --suite smoke --out FRESH_DIR --variant unfused --shape 3 --dump-output --iterations 1 --warmup 0 --seed 1234",
+   "elements": 3,
+   "peak_abs_error": 0.0,
+   "max_tolerance": 1.4156103134155273e-07,
+   "peak_error_over_tolerance": 0.0
+  },
+  {
+   "kind": "positive",
+   "name": "vector/unfused 31",
+   "status": "passed",
+   "detail": "n=31 peak=0.000e+00 tol<=1.341e-07 ratio=0.000",
+   "command": "kf_bench --backend cuda --op vector --suite smoke --out FRESH_DIR --variant unfused --shape 31 --dump-output --iterations 1 --warmup 0 --seed 1234",
+   "elements": 31,
+   "peak_abs_error": 0.0,
+   "max_tolerance": 1.341104507446289e-07,
+   "peak_error_over_tolerance": 0.0
+  },
+  {
+   "kind": "positive",
+   "name": "vector/unfused 32",
+   "status": "passed",
+   "detail": "n=32 peak=0.000e+00 tol<=1.490e-07 ratio=0.000",
+   "command": "kf_bench --backend cuda --op vector --suite smoke --out FRESH_DIR --variant unfused --shape 32 --dump-output --iterations 1 --warmup 0 --seed 1234",
+   "elements": 32,
+   "peak_abs_error": 0.0,
+   "max_tolerance": 1.4901161193847656e-07,
+   "peak_error_over_tolerance": 0.0
+  },
+  {
+   "kind": "positive",
+   "name": "vector/unfused 33",
+   "status": "passed",
+   "detail": "n=33 peak=0.000e+00 tol<=1.453e-07 ratio=0.000",
+   "command": "kf_bench --backend cuda --op vector --suite smoke --out FRESH_DIR --variant unfused --shape 33 --dump-output --iterations 1 --warmup 0 --seed 1234",
+   "elements": 33,
+   "peak_abs_error": 0.0,
+   "max_tolerance": 1.4528632164001465e-07,
+   "peak_error_over_tolerance": 0.0
+  },
+  {
+   "kind": "positive",
+   "name": "vector/unfused 63",
+   "status": "passed",
+   "detail": "n=63 peak=0.000e+00 tol<=1.527e-07 ratio=0.000",
+   "command": "kf_bench --backend cuda --op vector --suite smoke --out FRESH_DIR --variant unfused --shape 63 --dump-output --iterations 1 --warmup 0 --seed 1234",
+   "elements": 63,
+   "peak_abs_error": 0.0,
+   "max_tolerance": 1.5273690223693848e-07,
+   "peak_error_over_tolerance": 0.0
+  },
+  {
+   "kind": "positive",
+   "name": "vector/unfused 64",
+   "status": "passed",
+   "detail": "n=64 peak=0.000e+00 tol<=1.565e-07 ratio=0.000",
+   "command": "kf_bench --backend cuda --op vector --suite smoke --out FRESH_DIR --variant unfused --shape 64 --dump-output --iterations 1 --warmup 0 --seed 1234",
+   "elements": 64,
+   "peak_abs_error": 0.0,
+   "max_tolerance": 1.564621925354004e-07,
+   "peak_error_over_tolerance": 0.0
+  },
+  {
+   "kind": "positive",
+   "name": "vector/unfused 65",
+   "status": "passed",
+   "detail": "n=65 peak=0.000e+00 tol<=1.490e-07 ratio=0.000",
+   "command": "kf_bench --backend cuda --op vector --suite smoke --out FRESH_DIR --variant unfused --shape 65 --dump-output --iterations 1 --warmup 0 --seed 1234",
+   "elements": 65,
+   "peak_abs_error": 0.0,
+   "max_tolerance": 1.4901161193847656e-07,
+   "peak_error_over_tolerance": 0.0
+  },
+  {
+   "kind": "positive",
+   "name": "vector/unfused 257",
+   "status": "passed",
+   "detail": "n=257 peak=0.000e+00 tol<=1.788e-07 ratio=0.000",
+   "command": "kf_bench --backend cuda --op vector --suite smoke --out FRESH_DIR --variant unfused --shape 257 --dump-output --iterations 1 --warmup 0 --seed 1234",
+   "elements": 257,
+   "peak_abs_error": 0.0,
+   "max_tolerance": 1.7881393432617188e-07,
+   "peak_error_over_tolerance": 0.0
+  },
+  {
+   "kind": "positive",
+   "name": "vector/unfused 1003",
+   "status": "passed",
+   "detail": "n=1003 peak=0.000e+00 tol<=1.788e-07 ratio=0.000",
+   "command": "kf_bench --backend cuda --op vector --suite smoke --out FRESH_DIR --variant unfused --shape 1003 --dump-output --iterations 1 --warmup 0 --seed 1234",
+   "elements": 1003,
+   "peak_abs_error": 0.0,
+   "max_tolerance": 1.7881393432617188e-07,
+   "peak_error_over_tolerance": 0.0
+  },
+  {
+   "kind": "positive",
+   "name": "vector/unfused 4099",
+   "status": "passed",
+   "detail": "n=4099 peak=0.000e+00 tol<=1.788e-07 ratio=0.000",
+   "command": "kf_bench --backend cuda --op vector --suite smoke --out FRESH_DIR --variant unfused --shape 4099 --dump-output --iterations 1 --warmup 0 --seed 1234",
+   "elements": 4099,
+   "peak_abs_error": 0.0,
+   "max_tolerance": 1.7881393432617188e-07,
+   "peak_error_over_tolerance": 0.0
+  },
+  {
+   "kind": "positive",
+   "name": "vector/unfused 65536",
+   "status": "passed",
+   "detail": "n=65536 peak=0.000e+00 tol<=1.788e-07 ratio=0.000",
+   "command": "kf_bench --backend cuda --op vector --suite smoke --out FRESH_DIR --variant unfused --shape 65536 --dump-output --iterations 1 --warmup 0 --seed 1234",
+   "elements": 65536,
+   "peak_abs_error": 0.0,
+   "max_tolerance": 1.7881393432617188e-07,
+   "peak_error_over_tolerance": 0.0
+  },
+  {
+   "kind": "positive",
+   "name": "vector/fused 1",
+   "status": "passed",
+   "detail": "n=1 peak=0.000e+00 tol<=2.235e-08 ratio=0.000",
+   "command": "kf_bench --backend cuda --op vector --suite smoke --out FRESH_DIR --variant fused --shape 1 --dump-output --iterations 1 --warmup 0 --seed 1234",
+   "elements": 1,
+   "peak_abs_error": 0.0,
+   "max_tolerance": 2.2351741790771484e-08,
+   "peak_error_over_tolerance": 0.0
+  },
+  {
+   "kind": "positive",
+   "name": "vector/fused 2",
+   "status": "passed",
+   "detail": "n=2 peak=0.000e+00 tol<=5.960e-08 ratio=0.000",
+   "command": "kf_bench --backend cuda --op vector --suite smoke --out FRESH_DIR --variant fused --shape 2 --dump-output --iterations 1 --warmup 0 --seed 1234",
+   "elements": 2,
+   "peak_abs_error": 0.0,
+   "max_tolerance": 5.960464477539063e-08,
+   "peak_error_over_tolerance": 0.0
+  },
+  {
+   "kind": "positive",
+   "name": "vector/fused 3",
+   "status": "passed",
+   "detail": "n=3 peak=0.000e+00 tol<=1.416e-07 ratio=0.000",
+   "command": "kf_bench --backend cuda --op vector --suite smoke --out FRESH_DIR --variant fused --shape 3 --dump-output --iterations 1 --warmup 0 --seed 1234",
+   "elements": 3,
+   "peak_abs_error": 0.0,
+   "max_tolerance": 1.4156103134155273e-07,
+   "peak_error_over_tolerance": 0.0
+  },
+  {
+   "kind": "positive",
+   "name": "vector/fused 31",
+   "status": "passed",
+   "detail": "n=31 peak=0.000e+00 tol<=1.341e-07 ratio=0.000",
+   "command": "kf_bench --backend cuda --op vector --suite smoke --out FRESH_DIR --variant fused --shape 31 --dump-output --iterations 1 --warmup 0 --seed 1234",
+   "elements": 31,
+   "peak_abs_error": 0.0,
+   "max_tolerance": 1.341104507446289e-07,
+   "peak_error_over_tolerance": 0.0
+  },
+  {
+   "kind": "positive",
+   "name": "vector/fused 32",
+   "status": "passed",
+   "detail": "n=32 peak=0.000e+00 tol<=1.490e-07 ratio=0.000",
+   "command": "kf_bench --backend cuda --op vector --suite smoke --out FRESH_DIR --variant fused --shape 32 --dump-output --iterations 1 --warmup 0 --seed 1234",
+   "elements": 32,
+   "peak_abs_error": 0.0,
+   "max_tolerance": 1.4901161193847656e-07,
+   "peak_error_over_tolerance": 0.0
+  },
+  {
+   "kind": "positive",
+   "name": "vector/fused 33",
+   "status": "passed",
+   "detail": "n=33 peak=0.000e+00 tol<=1.453e-07 ratio=0.000",
+   "command": "kf_bench --backend cuda --op vector --suite smoke --out FRESH_DIR --variant fused --shape 33 --dump-output --iterations 1 --warmup 0 --seed 1234",
+   "elements": 33,
+   "peak_abs_error": 0.0,
+   "max_tolerance": 1.4528632164001465e-07,
+   "peak_error_over_tolerance": 0.0
+  },
+  {
+   "kind": "positive",
+   "name": "vector/fused 63",
+   "status": "passed",
+   "detail": "n=63 peak=0.000e+00 tol<=1.527e-07 ratio=0.000",
+   "command": "kf_bench --backend cuda --op vector --suite smoke --out FRESH_DIR --variant fused --shape 63 --dump-output --iterations 1 --warmup 0 --seed 1234",
+   "elements": 63,
+   "peak_abs_error": 0.0,
+   "max_tolerance": 1.5273690223693848e-07,
+   "peak_error_over_tolerance": 0.0
+  },
+  {
+   "kind": "positive",
+   "name": "vector/fused 64",
+   "status": "passed",
+   "detail": "n=64 peak=0.000e+00 tol<=1.565e-07 ratio=0.000",
+   "command": "kf_bench --backend cuda --op vector --suite smoke --out FRESH_DIR --variant fused --shape 64 --dump-output --iterations 1 --warmup 0 --seed 1234",
+   "elements": 64,
+   "peak_abs_error": 0.0,
+   "max_tolerance": 1.564621925354004e-07,
+   "peak_error_over_tolerance": 0.0
+  },
+  {
+   "kind": "positive",
+   "name": "vector/fused 65",
+   "status": "passed",
+   "detail": "n=65 peak=0.000e+00 tol<=1.490e-07 ratio=0.000",
+   "command": "kf_bench --backend cuda --op vector --suite smoke --out FRESH_DIR --variant fused --shape 65 --dump-output --iterations 1 --warmup 0 --seed 1234",
+   "elements": 65,
+   "peak_abs_error": 0.0,
+   "max_tolerance": 1.4901161193847656e-07,
+   "peak_error_over_tolerance": 0.0
+  },
+  {
+   "kind": "positive",
+   "name": "vector/fused 257",
+   "status": "passed",
+   "detail": "n=257 peak=0.000e+00 tol<=1.788e-07 ratio=0.000",
+   "command": "kf_bench --backend cuda --op vector --suite smoke --out FRESH_DIR --variant fused --shape 257 --dump-output --iterations 1 --warmup 0 --seed 1234",
+   "elements": 257,
+   "peak_abs_error": 0.0,
+   "max_tolerance": 1.7881393432617188e-07,
+   "peak_error_over_tolerance": 0.0
+  },
+  {
+   "kind": "positive",
+   "name": "vector/fused 1003",
+   "status": "passed",
+   "detail": "n=1003 peak=0.000e+00 tol<=1.788e-07 ratio=0.000",
+   "command": "kf_bench --backend cuda --op vector --suite smoke --out FRESH_DIR --variant fused --shape 1003 --dump-output --iterations 1 --warmup 0 --seed 1234",
+   "elements": 1003,
+   "peak_abs_error": 0.0,
+   "max_tolerance": 1.7881393432617188e-07,
+   "peak_error_over_tolerance": 0.0
+  },
+  {
+   "kind": "positive",
+   "name": "vector/fused 4099",
+   "status": "passed",
+   "detail": "n=4099 peak=0.000e+00 tol<=1.788e-07 ratio=0.000",
+   "command": "kf_bench --backend cuda --op vector --suite smoke --out FRESH_DIR --variant fused --shape 4099 --dump-output --iterations 1 --warmup 0 --seed 1234",
+   "elements": 4099,
+   "peak_abs_error": 0.0,
+   "max_tolerance": 1.7881393432617188e-07,
+   "peak_error_over_tolerance": 0.0
+  },
+  {
+   "kind": "positive",
+   "name": "vector/fused 65536",
+   "status": "passed",
+   "detail": "n=65536 peak=0.000e+00 tol<=1.788e-07 ratio=0.000",
+   "command": "kf_bench --backend cuda --op vector --suite smoke --out FRESH_DIR --variant fused --shape 65536 --dump-output --iterations 1 --warmup 0 --seed 1234",
+   "elements": 65536,
+   "peak_abs_error": 0.0,
+   "max_tolerance": 1.7881393432617188e-07,
+   "peak_error_over_tolerance": 0.0
+  },
+  {
+   "kind": "behaviour",
+   "name": "--help",
+   "status": "passed",
+   "detail": "",
+   "command": "kf_bench --help"
+  },
+  {
+   "kind": "behaviour",
+   "name": "earlier output is preserved",
+   "status": "passed",
+   "detail": "",
+   "command": "kf_bench --backend cuda --op vector --suite smoke --out FRESH_DIR --variant unfused --shape 33 --dump-output --iterations 1 --warmup 0 --seed 1234"
+  },
+  {
+   "kind": "behaviour",
+   "name": "seed controls inputs",
+   "status": "passed",
+   "detail": "",
+   "command": "kf_bench --backend cuda --op vector --suite smoke --out FRESH_DIR --variant unfused --shape 33 --dump-output --iterations 1 --warmup 0 --seed 1234"
+  },
+  {
+   "kind": "negative",
+   "name": "matmul shape '0x3x4'",
+   "status": "passed",
+   "detail": "exit 2 (bad usage)",
+   "command": "kf_bench --backend cuda --op matmul --suite smoke --out FRESH_DIR --variant naive --shape 0x3x4 --dump-output"
+  },
+  {
+   "kind": "negative",
+   "name": "matmul shape '3x0x4'",
+   "status": "passed",
+   "detail": "exit 2 (bad usage)",
+   "command": "kf_bench --backend cuda --op matmul --suite smoke --out FRESH_DIR --variant naive --shape 3x0x4 --dump-output"
+  },
+  {
+   "kind": "negative",
+   "name": "matmul shape '3x4x0'",
+   "status": "passed",
+   "detail": "exit 2 (bad usage)",
+   "command": "kf_bench --backend cuda --op matmul --suite smoke --out FRESH_DIR --variant naive --shape 3x4x0 --dump-output"
+  },
+  {
+   "kind": "negative",
+   "name": "matmul shape '-1x3x4'",
+   "status": "passed",
+   "detail": "exit 2 (bad usage)",
+   "command": "kf_bench --backend cuda --op matmul --suite smoke --out FRESH_DIR --variant naive --shape -1x3x4 --dump-output"
+  },
+  {
+   "kind": "negative",
+   "name": "matmul shape '3x4'",
+   "status": "passed",
+   "detail": "exit 2 (bad usage)",
+   "command": "kf_bench --backend cuda --op matmul --suite smoke --out FRESH_DIR --variant naive --shape 3x4 --dump-output"
+  },
+  {
+   "kind": "negative",
+   "name": "matmul shape '3x4x5x6'",
+   "status": "passed",
+   "detail": "exit 2 (bad usage)",
+   "command": "kf_bench --backend cuda --op matmul --suite smoke --out FRESH_DIR --variant naive --shape 3x4x5x6 --dump-output"
+  },
+  {
+   "kind": "negative",
+   "name": "matmul shape '4294967297x1x1'",
+   "status": "passed",
+   "detail": "exit 2 (bad usage)",
+   "command": "kf_bench --backend cuda --op matmul --suite smoke --out FRESH_DIR --variant naive --shape 4294967297x1x1 --dump-output"
+  },
+  {
+   "kind": "negative",
+   "name": "matmul shape '4294967296x4294967296x1'",
+   "status": "passed",
+   "detail": "exit 2 (bad usage)",
+   "command": "kf_bench --backend cuda --op matmul --suite smoke --out FRESH_DIR --variant naive --shape 4294967296x4294967296x1 --dump-output"
+  },
+  {
+   "kind": "negative",
+   "name": "matmul shape '2x2x40000'",
+   "status": "passed",
+   "detail": "exit 2 (bad usage)",
+   "command": "kf_bench --backend cuda --op matmul --suite smoke --out FRESH_DIR --variant naive --shape 2x2x40000 --dump-output"
+  },
+  {
+   "kind": "negative",
+   "name": "matmul shape '300x300x1'",
+   "status": "passed",
+   "detail": "exit 2 (bad usage)",
+   "command": "kf_bench --backend cuda --op matmul --suite smoke --out FRESH_DIR --variant naive --shape 300x300x1 --dump-output"
+  },
+  {
+   "kind": "negative",
+   "name": "transpose shape '0x5'",
+   "status": "passed",
+   "detail": "exit 2 (bad usage)",
+   "command": "kf_bench --backend cuda --op transpose --suite smoke --out FRESH_DIR --variant naive --shape 0x5 --dump-output"
+  },
+  {
+   "kind": "negative",
+   "name": "transpose shape '5x0'",
+   "status": "passed",
+   "detail": "exit 2 (bad usage)",
+   "command": "kf_bench --backend cuda --op transpose --suite smoke --out FRESH_DIR --variant naive --shape 5x0 --dump-output"
+  },
+  {
+   "kind": "negative",
+   "name": "transpose shape '0x0'",
+   "status": "passed",
+   "detail": "exit 2 (bad usage)",
+   "command": "kf_bench --backend cuda --op transpose --suite smoke --out FRESH_DIR --variant naive --shape 0x0 --dump-output"
+  },
+  {
+   "kind": "negative",
+   "name": "transpose shape '3x-4'",
+   "status": "passed",
+   "detail": "exit 2 (bad usage)",
+   "command": "kf_bench --backend cuda --op transpose --suite smoke --out FRESH_DIR --variant naive --shape 3x-4 --dump-output"
+  },
+  {
+   "kind": "negative",
+   "name": "transpose shape '3'",
+   "status": "passed",
+   "detail": "exit 2 (bad usage)",
+   "command": "kf_bench --backend cuda --op transpose --suite smoke --out FRESH_DIR --variant naive --shape 3 --dump-output"
+  },
+  {
+   "kind": "negative",
+   "name": "transpose shape '3X4'",
+   "status": "passed",
+   "detail": "exit 2 (bad usage)",
+   "command": "kf_bench --backend cuda --op transpose --suite smoke --out FRESH_DIR --variant naive --shape 3X4 --dump-output"
+  },
+  {
+   "kind": "negative",
+   "name": "transpose shape '3xx4'",
+   "status": "passed",
+   "detail": "exit 2 (bad usage)",
+   "command": "kf_bench --backend cuda --op transpose --suite smoke --out FRESH_DIR --variant naive --shape 3xx4 --dump-output"
+  },
+  {
+   "kind": "negative",
+   "name": "transpose shape '3x4x'",
+   "status": "passed",
+   "detail": "exit 2 (bad usage)",
+   "command": "kf_bench --backend cuda --op transpose --suite smoke --out FRESH_DIR --variant naive --shape 3x4x --dump-output"
+  },
+  {
+   "kind": "negative",
+   "name": "transpose shape 'x3'",
+   "status": "passed",
+   "detail": "exit 2 (bad usage)",
+   "command": "kf_bench --backend cuda --op transpose --suite smoke --out FRESH_DIR --variant naive --shape x3 --dump-output"
+  },
+  {
+   "kind": "negative",
+   "name": "transpose shape '3.5x2'",
+   "status": "passed",
+   "detail": "exit 2 (bad usage)",
+   "command": "kf_bench --backend cuda --op transpose --suite smoke --out FRESH_DIR --variant naive --shape 3.5x2 --dump-output"
+  },
+  {
+   "kind": "negative",
+   "name": "transpose shape '65536x65536'",
+   "status": "passed",
+   "detail": "exit 2 (bad usage)",
+   "command": "kf_bench --backend cuda --op transpose --suite smoke --out FRESH_DIR --variant naive --shape 65536x65536 --dump-output"
+  },
+  {
+   "kind": "negative",
+   "name": "transpose shape '4294967296x4294967296'",
+   "status": "passed",
+   "detail": "exit 2 (bad usage)",
+   "command": "kf_bench --backend cuda --op transpose --suite smoke --out FRESH_DIR --variant naive --shape 4294967296x4294967296 --dump-output"
+  },
+  {
+   "kind": "negative",
+   "name": "transpose shape '257x256'",
+   "status": "passed",
+   "detail": "exit 2 (bad usage)",
+   "command": "kf_bench --backend cuda --op transpose --suite smoke --out FRESH_DIR --variant naive --shape 257x256 --dump-output"
+  },
+  {
+   "kind": "negative",
+   "name": "reduce shape '0'",
+   "status": "passed",
+   "detail": "exit 2 (bad usage)",
+   "command": "kf_bench --backend cuda --op reduce --suite smoke --out FRESH_DIR --variant basic --shape 0 --dump-output"
+  },
+  {
+   "kind": "negative",
+   "name": "reduce shape '-7'",
+   "status": "passed",
+   "detail": "exit 2 (bad usage)",
+   "command": "kf_bench --backend cuda --op reduce --suite smoke --out FRESH_DIR --variant basic --shape -7 --dump-output"
+  },
+  {
+   "kind": "negative",
+   "name": "reduce shape ''",
+   "status": "passed",
+   "detail": "exit 2 (bad usage)",
+   "command": "kf_bench --backend cuda --op reduce --suite smoke --out FRESH_DIR --variant basic --shape '' --dump-output"
+  },
+  {
+   "kind": "negative",
+   "name": "reduce shape 'abc'",
+   "status": "passed",
+   "detail": "exit 2 (bad usage)",
+   "command": "kf_bench --backend cuda --op reduce --suite smoke --out FRESH_DIR --variant basic --shape abc --dump-output"
+  },
+  {
+   "kind": "negative",
+   "name": "reduce shape '3x4'",
+   "status": "passed",
+   "detail": "exit 2 (bad usage)",
+   "command": "kf_bench --backend cuda --op reduce --suite smoke --out FRESH_DIR --variant basic --shape 3x4 --dump-output"
+  },
+  {
+   "kind": "negative",
+   "name": "reduce shape '1e3'",
+   "status": "passed",
+   "detail": "exit 2 (bad usage)",
+   "command": "kf_bench --backend cuda --op reduce --suite smoke --out FRESH_DIR --variant basic --shape 1e3 --dump-output"
+  },
+  {
+   "kind": "negative",
+   "name": "reduce shape '65537'",
+   "status": "passed",
+   "detail": "exit 2 (bad usage)",
+   "command": "kf_bench --backend cuda --op reduce --suite smoke --out FRESH_DIR --variant basic --shape 65537 --dump-output"
+  },
+  {
+   "kind": "negative",
+   "name": "reduce shape '4294967297'",
+   "status": "passed",
+   "detail": "exit 2 (bad usage)",
+   "command": "kf_bench --backend cuda --op reduce --suite smoke --out FRESH_DIR --variant basic --shape 4294967297 --dump-output"
+  },
+  {
+   "kind": "negative",
+   "name": "reduce shape '18446744073709551617'",
+   "status": "passed",
+   "detail": "exit 2 (bad usage)",
+   "command": "kf_bench --backend cuda --op reduce --suite smoke --out FRESH_DIR --variant basic --shape 18446744073709551617 --dump-output"
+  },
+  {
+   "kind": "negative",
+   "name": "reduce shape '99999999999999999999999999'",
+   "status": "passed",
+   "detail": "exit 2 (bad usage)",
+   "command": "kf_bench --backend cuda --op reduce --suite smoke --out FRESH_DIR --variant basic --shape 99999999999999999999999999 --dump-output"
+  },
+  {
+   "kind": "negative",
+   "name": "vector shape '0'",
+   "status": "passed",
+   "detail": "exit 2 (bad usage)",
+   "command": "kf_bench --backend cuda --op vector --suite smoke --out FRESH_DIR --variant unfused --shape 0 --dump-output"
+  },
+  {
+   "kind": "negative",
+   "name": "vector shape '-1'",
+   "status": "passed",
+   "detail": "exit 2 (bad usage)",
+   "command": "kf_bench --backend cuda --op vector --suite smoke --out FRESH_DIR --variant unfused --shape -1 --dump-output"
+  },
+  {
+   "kind": "negative",
+   "name": "vector shape '3x4'",
+   "status": "passed",
+   "detail": "exit 2 (bad usage)",
+   "command": "kf_bench --backend cuda --op vector --suite smoke --out FRESH_DIR --variant unfused --shape 3x4 --dump-output"
+  },
+  {
+   "kind": "negative",
+   "name": "vector shape '65537'",
+   "status": "passed",
+   "detail": "exit 2 (bad usage)",
+   "command": "kf_bench --backend cuda --op vector --suite smoke --out FRESH_DIR --variant unfused --shape 65537 --dump-output"
+  },
+  {
+   "kind": "negative",
+   "name": "vector shape '18446744073709551616'",
+   "status": "passed",
+   "detail": "exit 2 (bad usage)",
+   "command": "kf_bench --backend cuda --op vector --suite smoke --out FRESH_DIR --variant unfused --shape 18446744073709551616 --dump-output"
+  },
+  {
+   "kind": "negative",
+   "name": "unknown variant",
+   "status": "passed",
+   "detail": "exit 2 (bad usage)",
+   "command": "kf_bench --backend cuda --op reduce --suite smoke --out FRESH_DIR --variant no_such_variant --shape 8 --dump-output"
+  },
+  {
+   "kind": "negative",
+   "name": "unknown backend",
+   "status": "passed",
+   "detail": "exit 2 (bad usage)",
+   "command": "kf_bench --backend quantum --op reduce --suite smoke --out FRESH_DIR --variant basic --shape 8 --dump-output"
+  },
+  {
+   "kind": "negative",
+   "name": "unknown op",
+   "status": "passed",
+   "detail": "exit 2 (bad usage)",
+   "command": "kf_bench --backend cuda --op convolve --suite smoke --out FRESH_DIR"
+  },
+  {
+   "kind": "negative",
+   "name": "unknown suite",
+   "status": "passed",
+   "detail": "exit 2 (bad usage)",
+   "command": "kf_bench --backend cuda --op reduce --suite tiny --out FRESH_DIR"
+  },
+  {
+   "kind": "negative",
+   "name": "unknown flag",
+   "status": "passed",
+   "detail": "exit 2 (bad usage)",
+   "command": "kf_bench --backend cuda --op reduce --suite smoke --out FRESH_DIR --no-such-flag"
+  },
+  {
+   "kind": "negative",
+   "name": "missing --out",
+   "status": "passed",
+   "detail": "exit 2 (bad usage)",
+   "command": "kf_bench --backend cuda --op reduce --suite smoke"
+  },
+  {
+   "kind": "negative",
+   "name": "flag without value",
+   "status": "passed",
+   "detail": "exit 2 (bad usage)",
+   "command": "kf_bench --backend cuda --op reduce --suite smoke --out FRESH_DIR --seed"
+  },
+  {
+   "kind": "negative",
+   "name": "--shape with op all",
+   "status": "passed",
+   "detail": "exit 2 (bad usage)",
+   "command": "kf_bench --backend cuda --op all --suite smoke --out FRESH_DIR --shape 8"
+  },
+  {
+   "kind": "negative",
+   "name": "--variant with op all",
+   "status": "passed",
+   "detail": "exit 2 (bad usage)",
+   "command": "kf_bench --backend cuda --op all --suite smoke --out FRESH_DIR --variant basic"
+  },
+  {
+   "kind": "negative",
+   "name": "--dump-output with op all",
+   "status": "passed",
+   "detail": "exit 2 (bad usage)",
+   "command": "kf_bench --backend cuda --op all --suite smoke --out FRESH_DIR --dump-output"
+  },
+  {
+   "kind": "negative",
+   "name": "dump without variant",
+   "status": "passed",
+   "detail": "exit 2 (bad usage)",
+   "command": "kf_bench --backend cuda --op reduce --suite smoke --out FRESH_DIR --shape 8 --dump-output"
+  },
+  {
+   "kind": "negative",
+   "name": "dump without shape",
+   "status": "passed",
+   "detail": "exit 2 (bad usage)",
+   "command": "kf_bench --backend cuda --op reduce --suite smoke --out FRESH_DIR --variant basic --dump-output"
+  },
+  {
+   "kind": "negative",
+   "name": "zero iterations",
+   "status": "passed",
+   "detail": "exit 2 (bad usage)",
+   "command": "kf_bench --backend cuda --op reduce --suite smoke --out FRESH_DIR --variant basic --shape 8 --dump-output --iterations 0"
+  },
+  {
+   "kind": "negative",
+   "name": "negative iterations",
+   "status": "passed",
+   "detail": "exit 2 (bad usage)",
+   "command": "kf_bench --backend cuda --op reduce --suite smoke --out FRESH_DIR --variant basic --shape 8 --dump-output --iterations -3"
+  },
+  {
+   "kind": "negative",
+   "name": "text iterations",
+   "status": "passed",
+   "detail": "exit 2 (bad usage)",
+   "command": "kf_bench --backend cuda --op reduce --suite smoke --out FRESH_DIR --variant basic --shape 8 --dump-output --iterations ten"
+  },
+  {
+   "kind": "negative",
+   "name": "negative warmup",
+   "status": "passed",
+   "detail": "exit 2 (bad usage)",
+   "command": "kf_bench --backend cuda --op reduce --suite smoke --out FRESH_DIR --variant basic --shape 8 --dump-output --warmup -1"
+  },
+  {
+   "kind": "negative",
+   "name": "overflowing iterations",
+   "status": "passed",
+   "detail": "exit 2 (bad usage)",
+   "command": "kf_bench --backend cuda --op reduce --suite smoke --out FRESH_DIR --variant basic --shape 8 --dump-output --iterations 99999999999999999999"
+  },
+  {
+   "kind": "negative",
+   "name": "variant of the other backend",
+   "status": "passed",
+   "detail": "exit 2 (bad usage)",
+   "command": "kf_bench --backend cuda --op transpose --suite smoke --out FRESH_DIR --variant reference --shape 3x4 --dump-output"
+  }
+ ]
+}

@@ -1,0 +1,79 @@
+{
+ "profiled": true,
+ "note": "Not benchmark data. Timings under a profiler are distorted.",
+ "tools": {
+  "nvcc": {
+   "available": true,
+   "path": "/usr/local/cuda/bin/nvcc",
+   "version": "Cuda compilation tools, release 13.0, V13.0.88",
+   "query_exit": 0
+  },
+  "nvidia-smi": {
+   "available": true,
+   "path": "/opt/bin/nvidia-smi",
+   "version": "Tesla T4, 580.82.07, 15360 MiB",
+   "query_exit": 0
+  },
+  "ncu": {
+   "available": true,
+   "path": "/usr/local/cuda/bin/ncu",
+   "version": "Version 2025.3.1.0 (build 36398880) (public-release)",
+   "query_exit": 0
+  },
+  "nsys": {
+   "available": true,
+   "path": "/usr/local/bin/nsys",
+   "version": "NVIDIA Nsight Systems version 2025.3.1.0",
+   "query_exit": 0
+  },
+  "compute-sanitizer": {
+   "available": true,
+   "path": "/usr/local/cuda/bin/compute-sanitizer",
+   "version": "Version 2025.3.1.0 (build 36400806) (public-release)",
+   "query_exit": 0
+  }
+ },
+ "exit_code": 0,
+ "runs": [
+  {
+   "name": "001-ncu-reduce-basic",
+   "tool": "ncu",
+   "op": "reduce",
+   "variant": "basic",
+   "shape": "4194304",
+   "status": "passed",
+   "detail": "",
+   "command": "/usr/local/cuda/bin/ncu --target-processes application-only --page details --export <lab>/private-traces-3k831jk8/reduce/001-ncu-reduce-basic/report --section SpeedOfLight --section ComputeWorkloadAnalysis --section InstructionStats --section MemoryWorkloadAnalysis --section MemoryWorkloadAnalysis_Tables --section Occupancy --section LaunchStats --section SchedulerStats --section WarpStateStats --section SourceCounters --metrics l1tex__data_bank_conflicts_pipe_lsu,l1tex__data_bank_conflicts_pipe_lsu_mem_shared,dram__bytes_read,dram__bytes_write,smsp__inst_executed,smsp__thread_inst_executed_per_inst_executed <lab>/source/build-gpu/bin/kf_bench --backend cuda --op reduce --suite smoke --variant basic --shape 4194304 --iterations 1 --warmup 0 --out <lab>/private-traces-3k831jk8/reduce/001-ncu-reduce-basic/kf_out"
+  },
+  {
+   "name": "002-ncu-reduce-warp",
+   "tool": "ncu",
+   "op": "reduce",
+   "variant": "warp",
+   "shape": "4194304",
+   "status": "passed",
+   "detail": "",
+   "command": "/usr/local/cuda/bin/ncu --target-processes application-only --page details --export <lab>/private-traces-3k831jk8/reduce/002-ncu-reduce-warp/report --section SpeedOfLight --section ComputeWorkloadAnalysis --section InstructionStats --section MemoryWorkloadAnalysis --section MemoryWorkloadAnalysis_Tables --section Occupancy --section LaunchStats --section SchedulerStats --section WarpStateStats --section SourceCounters --metrics l1tex__data_bank_conflicts_pipe_lsu,l1tex__data_bank_conflicts_pipe_lsu_mem_shared,dram__bytes_read,dram__bytes_write,smsp__inst_executed,smsp__thread_inst_executed_per_inst_executed <lab>/source/build-gpu/bin/kf_bench --backend cuda --op reduce --suite smoke --variant warp --shape 4194304 --iterations 1 --warmup 0 --out <lab>/private-traces-3k831jk8/reduce/002-ncu-reduce-warp/kf_out"
+  },
+  {
+   "name": "003-nsys-reduce-basic",
+   "tool": "nsys",
+   "op": "reduce",
+   "variant": "basic",
+   "shape": "4194304",
+   "status": "passed",
+   "detail": "",
+   "command": "/usr/local/bin/nsys profile --trace=cuda --output <lab>/private-traces-3k831jk8/reduce/003-nsys-reduce-basic/report <lab>/source/build-gpu/bin/kf_bench --backend cuda --op reduce --suite smoke --variant basic --shape 4194304 --iterations 10 --warmup 0 --out <lab>/private-traces-3k831jk8/reduce/003-nsys-reduce-basic/kf_out"
+  },
+  {
+   "name": "004-nsys-reduce-warp",
+   "tool": "nsys",
+   "op": "reduce",
+   "variant": "warp",
+   "shape": "4194304",
+   "status": "passed",
+   "detail": "",
+   "command": "/usr/local/bin/nsys profile --trace=cuda --output <lab>/private-traces-3k831jk8/reduce/004-nsys-reduce-warp/report <lab>/source/build-gpu/bin/kf_bench --backend cuda --op reduce --suite smoke --variant warp --shape 4194304 --iterations 10 --warmup 0 --out <lab>/private-traces-3k831jk8/reduce/004-nsys-reduce-warp/kf_out"
+  }
+ ]
+}

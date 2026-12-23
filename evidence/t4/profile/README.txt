@@ -1,0 +1,1 @@
+KernelForge profiling run. Start with profile_summary.csv and profile_summary.json. Tool completion does not establish that every metric was available. See the per-tool logs. Raw binary traces were kept on the local runtime. Never use instrumented timings as benchmarks.

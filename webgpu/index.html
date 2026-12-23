@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none';"
+    />
+    <title>KernelForge v1 — WebGPU Transpose &amp; WebGL2 Lab</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+    <div class="app-shell">
+      <header class="topbar">
+        <div class="brand">
+          <h1>
+            <span class="brand-mark" aria-hidden="true">WG</span>
+            KernelForge WebGPU &amp; WebGL2 Lab
+            <span class="badge badge-muted">Browser Only</span>
+          </h1>
+          <p>
+            Independent browser demo: tiled WGSL compute transpose with explicit bounds checks,
+            separate GLSL ES 3.00 heatmap renderer, and deterministic CPU fallback.
+            Never labeled as native CUDA.
+          </p>
+        </div>
+        <nav aria-label="KernelForge local tools">
+          <a class="nav-link" href="../dashboard/index.html">Open Benchmark Explorer</a>
+        </nav>
+      </header>
+
+      <main id="main-content">
+        <div class="banner">
+          <strong>Independent browser compute demo (not native CUDA benchmarks)</strong>
+          <p id="env-summary">Probing browser APIs...</p>
+        </div>
+
+        <section class="panel" aria-labelledby="controls-heading">
+          <div class="panel-header">
+            <h2 id="controls-heading">1. Matrix Configuration &amp; Execution</h2>
+            <span id="compute-backend-badge" class="badge badge-muted">IDLE</span>
+          </div>
+
+          <div class="controls-grid">
+            <div class="field">
+              <label for="preset-select">Shape preset</label>
+              <select id="preset-select">
+                <option value="custom">Custom dimensions</option>
+                <option value="31x37" selected>31 x 37 (irregular smoke)</option>
+                <option value="37x31">37 x 31 (tall irregular)</option>
+                <option value="64x48">64 x 48 (tile-aligned)</option>
+                <option value="1x17">1 x 17 (single row)</option>
+                <option value="17x1">17 x 1 (single column)</option>
+                <option value="127x93">127 x 93 (multi-tile irregular)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="rows-input">Rows (1–512)</label>
+              <input id="rows-input" type="number" min="1" max="512" value="31" />
+            </div>
+            <div class="field">
+              <label for="cols-input">Cols (1–512)</label>
+              <input id="cols-input" type="number" min="1" max="512" value="37" />
+            </div>
+            <div class="field">
+              <label for="seed-input">Deterministic seed</label>
+              <input id="seed-input" type="number" value="1234" />
+            </div>
+          </div>
+
+          <div class="btn-row">
+            <button id="run-btn" type="button" class="btn-primary">Run WebGPU Transpose + Render</button>
+            <button id="run-cpu-btn" type="button">Run CPU Reference Only</button>
+          </div>
+
+          <div class="diag-strip" aria-label="Fault-injection diagnostics for testing">
+            <span class="badge badge-warn">Test diagnostics</span>
+            <label><input id="sim-no-webgpu" type="checkbox" /> Simulate unavailable WebGPU</label>
+            <label><input id="sim-no-webgl2" type="checkbox" /> Simulate unavailable WebGL2</label>
+            <label><input id="sim-bad-wgsl" type="checkbox" /> Inject invalid WGSL shader</label>
+            <label><input id="sim-bad-glsl" type="checkbox" /> Inject invalid GLSL shader</label>
+          </div>
+        </section>
+
+        <section class="panel" aria-labelledby="compute-heading">
+          <div class="panel-header">
+            <h2 id="compute-heading">2. Compute Pipeline Verification &amp; Timing</h2>
+            <span class="badge badge-muted">Wall-clock != GPU timestamp</span>
+          </div>
+
+          <div id="compute-alert" class="banner hidden" role="alert"></div>
+          <div id="compute-metrics-grid" class="status-grid"></div>
+          <div id="compute-log" class="log-box" aria-live="polite"></div>
+
+          <div class="preview-grid">
+            <div>
+              <strong>Input matrix sample</strong>
+              <pre id="preview-input" class="code-block"></pre>
+            </div>
+            <div>
+              <strong>Transposed output sample</strong>
+              <pre id="preview-output" class="code-block"></pre>
+            </div>
+          </div>
+        </section>
+
+        <section class="panel" aria-labelledby="render-heading">
+          <div class="panel-header">
+            <h2 id="render-heading">3. Separate Matrix Heatmap Renderer</h2>
+            <span id="render-backend-badge" class="badge badge-muted">IDLE</span>
+          </div>
+
+          <div id="render-alert" class="banner hidden" role="alert"></div>
+
+          <div class="canvas-grid">
+            <div class="canvas-card">
+              <h3><span>Input Matrix (row-major)</span><span id="caption-input" class="badge badge-muted">31 x 37</span></h3>
+              <canvas id="canvas-input" width="480" height="360" aria-label="Input matrix heatmap"></canvas>
+            </div>
+            <div class="canvas-card">
+              <h3><span>Transposed Output (row-major)</span><span id="caption-output" class="badge badge-muted">37 x 31</span></h3>
+              <canvas id="canvas-output" width="480" height="360" aria-label="Transposed output matrix heatmap"></canvas>
+            </div>
+          </div>
+
+          <div id="render-log" class="log-box" aria-live="polite"></div>
+        </section>
+
+        <section class="panel" aria-labelledby="shaders-heading">
+          <div class="panel-header">
+            <h2 id="shaders-heading">4. Included Shader Sources (WGSL &amp; GLSL ES 3.00)</h2>
+          </div>
+
+          <details open>
+            <summary>WGSL Compute Shader — Tiled FP32 Matrix Transpose (16×16+1 padded, bounds-checked)</summary>
+            <pre id="wgsl-source" class="code-block"></pre>
+          </details>
+          <details>
+            <summary>GLSL ES 3.00 Vertex Shader — Matrix Viewport</summary>
+            <pre id="glsl-vert-source" class="code-block"></pre>
+          </details>
+          <details>
+            <summary>GLSL ES 3.00 Fragment Shader — Perceptual Heatmap + Grid</summary>
+            <pre id="glsl-frag-source" class="code-block"></pre>
+          </details>
+        </section>
+      </main>
+    </div>
+
+    <script type="module" src="./app.mjs"></script>
+  </body>
+</html>

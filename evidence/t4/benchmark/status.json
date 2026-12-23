@@ -1,0 +1,110 @@
+{
+ "status": "completed for: cuda",
+ "stages": {
+  "source": "passed",
+  "unpack": "passed",
+  "detect": "passed",
+  "build": "passed",
+  "verify": "passed",
+  "measure": "passed",
+  "report": "passed",
+  "package": "passed"
+ },
+ "steps": [
+  {
+   "name": "discover",
+   "command": "python3 <lab>/source/profiling/kf_profile.py discover",
+   "exit": 0,
+   "seconds": 0.7,
+   "log": "01-discover.txt"
+  },
+  {
+   "name": "cmake-version",
+   "command": "cmake --version",
+   "exit": 0,
+   "seconds": 0.3,
+   "log": "02-cmake-version.txt"
+  },
+  {
+   "name": "configure-cuda",
+   "command": "cmake -S <lab>/source -B <lab>/source/build-gpu -DCMAKE_BUILD_TYPE=Release -DKF_ENABLE_CUDA=ON -DCMAKE_CUDA_COMPILER=/usr/local/cuda/bin/nvcc -DCMAKE_CUDA_ARCHITECTURES=75",
+   "exit": 0,
+   "seconds": 6.7,
+   "log": "03-configure-cuda.txt"
+  },
+  {
+   "name": "build-cuda",
+   "command": "cmake --build <lab>/source/build-gpu --config Release --parallel 2",
+   "exit": 0,
+   "seconds": 6.4,
+   "log": "04-build-cuda.txt"
+  },
+  {
+   "name": "ctest-cuda",
+   "command": "ctest --test-dir <lab>/source/build-gpu -C Release --output-on-failure",
+   "exit": 0,
+   "seconds": 28.1,
+   "log": "05-ctest-cuda.txt"
+  },
+  {
+   "name": "smoke-cuda",
+   "command": "kf_bench --backend cuda --op all --suite smoke --iterations 30 --out <lab>/evidence/results/smoke-cuda",
+   "exit": 0,
+   "seconds": 0.3,
+   "log": "06-smoke-cuda.txt"
+  },
+  {
+   "name": "verify-smoke-cuda",
+   "command": "python3 <lab>/source/qa/verify_results.py <lab>/evidence/results/smoke-cuda",
+   "exit": 0,
+   "seconds": 0.1,
+   "log": "07-verify-smoke-cuda.txt"
+  },
+  {
+   "name": "check-cuda",
+   "command": "python3 <lab>/source/qa/check.py --exe <lab>/source/build-gpu/bin/kf_bench --backend cuda --jobs 1 --all-variants --json-report <lab>/evidence/check-cuda.json",
+   "exit": 0,
+   "seconds": 52.6,
+   "log": "08-check-cuda.txt"
+  },
+  {
+   "name": "full-cuda",
+   "command": "kf_bench --backend cuda --op all --suite full --iterations 30 --out <lab>/evidence/results/full-cuda",
+   "exit": 0,
+   "seconds": 9.4,
+   "log": "09-full-cuda.txt"
+  },
+  {
+   "name": "verify-full-cuda",
+   "command": "python3 <lab>/source/qa/verify_results.py <lab>/evidence/results/full-cuda",
+   "exit": 0,
+   "seconds": 0.2,
+   "log": "10-verify-full-cuda.txt"
+  },
+  {
+   "name": "full-cuda-reverse",
+   "command": "kf_bench --backend cuda --op all --suite full --iterations 30 --reverse --out <lab>/evidence/results/full-cuda-reverse",
+   "exit": 0,
+   "seconds": 9.2,
+   "log": "11-full-cuda-reverse.txt"
+  },
+  {
+   "name": "verify-full-cuda-reverse",
+   "command": "python3 <lab>/source/qa/verify_results.py <lab>/evidence/results/full-cuda-reverse",
+   "exit": 0,
+   "seconds": 0.1,
+   "log": "12-verify-full-cuda-reverse.txt"
+  },
+  {
+   "name": "report",
+   "command": "python3 <lab>/source/scripts/make_report.py --out <lab>/evidence/report --run <lab>/evidence/results/full-cuda --run <lab>/evidence/results/full-cuda-reverse --check-report <lab>/evidence/check-cuda.json",
+   "exit": 0,
+   "seconds": 11.7,
+   "log": "13-report.txt"
+  }
+ ],
+ "notes": [
+  "Profiling was not requested, so there is no profiler evidence."
+ ],
+ "source_sha256": "e673af7d480c25bf5c6faba1c6b6cfa05da5b74be88fd9e70e5d8325d4bb5be0"
+}

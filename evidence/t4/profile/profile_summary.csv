@@ -1,0 +1,67 @@
+tool,op,variant,shape,status,detail
+ncu,reduce,basic,4194304,passed,
+ncu,reduce,warp,4194304,passed,
+nsys,reduce,basic,4194304,passed,
+nsys,reduce,warp,4194304,passed,
+ncu,vector,unfused,4194304,passed,
+ncu,vector,fused,4194304,passed,
+nsys,vector,unfused,4194304,passed,
+nsys,vector,fused,4194304,passed,
+ncu,transpose,naive,2049x2047,passed,
+ncu,transpose,tiled,2049x2047,passed,
+ncu,transpose,padded,2049x2047,passed,
+nsys,transpose,naive,2049x2047,passed,
+nsys,transpose,tiled,2049x2047,passed,
+nsys,transpose,padded,2049x2047,passed,
+memcheck,matmul,naive,33x17x65,passed,zero findings
+memcheck,matmul,tiled,33x17x65,passed,zero findings
+memcheck,matmul,tiled32,33x17x65,passed,zero findings
+memcheck,transpose,naive,31x37,passed,zero findings
+memcheck,transpose,tiled,31x37,passed,zero findings
+memcheck,transpose,padded,31x37,passed,zero findings
+memcheck,transpose,tiled16,31x37,passed,zero findings
+memcheck,transpose,padded16,31x37,passed,zero findings
+memcheck,transpose,copy,31x37,passed,zero findings
+memcheck,reduce,basic,1003,passed,zero findings
+memcheck,reduce,warp,1003,passed,zero findings
+memcheck,vector,unfused,1003,passed,zero findings
+memcheck,vector,fused,1003,passed,zero findings
+racecheck,matmul,naive,33x17x65,passed,zero findings
+racecheck,matmul,tiled,33x17x65,passed,zero findings
+racecheck,matmul,tiled32,33x17x65,passed,zero findings
+racecheck,transpose,naive,31x37,passed,zero findings
+racecheck,transpose,tiled,31x37,passed,zero findings
+racecheck,transpose,padded,31x37,passed,zero findings
+racecheck,transpose,tiled16,31x37,passed,zero findings
+racecheck,transpose,padded16,31x37,passed,zero findings
+racecheck,transpose,copy,31x37,passed,zero findings
+racecheck,reduce,basic,1003,passed,zero findings
+racecheck,reduce,warp,1003,passed,zero findings
+racecheck,vector,unfused,1003,passed,zero findings
+racecheck,vector,fused,1003,passed,zero findings
+synccheck,matmul,naive,33x17x65,passed,zero findings
+synccheck,matmul,tiled,33x17x65,passed,zero findings
+synccheck,matmul,tiled32,33x17x65,passed,zero findings
+synccheck,transpose,naive,31x37,passed,zero findings
+synccheck,transpose,tiled,31x37,passed,zero findings
+synccheck,transpose,padded,31x37,passed,zero findings
+synccheck,transpose,tiled16,31x37,passed,zero findings
+synccheck,transpose,padded16,31x37,passed,zero findings
+synccheck,transpose,copy,31x37,passed,zero findings
+synccheck,reduce,basic,1003,passed,zero findings
+synccheck,reduce,warp,1003,passed,zero findings
+synccheck,vector,unfused,1003,passed,zero findings
+synccheck,vector,fused,1003,passed,zero findings
+initcheck,matmul,naive,33x17x65,passed,zero findings
+initcheck,matmul,tiled,33x17x65,passed,zero findings
+initcheck,matmul,tiled32,33x17x65,passed,zero findings
+initcheck,transpose,naive,31x37,passed,zero findings
+initcheck,transpose,tiled,31x37,passed,zero findings
+initcheck,transpose,padded,31x37,passed,zero findings
+initcheck,transpose,tiled16,31x37,passed,zero findings
+initcheck,transpose,padded16,31x37,passed,zero findings
+initcheck,transpose,copy,31x37,passed,zero findings
+initcheck,reduce,basic,1003,passed,zero findings
+initcheck,reduce,warp,1003,passed,zero findings
+initcheck,vector,unfused,1003,passed,zero findings
+initcheck,vector,fused,1003,passed,zero findings

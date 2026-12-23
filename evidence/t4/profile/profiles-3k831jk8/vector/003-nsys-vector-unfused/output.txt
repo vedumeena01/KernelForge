@@ -1,0 +1,16 @@
+1798017117504394013-1767691287 4 successful rows
+Collecting data...
+Generating '/tmp/nsys-report-73fd.qdstrm'
+
+[1/1] [0%                          ] report.nsys-rep
+[1/1] [0%                          ] report.nsys-rep
+[1/1] [7%                          ] report.nsys-rep
+[1/1] [==============61%           ] report.nsys-rep
+[1/1] [================69%         ] report.nsys-rep
+[1/1] [==================77%       ] report.nsys-rep
+[1/1] [==================78%       ] report.nsys-rep
+[1/1] [===================79%      ] report.nsys-rep
+[1/1] [========================100%] report.nsys-rep
+[1/1] [========================100%] report.nsys-rep
+Generated:
+	<lab>/private-traces-3k831jk8/vector/003-nsys-vector-unfused/report.nsys-rep

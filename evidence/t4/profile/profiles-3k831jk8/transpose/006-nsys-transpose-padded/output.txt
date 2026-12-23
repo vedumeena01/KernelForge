@@ -1,0 +1,17 @@
+1798017158198253982-3532803110 4 successful rows
+Collecting data...
+Generating '/tmp/nsys-report-8a82.qdstrm'
+
+[1/1] [0%                          ] report.nsys-rep
+[1/1] [0%                          ] report.nsys-rep
+[1/1] [===========50%              ] report.nsys-rep
+[1/1] [=============60%            ] report.nsys-rep
+[1/1] [================69%         ] report.nsys-rep
+[1/1] [=================73%        ] report.nsys-rep
+[1/1] [==================76%       ] report.nsys-rep
+[1/1] [==================78%       ] report.nsys-rep
+[1/1] [===================79%      ] report.nsys-rep
+[1/1] [========================100%] report.nsys-rep
+[1/1] [========================100%] report.nsys-rep
+Generated:
+	<lab>/private-traces-3k831jk8/transpose/006-nsys-transpose-padded/report.nsys-rep

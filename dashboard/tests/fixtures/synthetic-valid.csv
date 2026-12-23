@@ -1,0 +1,4 @@
+run_id,backend,device,op,shape,variant,dtype,scope,status,correct,iterations,warmup,median_ms,p95_ms,min_ms,max_ms,mean_ms,stddev_ms,gflops,gbps,reason
+test-only-csv-01,cpu,"TEST-ONLY, ""Quoted"" CPU",matmul,31x37x17,reference,fp32,compute,ok,true,30,5,10,10.5,9.8,10.7,10.1,0.2,,,"TEST ONLY reference"
+test-only-csv-01,cpu,"TEST-ONLY, ""Quoted"" CPU",transpose,31x37,reference,fp32,end_to_end,ok,true,20,0,2.5,2.6,2.4,2.7,2.51,0.05,,,""
+test-only-csv-01,cpu,"TEST-ONLY, ""Quoted"" CPU",reduce,1003,reference,fp32,compute,skipped,false,0,0,,,,,,,,,TEST ONLY skipped

@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none';"
+    />
+    <title>KernelForge v1 — Benchmark Explorer</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+    <div class="app-shell">
+      <header class="topbar">
+        <div class="brand">
+          <h1>
+            <span class="brand-mark" aria-hidden="true">KF</span>
+            KernelForge Benchmark Explorer
+            <span class="badge badge-muted">v1 Offline</span>
+          </h1>
+          <p>
+            Strict local viewer for <code>benchmarks.json</code> and contract <code>benchmarks.csv</code>.
+            Zero remote calls, zero preloaded fixtures, separate CPU and CUDA comparisons.
+          </p>
+        </div>
+        <nav class="topbar-nav" aria-label="KernelForge local tools">
+          <a class="nav-link" href="../webgpu/index.html">Open WebGPU &amp; WebGL2 Lab</a>
+        </nav>
+      </header>
+
+      <div id="fixture-mode-banner" class="banner banner-fixture hidden" role="status">
+        <div>
+          <strong>TEST ONLY — Explicit Fixture Test Mode Enabled (<code>?testmode=1</code>)</strong>
+          <p>
+            Synthetic documents with <code>fixture=true</code> are accepted in this tab for testing only.
+            Open this page without <code>?testmode=1</code> for normal production validation.
+          </p>
+        </div>
+      </div>
+
+      <main id="main-content">
+        <section id="status-banners" aria-live="polite"></section>
+        <section id="state-grid" class="state-grid" aria-label="Dataset summary"></section>
+
+        <section class="panel" aria-labelledby="import-heading">
+          <div class="panel-header">
+            <h2 id="import-heading">1. Import Local Measurements</h2>
+            <span class="panel-subtitle">Reads files locally in your browser. Nothing is uploaded.</span>
+          </div>
+
+          <div class="import-grid">
+            <div id="dropzone" class="dropzone" tabindex="0" aria-label="Drop a benchmarks JSON or CSV file">
+              <div class="dropzone-title">Drop <code>benchmarks.json</code> or <code>benchmarks.csv</code></div>
+              <div class="dropzone-hint">
+                Enforces schema v1, exact CSV column order, single <code>run_id</code>, safe numeric/boolean types, and rejects fixtures (<code>fixture=true</code> or a <code>test-only-</code> run ID) in normal mode.
+              </div>
+              <div class="file-row">
+                <label for="benchmark-file" class="mono">Measurement file:</label>
+                <input id="benchmark-file" type="file" accept=".json,.csv,application/json,text/csv" />
+              </div>
+            </div>
+
+            <div class="paste-box">
+              <label for="paste-input">Or paste JSON / contract CSV directly</label>
+              <textarea
+                id="paste-input"
+                placeholder="Paste KernelForge v1 benchmarks.json or benchmarks.csv text here..."
+                spellcheck="false"
+              ></textarea>
+              <div class="btn-row">
+                <label for="paste-format" class="panel-subtitle">Format:</label>
+                <select id="paste-format" class="select-auto">
+                  <option value="auto">Auto-detect</option>
+                  <option value="json">JSON</option>
+                  <option value="csv">CSV</option>
+                </select>
+                <button id="import-paste-btn" type="button" class="btn-primary">Validate &amp; Load</button>
+                <button id="clear-btn" type="button" class="btn-ghost">Clear</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="hardware-bar">
+            <div class="file-row">
+              <label for="hardware-file" class="panel-subtitle">Optional <code>hardware.json</code> metadata:</label>
+              <input id="hardware-file" type="file" accept=".json,application/json" />
+            </div>
+            <span class="panel-subtitle">Displayed for reproducibility; never mixed into benchmark calculations.</span>
+          </div>
+          <div id="hardware-meta-container"></div>
+        </section>
+
+        <section id="results-section" class="hidden" aria-label="Benchmark exploration">
+          <section class="panel" aria-labelledby="filters-heading">
+            <div class="panel-header">
+              <h2 id="filters-heading">2. Filter &amp; Compare</h2>
+              <button id="reset-filters-btn" type="button" class="btn-ghost">Reset filters</button>
+            </div>
+
+            <div class="filters-grid">
+              <div class="field">
+                <label for="filter-backend">Backend</label>
+                <select id="filter-backend"></select>
+              </div>
+              <div class="field">
+                <label for="filter-device">Device</label>
+                <select id="filter-device"></select>
+              </div>
+              <div class="field">
+                <label for="filter-op">Operation</label>
+                <select id="filter-op"></select>
+              </div>
+              <div class="field">
+                <label for="filter-shape">Shape</label>
+                <select id="filter-shape"></select>
+              </div>
+              <div class="field">
+                <label for="filter-scope">Scope</label>
+                <select id="filter-scope"></select>
+              </div>
+              <div class="field">
+                <label for="filter-variant">Variant</label>
+                <select id="filter-variant"></select>
+              </div>
+            </div>
+          </section>
+
+          <section class="panel" aria-labelledby="charts-heading">
+            <div class="panel-header">
+              <h2 id="charts-heading">3. Comparable Views</h2>
+              <span class="panel-subtitle">Each chart isolates one (run_id, backend, device, op, shape, dtype, scope) group.</span>
+            </div>
+
+            <div class="tabs" role="tablist" aria-label="Metric views">
+              <button class="tab-btn" type="button" role="tab" id="tab-runtime" data-view="runtime" aria-selected="true" aria-controls="charts-container">
+                Runtime (ms)
+              </button>
+              <button class="tab-btn" type="button" role="tab" id="tab-speedup" data-view="speedup" aria-selected="false" aria-controls="charts-container">
+                Speedup vs Baseline
+              </button>
+              <button class="tab-btn" type="button" role="tab" id="tab-gflops" data-view="gflops" aria-selected="false" aria-controls="charts-container">
+                GFLOP/s
+              </button>
+              <button class="tab-btn" type="button" role="tab" id="tab-gbps" data-view="gbps" aria-selected="false" aria-controls="charts-container">
+                Effective GB/s
+              </button>
+            </div>
+
+            <div id="charts-container" role="tabpanel" aria-live="polite"></div>
+          </section>
+
+          <section class="panel" aria-labelledby="raw-table-heading">
+            <div class="panel-header">
+              <h2 id="raw-table-heading">4. Eligible Raw Measurements</h2>
+              <span id="raw-count" class="panel-subtitle">0 shown</span>
+            </div>
+
+            <div class="table-wrap" tabindex="0" aria-label="Scrollable raw measurements table">
+              <table>
+                <thead>
+                  <tr>
+                    <th class="num">Row</th>
+                    <th>Backend</th>
+                    <th>Device</th>
+                    <th>Op</th>
+                    <th>Shape</th>
+                    <th>Variant</th>
+                    <th>Scope</th>
+                    <th class="num">Median ms</th>
+                    <th class="num">p95 ms</th>
+                    <th class="num">Iter / Warm</th>
+                    <th class="num">Speedup</th>
+                    <th class="num">GFLOP/s</th>
+                    <th class="num">GB/s</th>
+                    <th>Notes</th>
+                  </tr>
+                </thead>
+                <tbody id="raw-table-body"></tbody>
+              </table>
+            </div>
+          </section>
+
+          <section id="excluded-section" class="panel hidden" aria-labelledby="excluded-heading">
+            <div class="panel-header">
+              <h2 id="excluded-heading">5. Excluded Rows &amp; Validation Reasons</h2>
+              <span class="panel-subtitle">Rows that failed eligibility or contract checks are never silently dropped.</span>
+            </div>
+            <div id="excluded-summary" class="reason-chips"></div>
+            <div class="table-wrap" tabindex="0" aria-label="Excluded rows table">
+              <table>
+                <thead>
+                  <tr>
+                    <th class="num">Row</th>
+                    <th>run_id</th>
+                    <th>Backend</th>
+                    <th>Op</th>
+                    <th>Variant</th>
+                    <th>Status</th>
+                    <th>Reasons</th>
+                  </tr>
+                </thead>
+                <tbody id="excluded-table-body"></tbody>
+              </table>
+            </div>
+          </section>
+        </section>
+
+        <section class="panel" aria-label="Methodology and assumptions">
+          <details class="methodology">
+            <summary>Methodology, Units, Baselines &amp; Contract Assumptions</summary>
+            <div class="method-grid">
+              <div class="method-card">
+                <h3>Eligibility &amp; Uniqueness</h3>
+                <ul>
+                  <li>Requires <code>schema_version === 1</code>, nonempty <code>run_id</code>, and <code>rows[]</code>.</li>
+                  <li>Only <code>status === "ok"</code>, strict boolean <code>correct === true</code>, positive finite <code>median_ms</code>, positive integer <code>iterations</code>, nonnegative integer <code>warmup</code>, and <code>dtype === "fp32"</code> enter charts.</li>
+                  <li>Duplicate <code>(run_id, backend, device, op, shape, variant, dtype, scope)</code> tuples among eligible rows are rejected.</li>
+                  <li>Synthetic <code>fixture=true</code> files are refused in normal mode.</li>
+                </ul>
+              </div>
+              <div class="method-card">
+                <h3>Baseline Matching &amp; Speedup</h3>
+                <ul>
+                  <li>Formula: <code>baseline.median_ms / candidate.median_ms</code> (unrounded IEEE-754 double).</li>
+                  <li>Baselines: CPU uses <code>reference</code>; CUDA uses <code>naive</code> (<code>matmul</code>, <code>transpose</code>), <code>basic</code> (<code>reduce</code>), <code>unfused</code> (<code>vector</code>).</li>
+                  <li>Must match exact <code>run_id</code>, <code>backend</code>, <code>device</code>, <code>op</code>, <code>shape</code>, <code>dtype</code>, and <code>scope</code>.</li>
+                  <li>Slowdowns below <code>1.0x</code> stay visible with hatched coral styling and a <code>SLOWER</code> label.</li>
+                  <li><code>h2d</code>, <code>d2h</code>, baseline rows, and copy reference variants never show a speedup.</li>
+                </ul>
+              </div>
+              <div class="method-card">
+                <h3>Throughput &amp; Bandwidth (*)</h3>
+                <ul>
+                  <li>Values marked <code>*</code> are derived when the file leaves <code>gflops</code>/<code>gbps</code> as <code>null</code>.</li>
+                  <li><code>matmul MxNxK</code>: <code>2*M*N*K / (median_ms*1e6)</code> GFLOP/s; min cold traffic <code>(M*K+K*N+M*N)*4</code> B.</li>
+                  <li><code>transpose MxN</code>: <code>2*M*N*4 / (median_ms*1e6)</code> GB/s (1 read + 1 write).</li>
+                  <li><code>reduce N</code>: min traffic <code>(N+1)*4</code> B; <code>(N-1)</code> FP32 additions.</li>
+                  <li><code>vector N (2*x+y)</code>: min traffic <code>3*N*4</code> B; <code>2*N</code> FLOPs.</li>
+                  <li>Transfer scopes (<code>h2d</code>/<code>d2h</code>) show directional bytes only, never compute GFLOP/s.</li>
+                </ul>
+              </div>
+              <div class="method-card">
+                <h3>Browser vs Native Separation</h3>
+                <ul>
+                  <li>CPU scopes: <code>compute</code>, <code>end_to_end</code>.</li>
+                  <li>CUDA scopes: <code>kernel</code>, <code>end_to_end</code>, <code>h2d</code>, <code>d2h</code>.</li>
+                  <li>This dashboard only inspects native measurement files. It never labels browser WebGPU/WebGL2 timings or CPU fallbacks as CUDA results.</li>
+                </ul>
+              </div>
+            </div>
+          </details>
+        </section>
+      </main>
+    </div>
+
+    <script type="module" src="./app.mjs"></script>
+  </body>
+</html>

@@ -1,0 +1,99 @@
+{
+ "profiled": true,
+ "note": "Not benchmark data. Timings under a profiler are distorted.",
+ "tools": {
+  "nvcc": {
+   "available": true,
+   "path": "/usr/local/cuda/bin/nvcc",
+   "version": "Cuda compilation tools, release 13.0, V13.0.88",
+   "query_exit": 0
+  },
+  "nvidia-smi": {
+   "available": true,
+   "path": "/opt/bin/nvidia-smi",
+   "version": "Tesla T4, 580.82.07, 15360 MiB",
+   "query_exit": 0
+  },
+  "ncu": {
+   "available": true,
+   "path": "/usr/local/cuda/bin/ncu",
+   "version": "Version 2025.3.1.0 (build 36398880) (public-release)",
+   "query_exit": 0
+  },
+  "nsys": {
+   "available": true,
+   "path": "/usr/local/bin/nsys",
+   "version": "NVIDIA Nsight Systems version 2025.3.1.0",
+   "query_exit": 0
+  },
+  "compute-sanitizer": {
+   "available": true,
+   "path": "/usr/local/cuda/bin/compute-sanitizer",
+   "version": "Version 2025.3.1.0 (build 36400806) (public-release)",
+   "query_exit": 0
+  }
+ },
+ "exit_code": 0,
+ "runs": [
+  {
+   "name": "001-ncu-transpose-naive",
+   "tool": "ncu",
+   "op": "transpose",
+   "variant": "naive",
+   "shape": "2049x2047",
+   "status": "passed",
+   "detail": "",
+   "command": "/usr/local/cuda/bin/ncu --target-processes application-only --page details --export <lab>/private-traces-3k831jk8/transpose/001-ncu-transpose-naive/report --section SpeedOfLight --section ComputeWorkloadAnalysis --section InstructionStats --section MemoryWorkloadAnalysis --section MemoryWorkloadAnalysis_Tables --section Occupancy --section LaunchStats --section SchedulerStats --section WarpStateStats --section SourceCounters --metrics l1tex__data_bank_conflicts_pipe_lsu,l1tex__data_bank_conflicts_pipe_lsu_mem_shared,dram__bytes_read,dram__bytes_write,smsp__inst_executed,smsp__thread_inst_executed_per_inst_executed <lab>/source/build-gpu/bin/kf_bench --backend cuda --op transpose --suite smoke --variant naive --shape 2049x2047 --iterations 1 --warmup 0 --out <lab>/private-traces-3k831jk8/transpose/001-ncu-transpose-naive/kf_out"
+  },
+  {
+   "name": "002-ncu-transpose-tiled",
+   "tool": "ncu",
+   "op": "transpose",
+   "variant": "tiled",
+   "shape": "2049x2047",
+   "status": "passed",
+   "detail": "",
+   "command": "/usr/local/cuda/bin/ncu --target-processes application-only --page details --export <lab>/private-traces-3k831jk8/transpose/002-ncu-transpose-tiled/report --section SpeedOfLight --section ComputeWorkloadAnalysis --section InstructionStats --section MemoryWorkloadAnalysis --section MemoryWorkloadAnalysis_Tables --section Occupancy --section LaunchStats --section SchedulerStats --section WarpStateStats --section SourceCounters --metrics l1tex__data_bank_conflicts_pipe_lsu,l1tex__data_bank_conflicts_pipe_lsu_mem_shared,dram__bytes_read,dram__bytes_write,smsp__inst_executed,smsp__thread_inst_executed_per_inst_executed <lab>/source/build-gpu/bin/kf_bench --backend cuda --op transpose --suite smoke --variant tiled --shape 2049x2047 --iterations 1 --warmup 0 --out <lab>/private-traces-3k831jk8/transpose/002-ncu-transpose-tiled/kf_out"
+  },
+  {
+   "name": "003-ncu-transpose-padded",
+   "tool": "ncu",
+   "op": "transpose",
+   "variant": "padded",
+   "shape": "2049x2047",
+   "status": "passed",
+   "detail": "",
+   "command": "/usr/local/cuda/bin/ncu --target-processes application-only --page details --export <lab>/private-traces-3k831jk8/transpose/003-ncu-transpose-padded/report --section SpeedOfLight --section ComputeWorkloadAnalysis --section InstructionStats --section MemoryWorkloadAnalysis --section MemoryWorkloadAnalysis_Tables --section Occupancy --section LaunchStats --section SchedulerStats --section WarpStateStats --section SourceCounters --metrics l1tex__data_bank_conflicts_pipe_lsu,l1tex__data_bank_conflicts_pipe_lsu_mem_shared,dram__bytes_read,dram__bytes_write,smsp__inst_executed,smsp__thread_inst_executed_per_inst_executed <lab>/source/build-gpu/bin/kf_bench --backend cuda --op transpose --suite smoke --variant padded --shape 2049x2047 --iterations 1 --warmup 0 --out <lab>/private-traces-3k831jk8/transpose/003-ncu-transpose-padded/kf_out"
+  },
+  {
+   "name": "004-nsys-transpose-naive",
+   "tool": "nsys",
+   "op": "transpose",
+   "variant": "naive",
+   "shape": "2049x2047",
+   "status": "passed",
+   "detail": "",
+   "command": "/usr/local/bin/nsys profile --trace=cuda --output <lab>/private-traces-3k831jk8/transpose/004-nsys-transpose-naive/report <lab>/source/build-gpu/bin/kf_bench --backend cuda --op transpose --suite smoke --variant naive --shape 2049x2047 --iterations 10 --warmup 0 --out <lab>/private-traces-3k831jk8/transpose/004-nsys-transpose-naive/kf_out"
+  },
+  {
+   "name": "005-nsys-transpose-tiled",
+   "tool": "nsys",
+   "op": "transpose",
+   "variant": "tiled",
+   "shape": "2049x2047",
+   "status": "passed",
+   "detail": "",
+   "command": "/usr/local/bin/nsys profile --trace=cuda --output <lab>/private-traces-3k831jk8/transpose/005-nsys-transpose-tiled/report <lab>/source/build-gpu/bin/kf_bench --backend cuda --op transpose --suite smoke --variant tiled --shape 2049x2047 --iterations 10 --warmup 0 --out <lab>/private-traces-3k831jk8/transpose/005-nsys-transpose-tiled/kf_out"
+  },
+  {
+   "name": "006-nsys-transpose-padded",
+   "tool": "nsys",
+   "op": "transpose",
+   "variant": "padded",
+   "shape": "2049x2047",
+   "status": "passed",
+   "detail": "",
+   "command": "/usr/local/bin/nsys profile --trace=cuda --output <lab>/private-traces-3k831jk8/transpose/006-nsys-transpose-padded/report <lab>/source/build-gpu/bin/kf_bench --backend cuda --op transpose --suite smoke --variant padded --shape 2049x2047 --iterations 10 --warmup 0 --out <lab>/private-traces-3k831jk8/transpose/006-nsys-transpose-padded/kf_out"
+  }
+ ]
+}

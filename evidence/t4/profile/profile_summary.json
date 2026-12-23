@@ -1,0 +1,576 @@
+{
+ "instrumented": true,
+ "device": "Tesla T4",
+ "tool_status": {
+  "passed": 66
+ },
+ "planned": 66,
+ "verdict": "All planned tools completed. Review the exported metrics.",
+ "ncu_exports": [
+  {
+   "run": "001-ncu-reduce-basic",
+   "file": "report.ncu-rep",
+   "status": "exported"
+  },
+  {
+   "run": "002-ncu-reduce-warp",
+   "file": "report.ncu-rep",
+   "status": "exported"
+  },
+  {
+   "run": "001-ncu-vector-unfused",
+   "file": "report.ncu-rep",
+   "status": "exported"
+  },
+  {
+   "run": "002-ncu-vector-fused",
+   "file": "report.ncu-rep",
+   "status": "exported"
+  },
+  {
+   "run": "001-ncu-transpose-naive",
+   "file": "report.ncu-rep",
+   "status": "exported"
+  },
+  {
+   "run": "002-ncu-transpose-tiled",
+   "file": "report.ncu-rep",
+   "status": "exported"
+  },
+  {
+   "run": "003-ncu-transpose-padded",
+   "file": "report.ncu-rep",
+   "status": "exported"
+  }
+ ],
+ "runs": [
+  {
+   "tool": "ncu",
+   "op": "reduce",
+   "variant": "basic",
+   "shape": "4194304",
+   "status": "passed",
+   "detail": ""
+  },
+  {
+   "tool": "ncu",
+   "op": "reduce",
+   "variant": "warp",
+   "shape": "4194304",
+   "status": "passed",
+   "detail": ""
+  },
+  {
+   "tool": "nsys",
+   "op": "reduce",
+   "variant": "basic",
+   "shape": "4194304",
+   "status": "passed",
+   "detail": ""
+  },
+  {
+   "tool": "nsys",
+   "op": "reduce",
+   "variant": "warp",
+   "shape": "4194304",
+   "status": "passed",
+   "detail": ""
+  },
+  {
+   "tool": "ncu",
+   "op": "vector",
+   "variant": "unfused",
+   "shape": "4194304",
+   "status": "passed",
+   "detail": ""
+  },
+  {
+   "tool": "ncu",
+   "op": "vector",
+   "variant": "fused",
+   "shape": "4194304",
+   "status": "passed",
+   "detail": ""
+  },
+  {
+   "tool": "nsys",
+   "op": "vector",
+   "variant": "unfused",
+   "shape": "4194304",
+   "status": "passed",
+   "detail": ""
+  },
+  {
+   "tool": "nsys",
+   "op": "vector",
+   "variant": "fused",
+   "shape": "4194304",
+   "status": "passed",
+   "detail": ""
+  },
+  {
+   "tool": "ncu",
+   "op": "transpose",
+   "variant": "naive",
+   "shape": "2049x2047",
+   "status": "passed",
+   "detail": ""
+  },
+  {
+   "tool": "ncu",
+   "op": "transpose",
+   "variant": "tiled",
+   "shape": "2049x2047",
+   "status": "passed",
+   "detail": ""
+  },
+  {
+   "tool": "ncu",
+   "op": "transpose",
+   "variant": "padded",
+   "shape": "2049x2047",
+   "status": "passed",
+   "detail": ""
+  },
+  {
+   "tool": "nsys",
+   "op": "transpose",
+   "variant": "naive",
+   "shape": "2049x2047",
+   "status": "passed",
+   "detail": ""
+  },
+  {
+   "tool": "nsys",
+   "op": "transpose",
+   "variant": "tiled",
+   "shape": "2049x2047",
+   "status": "passed",
+   "detail": ""
+  },
+  {
+   "tool": "nsys",
+   "op": "transpose",
+   "variant": "padded",
+   "shape": "2049x2047",
+   "status": "passed",
+   "detail": ""
+  },
+  {
+   "tool": "memcheck",
+   "op": "matmul",
+   "variant": "naive",
+   "shape": "33x17x65",
+   "status": "passed",
+   "detail": "zero findings"
+  },
+  {
+   "tool": "memcheck",
+   "op": "matmul",
+   "variant": "tiled",
+   "shape": "33x17x65",
+   "status": "passed",
+   "detail": "zero findings"
+  },
+  {
+   "tool": "memcheck",
+   "op": "matmul",
+   "variant": "tiled32",
+   "shape": "33x17x65",
+   "status": "passed",
+   "detail": "zero findings"
+  },
+  {
+   "tool": "memcheck",
+   "op": "transpose",
+   "variant": "naive",
+   "shape": "31x37",
+   "status": "passed",
+   "detail": "zero findings"
+  },
+  {
+   "tool": "memcheck",
+   "op": "transpose",
+   "variant": "tiled",
+   "shape": "31x37",
+   "status": "passed",
+   "detail": "zero findings"
+  },
+  {
+   "tool": "memcheck",
+   "op": "transpose",
+   "variant": "padded",
+   "shape": "31x37",
+   "status": "passed",
+   "detail": "zero findings"
+  },
+  {
+   "tool": "memcheck",
+   "op": "transpose",
+   "variant": "tiled16",
+   "shape": "31x37",
+   "status": "passed",
+   "detail": "zero findings"
+  },
+  {
+   "tool": "memcheck",
+   "op": "transpose",
+   "variant": "padded16",
+   "shape": "31x37",
+   "status": "passed",
+   "detail": "zero findings"
+  },
+  {
+   "tool": "memcheck",
+   "op": "transpose",
+   "variant": "copy",
+   "shape": "31x37",
+   "status": "passed",
+   "detail": "zero findings"
+  },
+  {
+   "tool": "memcheck",
+   "op": "reduce",
+   "variant": "basic",
+   "shape": "1003",
+   "status": "passed",
+   "detail": "zero findings"
+  },
+  {
+   "tool": "memcheck",
+   "op": "reduce",
+   "variant": "warp",
+   "shape": "1003",
+   "status": "passed",
+   "detail": "zero findings"
+  },
+  {
+   "tool": "memcheck",
+   "op": "vector",
+   "variant": "unfused",
+   "shape": "1003",
+   "status": "passed",
+   "detail": "zero findings"
+  },
+  {
+   "tool": "memcheck",
+   "op": "vector",
+   "variant": "fused",
+   "shape": "1003",
+   "status": "passed",
+   "detail": "zero findings"
+  },
+  {
+   "tool": "racecheck",
+   "op": "matmul",
+   "variant": "naive",
+   "shape": "33x17x65",
+   "status": "passed",
+   "detail": "zero findings"
+  },
+  {
+   "tool": "racecheck",
+   "op": "matmul",
+   "variant": "tiled",
+   "shape": "33x17x65",
+   "status": "passed",
+   "detail": "zero findings"
+  },
+  {
+   "tool": "racecheck",
+   "op": "matmul",
+   "variant": "tiled32",
+   "shape": "33x17x65",
+   "status": "passed",
+   "detail": "zero findings"
+  },
+  {
+   "tool": "racecheck",
+   "op": "transpose",
+   "variant": "naive",
+   "shape": "31x37",
+   "status": "passed",
+   "detail": "zero findings"
+  },
+  {
+   "tool": "racecheck",
+   "op": "transpose",
+   "variant": "tiled",
+   "shape": "31x37",
+   "status": "passed",
+   "detail": "zero findings"
+  },
+  {
+   "tool": "racecheck",
+   "op": "transpose",
+   "variant": "padded",
+   "shape": "31x37",
+   "status": "passed",
+   "detail": "zero findings"
+  },
+  {
+   "tool": "racecheck",
+   "op": "transpose",
+   "variant": "tiled16",
+   "shape": "31x37",
+   "status": "passed",
+   "detail": "zero findings"
+  },
+  {
+   "tool": "racecheck",
+   "op": "transpose",
+   "variant": "padded16",
+   "shape": "31x37",
+   "status": "passed",
+   "detail": "zero findings"
+  },
+  {
+   "tool": "racecheck",
+   "op": "transpose",
+   "variant": "copy",
+   "shape": "31x37",
+   "status": "passed",
+   "detail": "zero findings"
+  },
+  {
+   "tool": "racecheck",
+   "op": "reduce",
+   "variant": "basic",
+   "shape": "1003",
+   "status": "passed",
+   "detail": "zero findings"
+  },
+  {
+   "tool": "racecheck",
+   "op": "reduce",
+   "variant": "warp",
+   "shape": "1003",
+   "status": "passed",
+   "detail": "zero findings"
+  },
+  {
+   "tool": "racecheck",
+   "op": "vector",
+   "variant": "unfused",
+   "shape": "1003",
+   "status": "passed",
+   "detail": "zero findings"
+  },
+  {
+   "tool": "racecheck",
+   "op": "vector",
+   "variant": "fused",
+   "shape": "1003",
+   "status": "passed",
+   "detail": "zero findings"
+  },
+  {
+   "tool": "synccheck",
+   "op": "matmul",
+   "variant": "naive",
+   "shape": "33x17x65",
+   "status": "passed",
+   "detail": "zero findings"
+  },
+  {
+   "tool": "synccheck",
+   "op": "matmul",
+   "variant": "tiled",
+   "shape": "33x17x65",
+   "status": "passed",
+   "detail": "zero findings"
+  },
+  {
+   "tool": "synccheck",
+   "op": "matmul",
+   "variant": "tiled32",
+   "shape": "33x17x65",
+   "status": "passed",
+   "detail": "zero findings"
+  },
+  {
+   "tool": "synccheck",
+   "op": "transpose",
+   "variant": "naive",
+   "shape": "31x37",
+   "status": "passed",
+   "detail": "zero findings"
+  },
+  {
+   "tool": "synccheck",
+   "op": "transpose",
+   "variant": "tiled",
+   "shape": "31x37",
+   "status": "passed",
+   "detail": "zero findings"
+  },
+  {
+   "tool": "synccheck",
+   "op": "transpose",
+   "variant": "padded",
+   "shape": "31x37",
+   "status": "passed",
+   "detail": "zero findings"
+  },
+  {
+   "tool": "synccheck",
+   "op": "transpose",
+   "variant": "tiled16",
+   "shape": "31x37",
+   "status": "passed",
+   "detail": "zero findings"
+  },
+  {
+   "tool": "synccheck",
+   "op": "transpose",
+   "variant": "padded16",
+   "shape": "31x37",
+   "status": "passed",
+   "detail": "zero findings"
+  },
+  {
+   "tool": "synccheck",
+   "op": "transpose",
+   "variant": "copy",
+   "shape": "31x37",
+   "status": "passed",
+   "detail": "zero findings"
+  },
+  {
+   "tool": "synccheck",
+   "op": "reduce",
+   "variant": "basic",
+   "shape": "1003",
+   "status": "passed",
+   "detail": "zero findings"
+  },
+  {
+   "tool": "synccheck",
+   "op": "reduce",
+   "variant": "warp",
+   "shape": "1003",
+   "status": "passed",
+   "detail": "zero findings"
+  },
+  {
+   "tool": "synccheck",
+   "op": "vector",
+   "variant": "unfused",
+   "shape": "1003",
+   "status": "passed",
+   "detail": "zero findings"
+  },
+  {
+   "tool": "synccheck",
+   "op": "vector",
+   "variant": "fused",
+   "shape": "1003",
+   "status": "passed",
+   "detail": "zero findings"
+  },
+  {
+   "tool": "initcheck",
+   "op": "matmul",
+   "variant": "naive",
+   "shape": "33x17x65",
+   "status": "passed",
+   "detail": "zero findings"
+  },
+  {
+   "tool": "initcheck",
+   "op": "matmul",
+   "variant": "tiled",
+   "shape": "33x17x65",
+   "status": "passed",
+   "detail": "zero findings"
+  },
+  {
+   "tool": "initcheck",
+   "op": "matmul",
+   "variant": "tiled32",
+   "shape": "33x17x65",
+   "status": "passed",
+   "detail": "zero findings"
+  },
+  {
+   "tool": "initcheck",
+   "op": "transpose",
+   "variant": "naive",
+   "shape": "31x37",
+   "status": "passed",
+   "detail": "zero findings"
+  },
+  {
+   "tool": "initcheck",
+   "op": "transpose",
+   "variant": "tiled",
+   "shape": "31x37",
+   "status": "passed",
+   "detail": "zero findings"
+  },
+  {
+   "tool": "initcheck",
+   "op": "transpose",
+   "variant": "padded",
+   "shape": "31x37",
+   "status": "passed",
+   "detail": "zero findings"
+  },
+  {
+   "tool": "initcheck",
+   "op": "transpose",
+   "variant": "tiled16",
+   "shape": "31x37",
+   "status": "passed",
+   "detail": "zero findings"
+  },
+  {
+   "tool": "initcheck",
+   "op": "transpose",
+   "variant": "padded16",
+   "shape": "31x37",
+   "status": "passed",
+   "detail": "zero findings"
+  },
+  {
+   "tool": "initcheck",
+   "op": "transpose",
+   "variant": "copy",
+   "shape": "31x37",
+   "status": "passed",
+   "detail": "zero findings"
+  },
+  {
+   "tool": "initcheck",
+   "op": "reduce",
+   "variant": "basic",
+   "shape": "1003",
+   "status": "passed",
+   "detail": "zero findings"
+  },
+  {
+   "tool": "initcheck",
+   "op": "reduce",
+   "variant": "warp",
+   "shape": "1003",
+   "status": "passed",
+   "detail": "zero findings"
+  },
+  {
+   "tool": "initcheck",
+   "op": "vector",
+   "variant": "unfused",
+   "shape": "1003",
+   "status": "passed",
+   "detail": "zero findings"
+  },
+  {
+   "tool": "initcheck",
+   "op": "vector",
+   "variant": "fused",
+   "shape": "1003",
+   "status": "passed",
+   "detail": "zero findings"
+  }
+ ]
+}
