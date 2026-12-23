@@ -1,5 +1,7 @@
 # KernelForge
 
+[![native CI](https://github.com/vedumeena01/KernelForge/actions/workflows/native.yml/badge.svg)](https://github.com/vedumeena01/KernelForge/actions/workflows/native.yml)
+
 CUDA C++ benchmark lab by Vedprakash Meena. Compare FP32 reduction, matrix transpose, vector fusion and matrix multiplication on a Tesla T4. Each operation has a CPU reference, baseline and independent numerical checks. A separate browser lab includes a WebGPU transpose and a WebGL2 heatmap.
 
 **[One-page case study](docs/KernelForge_T4_Profile.pdf)** · [Measurements and profiler evidence](docs/T4_RESULTS.md) · [CUDA source](src/gpu.cu) · [All benchmark rows](evidence/t4/benchmark/report/report.md)
@@ -127,4 +129,4 @@ The browser demo and CPU emulator have separate evidence. Neither measures nativ
 
 ## Project context
 
-This is a personal learning project developed with AI assistance for implementation, review and documentation. Performance claims refer to the archived Tesla T4 runs. See [integration notes](docs/INTEGRATION.md) for the development history.
+This is a personal learning project developed with AI assistance for implementation, review and documentation. Performance claims refer to the archived Tesla T4 runs. See [integration notes](docs/INTEGRATION.md) for the development history. Released under the [MIT License](LICENSE).
