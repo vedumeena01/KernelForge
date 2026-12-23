@@ -1,0 +1,50 @@
+name: pages
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'portfolio/**'
+      - 'dashboard/**'
+      - 'webgpu/**'
+      - 'docs/assets/**'
+      - 'docs/KernelForge_T4_Profile.pdf'
+      - '.github/workflows/pages.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Assemble static portfolio site
+        run: |
+          mkdir -p _site/dashboard _site/webgpu _site/docs/assets _site/evidence/t4/benchmark/results/full-cuda
+          cp portfolio/index.html portfolio/styles.css _site/
+          cp dashboard/index.html dashboard/app.mjs dashboard/charts.mjs dashboard/importer.mjs dashboard/metrics.mjs dashboard/styles.css _site/dashboard/
+          cp webgpu/index.html webgpu/app.mjs webgpu/cpu-ref.mjs webgpu/styles.css _site/webgpu/
+          cp docs/assets/dashboard-t4-speedup.png docs/assets/webgpu-webgl2-lab.png _site/docs/assets/
+          cp docs/KernelForge_T4_Profile.pdf _site/docs/
+          cp evidence/t4/benchmark/results/full-cuda/benchmarks.json evidence/t4/benchmark/results/full-cuda/hardware.json _site/evidence/t4/benchmark/results/full-cuda/
+      - uses: actions/configure-pages@v6
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: _site
+
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    needs: build
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5

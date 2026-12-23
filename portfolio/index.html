@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none';"
+    />
+    <meta
+      name="description"
+      content="KernelForge — Vedprakash Meena's AI-assisted CUDA C++ FP32 benchmark & profiling portfolio tested on an NVIDIA Tesla T4 (CUDA 13.0), with live WebGPU/WebGL2 browser demos."
+    />
+    <title>KernelForge — GPU Engineering Portfolio · Vedprakash Meena</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <nav class="site-nav" aria-label="Portfolio navigation">
+      <div class="wrap nav-inner">
+        <a class="brand" href="#top">
+          <span class="brand-mark" aria-hidden="true">KF</span>
+          <span>Vedprakash Meena · KernelForge</span>
+        </a>
+        <div class="nav-links">
+          <a href="#results">T4 Results</a>
+          <a href="#demos">Live Demos</a>
+          <a href="#verification">Verification</a>
+          <a href="#methodology">Limitations</a>
+          <a href="https://github.com/vedumeena01/KernelForge">GitHub</a>
+        </div>
+      </div>
+    </nav>
+
+    <main id="top" class="wrap">
+      <header class="hero">
+        <div class="eyebrow">AI-Assisted CUDA C++ Portfolio · Tesla T4 · CUDA 13.0</div>
+        <h1>KernelForge GPU Benchmark &amp; Profiling Lab</h1>
+        <p class="hero-lead">
+          Native CUDA C++ FP32 kernel benchmark and profiling portfolio tested on one NVIDIA Tesla T4
+          (compute capability 7.5, NVCC 13.0.88). Separates timed kernel benchmarks from Nsight Compute
+          and Nsight Systems traces, reports slower variants honestly, and includes a separate WebGPU/WebGL2
+          browser lab.
+        </p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="./dashboard/">Open Benchmark Explorer</a>
+          <a class="btn" href="./webgpu/">Open WebGPU &amp; WebGL2 Lab</a>
+          <a class="btn" href="./docs/KernelForge_T4_Profile.pdf">Case Study PDF</a>
+          <a class="btn" href="https://github.com/vedumeena01/KernelForge">View Source on GitHub</a>
+        </div>
+
+        <div class="kpi-grid" aria-label="Headline Tesla T4 measurements">
+          <div class="kpi-card">
+            <div class="kpi-value">−43%</div>
+            <div class="kpi-label">Reduction Kernel Time</div>
+            <div class="kpi-sub">4,194,304 FP32 · warp shuffle vs tree (both orders)</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-value">1.92×</div>
+            <div class="kpi-label">Transpose Kernel Speedup</div>
+            <div class="kpi-sub">2,049 × 2,047 · 32×32 padded vs unpadded tile</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-value cyan">4.06M → 0</div>
+            <div class="kpi-label">Shared-Memory Bank Conflicts</div>
+            <div class="kpi-sub">4,061,248 → 0 (+1 column stride padding)</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-value cyan">245 / 52</div>
+            <div class="kpi-label">CUDA &amp; Sanitizer Checks</div>
+            <div class="kpi-sub">13 FP32 variants · 4 Compute Sanitizer tools, 0 findings</div>
+          </div>
+        </div>
+      </header>
+
+      <section id="results" class="block" aria-labelledby="results-heading">
+        <div class="section-head">
+          <h2 id="results-heading">Measured Tesla T4 Results vs. Profiling Evidence</h2>
+          <p>
+            Benchmarks used 5 warm-ups and 30 timed iterations per case in both forward and reverse case orders.
+            Nsight Compute and Nsight Systems each profiled 7 separate cases; instrumented timings are excluded
+            from benchmark speedups.
+          </p>
+        </div>
+
+        <div class="table-wrap" tabindex="0" aria-label="Tesla T4 experiment results table">
+          <table>
+            <thead>
+              <tr>
+                <th>Experiment</th>
+                <th>Timing Scope</th>
+                <th class="num">Forward</th>
+                <th class="num">Reverse</th>
+                <th>Key Profiler Evidence &amp; Takeaway</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Warp-shuffle vs tree reduce</strong><br /><span class="mono">4,194,304 FP32</span></td>
+                <td><span class="tag tag-win">kernel</span><br />end_to_end</td>
+                <td class="num">393.6 → 224.0 µs (1.76×)<br />3.768 → 3.618 ms (−4.0%)</td>
+                <td class="num">392.1 → 222.4 µs (1.76×)<br />3.942 → 3.591 ms (−8.9%)</td>
+                <td>First launch executed <strong>55.2% fewer instructions</strong> (8.60M → 3.85M). H2D copies accounted for <strong>93.9%</strong> of summed GPU activity durations in the shuffle trace.</td>
+              </tr>
+              <tr>
+                <td><strong>Padded vs unpadded transpose</strong><br /><span class="mono">2,049 × 2,047 · 32×32</span></td>
+                <td><span class="tag tag-win">kernel</span><br />end_to_end</td>
+                <td class="num">553.3 → 288.1 µs (1.92×)<br />8.020 → 7.816 ms (−2.5%)</td>
+                <td class="num">553.3 → 288.8 µs (1.92×)<br />7.791 → 7.602 ms (−2.4%)</td>
+                <td>Adding one column changed row stride from 32 to 33 floats, cutting bank conflicts from <strong>4,061,248 → 0</strong>.</td>
+              </tr>
+              <tr>
+                <td><strong>Naive vs padded transpose</strong><br /><span class="mono">2,049 × 2,047</span></td>
+                <td><span class="tag tag-slow">slower</span></td>
+                <td class="num">276.7 vs 288.1 µs<br />(+4.1% GPU time)</td>
+                <td class="num">283.7 vs 288.8 µs<br />(+1.8% GPU time)</td>
+                <td>Naive (16×16, 0 bank conflicts) stayed faster than padded at this shape — reported directly rather than hidden.</td>
+              </tr>
+              <tr>
+                <td><strong>Fused vs two-pass vector</strong><br /><span class="mono">4,194,304 FP32 · 2a+b</span></td>
+                <td><span class="tag tag-warn">mixed</span></td>
+                <td class="num">347.2 → 197.3 µs (1.76×)<br />11.118 → 11.491 ms (+3.4%)</td>
+                <td class="num">338.2 → 194.7 µs (1.74×)<br />11.247 → 11.427 ms (+1.6%)</td>
+                <td>Launches halved (20 → 10 over 10 iterations), yet total median time rose in both orders; no application speedup claimed.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="demos" class="block" aria-labelledby="demos-heading">
+        <div class="section-head">
+          <h2 id="demos-heading">Interactive Tools &amp; Genuine Screenshots</h2>
+          <p>
+            Both browser tools run offline with zero external CDNs or telemetry. The Benchmark Explorer inspects
+            native archived measurement files; the WebGPU/WebGL2 Lab is a separate browser-only demo.
+          </p>
+        </div>
+
+        <div class="two-col">
+          <article class="shot-card">
+            <img
+              src="./docs/assets/dashboard-t4-speedup.png"
+              alt="KernelForge Benchmark Explorer displaying real archived Tesla T4 kernel speedups and slowdowns"
+              loading="lazy"
+            />
+            <div class="shot-body">
+              <h3>Benchmark Explorer (<code>dashboard/</code>)</h3>
+              <p>
+                Strict JSON/CSV v1 viewer refusing <code>fixture=true</code> in normal mode, isolating scopes/devices,
+                and highlighting slowdowns (hatched coral) alongside speedups.
+              </p>
+              <p class="shot-links">
+                <a href="./dashboard/">Launch Explorer →</a> ·
+                <a href="./evidence/t4/benchmark/results/full-cuda/benchmarks.json" download>Download T4 benchmarks.json</a> ·
+                <a href="./evidence/t4/benchmark/results/full-cuda/hardware.json" download>hardware.json</a>
+              </p>
+            </div>
+          </article>
+
+          <article class="shot-card">
+            <img
+              src="./docs/assets/webgpu-webgl2-lab.png"
+              alt="KernelForge WebGPU and WebGL2 Lab showing 31x37 input and 37x31 transposed output matrix heatmaps"
+              loading="lazy"
+            />
+            <div class="shot-body">
+              <h3>WebGPU &amp; WebGL2 Lab (<code>webgpu/</code>)</h3>
+              <p>
+                Separate browser demo running a 16×16+1 padded WGSL compute transpose checked against a deterministic
+                CPU reference, rendered via GLSL ES 3.00 vertex/fragment shaders (not native CUDA).
+              </p>
+              <p class="shot-links">
+                <a href="./webgpu/">Launch WebGPU Lab →</a> ·
+                <a href="https://github.com/vedumeena01/KernelForge/blob/main/docs/browser/README.md">Browser Docs</a>
+              </p>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section id="verification" class="block" aria-labelledby="ver-heading">
+        <div class="section-head">
+          <h2 id="ver-heading">Reproducible Verification &amp; CI</h2>
+          <p>
+            Every archived Tesla T4 number, sanitizer log, Nsight export, and file hash can be checked without a GPU.
+            GitHub Actions runs Linux and Windows CPU builds, CTest, unit suites, evidence verification, and a CUDA compile check.
+          </p>
+        </div>
+
+        <div class="two-col">
+          <div class="card">
+            <h3>Verify Archived Evidence (No GPU Needed)</h3>
+            <pre class="cmd-box">python scripts/verify_t4.py</pre>
+            <ul>
+              <li>Cross-checks 245 CUDA checks, 364 benchmark rows, 52 smoke rows, and 10,920 timing samples.</li>
+              <li>Verifies 52 Compute Sanitizer logs, 7 Nsight Compute CSVs, 7 Nsight Systems traces, and SHA-256 checksums.</li>
+              <li>Runs automatically in GitHub Actions on Ubuntu and Windows.</li>
+            </ul>
+          </div>
+
+          <div class="card">
+            <h3>Repository Artifacts for Reviewers</h3>
+            <ul>
+              <li><a href="https://github.com/vedumeena01/KernelForge/blob/main/src/gpu.cu"><code>src/gpu.cu</code></a> — 13 FP32 CUDA kernel variants (matmul, transpose, reduce, vector)</li>
+              <li><a href="https://github.com/vedumeena01/KernelForge/blob/main/docs/T4_RESULTS.md"><code>docs/T4_RESULTS.md</code></a> — full measurement vs profiling breakdown</li>
+              <li><a href="./docs/KernelForge_T4_Profile.pdf"><code>docs/KernelForge_T4_Profile.pdf</code></a> — one-page T4 case study PDF</li>
+              <li><a href="https://github.com/vedumeena01/KernelForge/tree/main/notebooks"><code>notebooks/</code></a> — self-contained Colab benchmark &amp; profiling notebooks</li>
+              <li><a href="https://github.com/vedumeena01/KernelForge/actions/workflows/native.yml">GitHub Actions (<code>native</code>)</a> — Ubuntu, Windows, and CUDA compile CI</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="skills-wrap">
+          <div class="skills-row" aria-label="Technologies used in KernelForge">
+            <span class="skill-pill">CUDA C++ (13.0)</span>
+            <span class="skill-pill">C++17 / CMake</span>
+            <span class="skill-pill">Warp-Shuffle Reduction</span>
+            <span class="skill-pill">Shared-Memory Padding</span>
+            <span class="skill-pill">Compute Sanitizer</span>
+            <span class="skill-pill">Nsight Compute</span>
+            <span class="skill-pill">Nsight Systems</span>
+            <span class="skill-pill">Python Verification</span>
+            <span class="skill-pill">WebGPU / WGSL</span>
+            <span class="skill-pill">WebGL2 / GLSL ES 3.00</span>
+            <span class="skill-pill">GitHub Actions CI</span>
+          </div>
+        </div>
+      </section>
+
+      <section id="methodology" class="block" aria-labelledby="lim-heading">
+        <div class="note-box">
+          <h3 id="lim-heading">Transparency, Scope &amp; Limitations</h3>
+          <ul>
+            <li><strong>AI-assisted project:</strong> Developed by Vedprakash Meena as a personal learning and portfolio project with AI assistance for implementation, review, and documentation.</li>
+            <li><strong>Scope limits:</strong> Two case orders on one NVIDIA Tesla T4 do not establish performance across other GPUs, workloads, or sessions.</li>
+            <li><strong>Sanitizer &amp; profiler coverage:</strong> Compute Sanitizer ran at one small shape per variant (33×17×65, 31×37, 1,003). Nsight covered 7 cases across reduction, transpose, and vector; matrix multiplication has no Nsight trace in this archive.</li>
+            <li><strong>Browser separation:</strong> WebGPU and WebGL2 timings are browser-only demonstrations and are never labeled as native CUDA throughput.</li>
+            <li><strong>CI CUDA job:</strong> GitHub Actions compiles CUDA via NVCC (<code>cuda-compile</code>); it does not run live GPU hardware tests.</li>
+          </ul>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="wrap footer-inner">
+        <span>KernelForge · Vedprakash Meena · MIT License</span>
+        <span>
+          <a href="https://github.com/vedumeena01">github.com/vedumeena01</a> ·
+          <a href="https://github.com/vedumeena01/KernelForge">KernelForge Repository</a> ·
+          <a href="https://github.com/vedumeena01/KernelForge/blob/main/LICENSE">License</a>
+        </span>
+      </div>
+    </footer>
+  </body>
+</html>
